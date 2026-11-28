@@ -87,6 +87,9 @@ const CAST = {
     { id: "sol", label: "Тихий Сол", actor: "Тихий Сол", from: "act1-actors", faces: [`${T1}token_sol.webp`], at: [[430, 880]], neutral: true },
   ],
   hall: [
+    // попутчики, если идут с героями: показать во «Персонажах», когда герои входят в зал
+    { id: "kryuk", label: "Крюк", actor: "Крюк", from: "act1-actors", faces: [`${T1}token_kryuk.webp`], at: [[870, 2660]], neutral: true },
+    { id: "sol", label: "Тихий Сол", actor: "Тихий Сол", from: "act1-actors", faces: [`${T1}token_sol.webp`], at: [[1325, 2660]], neutral: true },
     // места — где враги выскакивают у торпеды; «Высадка» разгоняет их по залу
     { id: "cultists", label: "Культисты", actor: "Культист-ренегат", from: "enemies40k", faces: CULTIST_FACES,
       at: [[1344, 1216], [1344, 1856], [1216, 1344], [1216, 1728], [1472, 1344]] },

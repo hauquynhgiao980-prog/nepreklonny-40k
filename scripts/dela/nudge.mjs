@@ -1,14 +1,10 @@
-// Тюремный блок: личные записки, слухи друг о друге и два толчка, если герои никак не соберутся.
-// Записки и слухи приходят каждому игроку втайне (карточка на экране и копия шёпотом в чат).
+// Тюремный блок: личные записки, дело 7714-В «кто есть кто» и два толчка, если герои никак не соберутся.
+// Записки и дело приходят каждому игроку втайне (карточка на экране и копия шёпотом в чат).
 // «Шёпот» — каждый слышит одно и то же и думает, что только он. «Голос с поста» — Крюк зовёт из западного проёма.
 import * as S from "./state.mjs";
 import { h } from "./ui.mjs";
-import { g } from "./texts.mjs";
+import { g, caseList, CASE } from "./texts.mjs";
 
-const TITLES = ["Сержант", "Комиссар", "Исповедница", "Исповедник", "Псайкер", "Техножрица", "Техножрец"];
-const fullName = hero => String(hero?.actorName || hero?.name || "?").split(/\s+/).filter((w, i) => !(i === 0 && TITLES.includes(w))).join(" ");
-/** Подставить два рода: {ж|м} — тот, кто читает; [ж|м] — тот, о ком речь; %N — имя того, о ком речь. */
-const g2 = (str, me, them) => g(str, me?.gender).replace(/\[([^[\]|]*)\|([^[\]]*)\]/g, (_, f, m) => (them?.gender === "f" ? f : m)).replace(/%N/g, fullName(them));
 
 export const NOTES = {
   komissar: "По уставу, если капитан и старшие офицеры погибли, командование принимает старший из живых. Ты больше не офицер. Но устав ты помнишь.",
@@ -18,23 +14,7 @@ export const NOTES = {
   tehnozhrec: "Корабль стонет. Ты слышишь это не ушами: его машинный дух напуган.",
 };
 
-// откуда герой знает о другом (по тому, кто знает)
-const SOURCE = {
-  komissar: "Начальник конвоя знал тебя по прежней службе. На погрузке он сунул тебе манифест: «Полюбуйтесь, комиссар, с кем поедете».",
-  shturmovik: "На этапе конвоиры болтали при смертниках, как при мебели.",
-  tehnozhrec: "Перед погрузкой ты {успела|успел} заглянуть в ноосферу корабля и прочесть манифест груза.",
-  psyker: "В стазисе ты не {спала|спал} по-настоящему. Сквозь лёд проходили чужие сны, и один был громче остальных.",
-  ispovednik: "Старый надзиратель на исповеди рассказывал не только о шлюпке. Он говорил и о других из особого груза.",
-};
-// что о нём говорят (по тому, о ком)
-const RUMOR = {
-  komissar: "В одной из камер — %N, [бывшая|бывший] комиссар. Говорят, [застрелила|застрелил] своего полковника прямо у штабной карты и на трибунале не [просила|просил] пощады.",
-  shturmovik: "В одной из камер — %N, гвардейский сержант. Говорят, [увела|увёл] свой взвод с позиции. Взвод жив, а [её|его] везут в сервиторы.",
-  tehnozhrec: "В одной из камер — %N, [техножрица|техножрец]. Говорят, [писала|писал] машинным духам код без благословения. Механикус хотят [её|его] назад — уже сервитором.",
-  psyker: "В одной из камер — %N, псайкер, на Чёрный корабль. Говорят, в [её|его] квартале нашли мёртвым проповедника. Ниша у [неё|него] экранирована втрое против остальных.",
-  ispovednik: "В одной из камер — %N, [исповедница|исповедник] из нижнего улья. Говорят, на [неё|него] донёс собственный ученик, а [она|он] до сих пор за него молится.",
-};
-// по кругу: комиссар знает о сержанте, сержант — о техножреце, техножрец — о псайкере, псайкер — об исповеднике, исповедник — о комиссаре
+// порядок героев в списках
 const RING = ["komissar", "shturmovik", "tehnozhrec", "psyker", "ispovednik"];
 
 const COUNT = ["", "один", "двое", "трое", "четверо", "пятеро", "шестеро", "семеро"];
@@ -71,24 +51,20 @@ export async function sendNotes() {
   ui.notifications.info(`Записки ушли: ${out.join(", ")}. Копия у каждого в чате шёпотом.`);
 }
 
-/** Пары «кто о ком слышал»: по кругу среди тех, кто в игре. */
-export function rumorPairs() {
-  const list = cast();
-  if (list.length < 2) return [];
-  return list.map((x, i) => ({ who: x, about: list[(i + 1) % list.length] }));
-}
-
-/** Слухи: каждый слышал что-то об одном из остальных, и о каждом кто-то слышал. */
-export async function sendRumors() {
+/** Дело 7714-В: каждому — кто остальные, в чём их обвиняют и что он видел сам. Карточкой на экране и шёпотом в чат.
+ *  То же всегда открыто на планшете игрока, кнопка «Дело». */
+export async function sendCase() {
   if (!game.user.isGM) return;
-  const pairs = rumorPairs(); if (!pairs.length) return ui.notifications.warn("Слухам нужно хотя бы двое героев в игре.");
-  for (const { who, about } of pairs) {
-    const text = `${g2(SOURCE[who.hero.cls] || "Ты кое-что {слышала|слышал} об остальных.", who.hero, about.hero)} ${g2(RUMOR[about.hero.cls] || "В одной из камер — %N.", who.hero, about.hero)}`;
-    if (who.user?.active) game.socket.emit(S.SOCKET, { t: "nk.note", to: who.uid, kind: "rumor", title: `ТЫ ${who.hero.gender === "f" ? "СЛЫШАЛА" : "СЛЫШАЛ"} ${about.hero.gender === "f" ? "О НЕЙ" : "О НЁМ"}`, text });
-    await chatCopy(who.uid, "Слух", text);
+  const list = cast(); if (list.length < 2) return ui.notifications.warn("Делу нужно хотя бы двое героев в игре.");
+  for (const x of list) {
+    const items = caseList(x.hero, list.map(o => o.hero));
+    const title = `ДЕЛО ${CASE.no} · ${CASE.title}`;
+    if (x.user?.active) game.socket.emit(S.SOCKET, { t: "nk.note", to: x.uid, kind: "case", title, text: CASE.intro, items });
+    const html = `${CASE.intro}</p>${items.map(i => `<p><b>${i.name}</b> · ${i.label}. ${i.charge}<br><i>${i.know}</i>`).join("</p>")}`;
+    await chatCopy(x.uid, title, html);
   }
-  sent.add("rumors");
-  ui.notifications.info(`Слухи ушли по кругу: ${pairs.map(p => `${p.who.hero.name} → ${p.about.hero.name}`).join(", ")}.`);
+  sent.add("case");
+  ui.notifications.info(`Дело ушло: ${list.map(x => x.hero.name).join(", ")}. У каждого оно и на планшете, кнопка «Дело».`);
 }
 
 /** Шёпот: каждый герой слышит одно и то же и думает, что только он. */
@@ -147,7 +123,7 @@ export function onSocket(msg, senderId) {
   const from = game.users.get(senderId || msg.userId);
   if (from && !from.isGM) return;
   if (msg.to && msg.to !== game.user.id) return;
-  if (msg.t === "nk.note") note(msg.title, msg.text, msg.kind);
+  if (msg.t === "nk.note") note(msg.title, msg.text, msg.kind, msg.items);
   else if (msg.t === "nk.pic") { if (msg.hide) closePic(); else pic(msg.src, msg.title); }
   else show(msg.kind, msg.lines);
 }
@@ -177,10 +153,13 @@ function sound(kind) {
 }
 
 /** Карточка записки или слуха. Закрывается кликом. */
-function note(title, text, kind = "note") {
+function note(title, text, kind = "note", items = null) {
   document.getElementById("nk-note")?.remove();
+  const list = Array.isArray(items) && items.length ? h("div.nk-note-list", {}, items.map(i => h("div.nk-note-i", {},
+    h("b", {}, `${i.name} · ${i.label}`), h("span", {}, ` ${i.charge}`), i.know ? h("em", {}, i.know) : null))) : null;
   const box = h("div", { id: "nk-note", class: `nk-ui k-${kind}` },
-    h("div.nk-note-card", {}, h("div.nk-note-t", {}, title), h("div.nk-note-x", {}, text), h("div.nk-note-c", {}, "нажмите, чтобы закрыть · копия в чате")));
+    h("div.nk-note-card", {}, h("div.nk-note-t", {}, title), h("div.nk-note-x", {}, text), list,
+      h("div.nk-note-c", {}, kind === "case" ? "нажмите, чтобы закрыть · это же на планшете, кнопка «Дело»" : "нажмите, чтобы закрыть · копия в чате")));
   box.addEventListener("click", () => { box.classList.remove("on"); setTimeout(() => box.remove(), 500); });
   document.body.append(box);
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add("on")));
@@ -207,17 +186,16 @@ function show(kind, lines, preview = false) {
 
 // ---------------------------------------------------------------- кнопки для пульта
 export function nudgeTools(rerender) {
-  const list = cast(), pairs = rumorPairs();
+  const list = cast();
   const mark = k => (sent.has(k) ? " ✓" : "");
   const btn = (k, label, title, fn) => h("button.nk-btn.small", { "data-nudge": k, title, onclick: async e => { const b = e.currentTarget; b.disabled = true; try { await fn(); } finally { rerender(); } } }, label + mark(k));
   return h("div.nk-g-tools", {},
-    h("div.nk-g-th", {}, "ЗНАКОМСТВО · ЕСЛИ НЕ СОБИРАЮТСЯ"),
+    h("div.nk-g-th", {}, "ЗНАКОМСТВО · ДЕЛО 7714-В"),
     list.length ? null : h("div.nk-g-hint", {}, "Сначала назначьте героев во вкладке «Герои и вера»."),
     h("div.nk-g-row", {},
       h("div.nk-g-lab", {}, "ВТАЙНЕ"),
       btn("notes", "ЛИЧНЫЕ ЗАПИСКИ", "Каждому — его записка (тексты ниже), карточкой на экране и шёпотом в чат", sendNotes),
-      btn("rumors", "СЛУХИ ДРУГ О ДРУГЕ", "Каждый слышал об одном из остальных — по кругу", sendRumors),
-      pairs.length ? h("span.nk-g-hint", {}, pairs.map(p => `${p.who.hero.name} → ${p.about.hero.name}`).join(" · ")) : null),
+      btn("case", "ДЕЛО: КТО ЕСТЬ КТО", "Каждому — остальные со скамьи: обвинение и что он видел сам в ту ночь. Это же у игроков на планшете, кнопка «Дело»", sendCase)),
     h("div.nk-g-row", {},
       h("div.nk-g-lab", {}, "ТОЛЧОК"),
       btn("whisper", `ШЁПОТ «${(COUNT[list.length] || "ВСЕ").toUpperCase()}»`, "Каждый герой слышит один и тот же шёпот и думает, что только он", whisper),

@@ -1,6 +1,6 @@
 // Интерфейс «Дела»: анкета игрока, инфопланшет с летописью, пульт мастера.
 import * as S from "./state.mjs";
-import { ANKETA, TRIALS, LINES, REWARDS, OUTCOME_LABEL, CLASS_LABEL, TRIAL_META, WORD_ASK, WORD_ANY, g, anketaEntry, chronicle, mood, points } from "./texts.mjs";
+import { ANKETA, TRIALS, LINES, REWARDS, OUTCOME_LABEL, CLASS_LABEL, TRIAL_META, WORD_ASK, WORD_ANY, g, anketaEntry, chronicle, mood, points, caseList, CASE } from "./texts.mjs";
 import { modeOf, saveMod } from "./trial.mjs";
 import { directorTab } from "./director.mjs";
 import { guideTab, dramaTab, dialoguesTab } from "./guide.mjs";
@@ -69,7 +69,7 @@ export class Anketa {
         h("button.nk-btn.nk-big", { onclick: () => this.next() }, "НАЧАТЬ")));
     } else if (this.step === 1) {
       R.append(h("div.nk-center", {},
-        h("div.nk-rules", {}, "Перед стазисом каждого из вас допросили. Четыре вопроса — от начала до суда. Отвечай так, как было. Что ответишь, то и запишут."),
+        h("div.nk-rules", {}, "Дело одно на пятерых: ночь, когда пал Седьмой шпиль. Перед стазисом каждого из вас допросили. Четыре вопроса — от начала до суда. Отвечай так, как было. Что ответишь, то и запишут."),
         h("button.nk-btn.nk-big", { onclick: () => this.next() }, "ДАЛЕЕ")));
     } else if (this.step <= 5) {
       this.slide(this.step - 2);
@@ -134,7 +134,7 @@ export class Pad {
     this.actorId = actorId; this.gm = gm; this.userName = userName;
     this.known = null;
     const saved = gm ? {} : game.settings.get(S.MOD, "delaPad") || {};
-    this.mini = !!saved.mini; this.open = !!saved.open;
+    this.mini = !!saved.mini; this.open = !!saved.open; this.caseOpen = !!saved.caseOpen && !this.open;
     this.el = h("div.nk-pad.nk-ui", { class: gm ? "gm" : "" });
     if (saved.left != null && !gm) { this.el.style.left = `${saved.left}px`; this.el.style.top = `${saved.top}px`; }
     else if (gm) { const k = Pad.count = (Pad.count || 0) + 1; this.el.style.left = `${80 + (k % 5) * 40}px`; this.el.style.top = `${90 + (k % 5) * 40}px`; }
@@ -147,7 +147,7 @@ export class Pad {
   save() {
     if (this.gm) return;
     const r = this.el.getBoundingClientRect();
-    game.settings.set(S.MOD, "delaPad", { ...(game.settings.get(S.MOD, "delaPad") || {}), mini: this.mini, open: this.open, left: Math.round(r.left), top: Math.round(r.top) });
+    game.settings.set(S.MOD, "delaPad", { ...(game.settings.get(S.MOD, "delaPad") || {}), mini: this.mini, open: this.open, caseOpen: this.caseOpen, left: Math.round(r.left), top: Math.round(r.top) });
   }
   destroy() { this.el.remove(); }
 
@@ -200,12 +200,14 @@ export class Pad {
           h("div.nk-scan")),
         h("div.nk-bezel.nk-drag", {}, h("div.nk-leds", {}, h("i"), h("i")),
           h("div", { style: "display:flex;gap:6px" },
-            h("button.nk-btn", { onclick: () => { this.open = !this.open; this.save(); this.render(); } }, this.open ? "СКРЫТЬ ЛЕТОПИСЬ" : "ЛЕТОПИСЬ"),
+            h("button.nk-btn", { onclick: () => { this.open = !this.open; if (this.open) this.caseOpen = false; this.save(); this.render(); } }, this.open ? "СКРЫТЬ ЛЕТОПИСЬ" : "ЛЕТОПИСЬ"),
+            h("button.nk-btn", { title: "Дело 7714-В: кто сидел с тобой на скамье", onclick: () => { this.caseOpen = !this.caseOpen; if (this.caseOpen) this.open = false; this.save(); this.render(); } }, this.caseOpen ? "СКРЫТЬ ДЕЛО" : "ДЕЛО"),
             h("button.nk-btn", { onclick: () => { this.mini = true; this.save(); this.render(); } }, "▾ В СТРОКУ"),
             this.gm ? h("button.nk-btn", { onclick: () => this.onClose?.() }, "✕") : null)));
     }
     const kids = [body];
     if (this.open && !this.mini) kids.push(this.chron(hero, st));
+    else if (this.caseOpen && !this.mini) kids.push(this.caseView(hero, st));
     this.el.replaceChildren(...kids);
     for (const d of this.el.querySelectorAll(".nk-drag")) draggable(this.el, d, () => { this.save(); this.place(); });
     this.place();
@@ -219,6 +221,22 @@ export class Pad {
     else { ch.style.top = "auto"; ch.style.bottom = "0"; ch.style.maxHeight = `${Math.max(240, r.bottom - 16)}px`; }
     if (r.right + 560 > W && r.left > 560) { ch.style.left = "auto"; ch.style.right = "calc(100% + 12px)"; }
     else { ch.style.left = ""; ch.style.right = ""; }
+  }
+
+  /** Дело 7714-В: остальные герои в игре — обвинение и что этот герой видел сам. */
+  caseView(hero, st) {
+    const others = Object.values(st.roster || {}).filter(aid => aid !== this.actorId).map(aid => st.heroes?.[aid]).filter(Boolean);
+    const list = caseList(hero, others);
+    return h("div.nk-chron.nk-case.nk-slate", {}, h("div.nk-screen", {},
+      h("div.nk-head", {}, h("div", {}, `ДЕЛО ${CASE.no} · ${CASE.title}`), h("div", {}, `${list.length + 1} НА СКАМЬЕ`)),
+      h("div.nk-list", {},
+        h("div.nk-case-intro", {}, CASE.intro),
+        list.length ? list.map(x => h("div.nk-case-p", {},
+          h("div.nk-case-n", {}, `${x.name.toUpperCase()} · ${x.label.toUpperCase()}`),
+          h("div.nk-case-c", {}, x.charge),
+          x.know ? h("div.nk-case-k", {}, x.know) : null))
+          : h("div.nk-case-c", {}, "Остальных ещё не привели.")),
+      h("div.nk-scan")));
   }
 
   chron(hero, st) {

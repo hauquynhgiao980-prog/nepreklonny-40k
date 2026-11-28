@@ -6,6 +6,7 @@ import { servitorTools } from "./servitor.mjs";
 import { hackTools } from "./hack.mjs";
 import { sceneEvents } from "./director.mjs";
 import { nudgeTools, showPic, hidePic, picSrc } from "./nudge.mjs";
+import { trustTool } from "./companions.mjs";
 
 /** Кнопки событий сцены (те же, что на вкладке «Сцены»): горят, если событие включено. */
 function eventsTool(key, title) {
@@ -73,11 +74,11 @@ export const LOCATIONS = [
   { key: "prep", title: "ПЕРЕД ИГРОЙ · БЕЗОПАСНОСТЬ · ЕСЛИ ЧТО-ТО ПОШЛО НЕ ТАК", file: "prep" },
   { key: "lore", title: "ШПАРГАЛКА ПО МИРУ · НЕУДОБНЫЕ ВОПРОСЫ", file: "lore" },
   { key: "cells", title: "0. ТЮРЕМНЫЙ БЛОК", scene: "cells", tools: [nudgeTools, servitorTools, hackTools], file: "cells" },
-  { key: "post", title: "1. ПОСТ ОХРАНЫ", scene: "post", file: "post" },
-  { key: "hall", title: "2. ЗАЛ ЭТАПА", scene: "hall", tools: [eventsTool("hall", "ЗАЛ ЭТАПА · СОБЫТИЯ")], file: "hall" },
+  { key: "post", title: "1. ПОСТ ОХРАНЫ", scene: "post", tools: [trustTool(["kryuk", "sol"], "ПОПУТЧИКИ · ДОВЕРИЕ (ТАЙНЫЙ СЧЁТ)")], file: "post" },
+  { key: "hall", title: "2. ЗАЛ ЭТАПА", scene: "hall", tools: [eventsTool("hall", "ЗАЛ ЭТАПА · СОБЫТИЯ"), trustTool(["kryuk", "sol"], "ПОПУТЧИКИ · «НА КОЛЕНИ, АГНЦЫ!»", { withApply: true, callout: true })], file: "hall" },
   { key: "route", title: "ПЕРЕХОД · АВАРИЙНЫЙ ТРАП · ПРОМЕЖУТОЧНЫЕ МЕСТА", file: "route" },
-  { key: "boats", title: "3. ШЛЮПОЧНАЯ ПАЛУБА", scene: "lifeboats", tools: [eventsTool("lifeboats", "ШЛЮПОЧНАЯ ПАЛУБА · СОБЫТИЯ")], file: "boats" },
-  { key: "gallery", title: "4. СМОТРОВАЯ ГАЛЕРЕЯ", scene: "gallery", tools: [eventsTool("gallery", "СМОТРОВАЯ ГАЛЕРЕЯ · СОБЫТИЯ"), unbornTools()], file: "gallery" },
+  { key: "boats", title: "3. ШЛЮПОЧНАЯ ПАЛУБА", scene: "lifeboats", tools: [eventsTool("lifeboats", "ШЛЮПОЧНАЯ ПАЛУБА · СОБЫТИЯ"), trustTool(["varro"], "ВАРРО · ДОВЕРИЕ (ТАЙНЫЙ СЧЁТ)")], file: "boats" },
+  { key: "gallery", title: "4. СМОТРОВАЯ ГАЛЕРЕЯ", scene: "gallery", tools: [eventsTool("gallery", "СМОТРОВАЯ ГАЛЕРЕЯ · СОБЫТИЯ"), trustTool(["varro"], "ВАРРО · ПОСЛЕ «НА КОЛЕНИ»", { withApply: true }), unbornTools()], file: "gallery" },
   { key: "finale", title: "КОНЕЦ АКТА I", file: "finale" },
 ];
 
@@ -147,7 +148,20 @@ function decorate(root, key, rerender) {
     d.addEventListener("toggle", () => details.set(k, d.open));
   });
   if (root.querySelector(".nk-g-drama")) dramaState(root, rerender);
+  // таблицы случайностей к6: кнопка бросает втайне от игроков и подсвечивает строку
+  root.querySelectorAll("table.nk-g-d6").forEach((tb, i) => {
+    const k = `${key}:d6:${i}`, rows = [...tb.querySelectorAll("tbody tr")];
+    const mark = n => rows.forEach((r, j) => r.classList.toggle("on", j + 1 === n));
+    if (d6.has(k)) mark(d6.get(k));
+    const btn = h("button.nk-btn.small", { onclick: async () => {
+      const r = await new Roll("1d6").evaluate();
+      try { await r.toMessage({ flavor: "Что пошло не так в этот раз", speaker: { alias: "Мастер" } }, { rollMode: "blindroll" }); } catch (e) { console.warn(e); }
+      d6.set(k, r.total); mark(r.total);
+    } }, "БРОСИТЬ К6");
+    tb.before(h("div.nk-d6", {}, btn));
+  });
 }
+const d6 = new Map();
 
 function textBlock(L, rerender) {
   const d = h("div.nk-g-text");
