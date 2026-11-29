@@ -8,6 +8,8 @@ import { TrialUI } from "./dela/trial.mjs";
 import * as Servitor from "./dela/servitor.mjs";
 import * as Hack from "./dela/hack.mjs";
 import * as Nudge from "./dela/nudge.mjs";
+import * as Impact from "./dela/impact.mjs";
+import { isPage } from "./dela/guide.mjs";
 
 const anketa = new Anketa();
 const trial = new TrialUI();
@@ -71,6 +73,11 @@ Hooks.once("ready", () => {
   game.socket.on(S.SOCKET, (msg, senderId) => Hack.onSocket(msg, senderId));
   game.socket.on(S.SOCKET, (msg, senderId) => Nudge.onSocket(msg, senderId));
   game.socket.on(S.SOCKET, (msg, senderId) => HF.onSocket(msg, senderId));
+  game.socket.on(S.SOCKET, (msg, senderId) => Impact.onSocket(msg, senderId));
+  // тюремный блок: стук Осия слышен, пока он снаружи; вскрытая камера 8 зовёт удар
+  const knock = () => { try { Impact.syncKnock(); } catch (e) { console.error(`${S.MOD} | стук`, e); } };
+  Hooks.on("canvasReady", knock); Hooks.on("updateScene", knock); knock();
+  Hooks.on("updateWall", (w, ch) => { Impact.onWall(w, ch).catch(e => console.error(`${S.MOD} | удар`, e)); });
   Hooks.on("canvasReady", () => { try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); } });
   try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); }
   Hooks.on("dnd5e.postUseActivity", activity => { try { HF.onUseActivity(activity); } catch (e) { console.error(`${S.MOD} | граната`, e); } });
@@ -83,7 +90,7 @@ Hooks.once("ready", () => {
   const reScenes = () => { if (!game.user.isGM || !panel.isOpen || panel.tab !== "scenes") return; clearTimeout(rt); rt = setTimeout(() => panel.render(), 120); };
   // вкладка «Сценарий» показывает испуг героев
   let gt = null;
-  const reGuide = () => { if (!game.user.isGM || !panel.isOpen || panel.tab !== "guide") return; clearTimeout(gt); gt = setTimeout(() => panel.render(), 150); };
+  const reGuide = () => { if (!game.user.isGM || !panel.isOpen || !isPage(panel.tab)) return; clearTimeout(gt); gt = setTimeout(() => panel.render(), 150); };
   for (const hk of ["createActiveEffect", "deleteActiveEffect", "updateActor"]) Hooks.on(hk, reGuide);
   for (const hk of ["createScene", "updateScene", "deleteScene", "createTile", "updateTile", "deleteTile", "createAmbientSound", "updateAmbientSound", "deleteAmbientSound", "createToken", "updateToken", "deleteToken", "canvasReady"]) Hooks.on(hk, reScenes);
   sync();
@@ -91,5 +98,6 @@ Hooks.once("ready", () => {
   if (mod) mod.api = Object.assign(mod.api || {}, { dela: { panel, state: S.get, update: S.update, reset: resetGame, resetDialog, openAnketa: S.openAnketa, assign: S.assign, startTrial: S.startTrial, trial, togglePad,
     servitor: { look: Servitor.look, calm: Servitor.calm, scare: Servitor.scare },
     hack: { open: Hack.openGame, start: () => Hack.forceStart(), abort: () => Hack.abortGame(), roll: Hack.rollHacker, show: () => Hack.hackUI.showGM(), trial: n => Hack.openTrial(n) },
+    impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play },
     nudge: { notes: Nudge.sendNotes, rumors: Nudge.sendRumors, whisper: Nudge.whisper, voice: Nudge.voice } } });
 });

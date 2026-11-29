@@ -3,7 +3,7 @@ import * as S from "./state.mjs";
 import { ANKETA, TRIALS, LINES, REWARDS, OUTCOME_LABEL, CLASS_LABEL, TRIAL_META, WORD_ASK, WORD_ANY, g, anketaEntry, chronicle, mood, points, caseList, CASE } from "./texts.mjs";
 import { modeOf, saveMod } from "./trial.mjs";
 import { directorTab } from "./director.mjs";
-import { guideTab, dramaTab, dialoguesTab } from "./guide.mjs";
+import { PAGES, pageTab, isPage, scrollKey } from "./guide.mjs";
 import { orbCanvas, setOrb, orbKey, ArtReveal } from "./gl.mjs";
 import { dramaDoc, dramaReady, dramaPart } from "./drama.mjs";
 
@@ -286,17 +286,22 @@ export class Panel {
       h("button.nk-btn.small", { title: "Корпус −1", onclick: () => S.update(s => { s.hullAdj = (s.hullAdj || 0) - 1; }) }, "−"),
       h("button.nk-btn.small", { title: "Корпус +1", onclick: () => S.update(s => { s.hullAdj = (s.hullAdj || 0) + 1; }) }, "+"),
       h("button.nk-x", { title: "Закрыть пульт", style: "margin-left:6px", onclick: () => this.close() }, "✕"));
-    const tabs = h("div.nk-tabs", {}, [["guide", "СЦЕНАРИЙ"], ["drama", "ЗАЧИТКИ"], ["dialogues", "ДИАЛОГИ"], ["heroes", "ГЕРОИ И ВЕРА"], ["trials", "ИСПЫТАНИЯ"], ["scenes", "СЦЕНЫ"]].map(([id, label]) =>
-      h("button", { class: `nk-tab ${this.tab === id ? "on" : ""}`, onclick: () => { this.tab = id; this.render(); } }, label)));
+    // сверху — страницы по порядку вечера (О модуле, сцены 1–5, переход, финал), справа — служебные вкладки
+    const tabBtn = (id, label, cls = "") => h("button", { class: `nk-tab ${cls} ${this.tab === id ? "on" : ""}`, "data-tab": id, onclick: () => { this.tab = id; this.render(); } }, label);
+    const tabs = h("div.nk-tabs", {},
+      PAGES.map(p => tabBtn(p.key, p.n ? `${p.n} · ${p.tab}` : p.tab, p.n ? "sc" : "")),
+      h("div.nk-tabs-gap"),
+      [["heroes", "ГЕРОИ И ВЕРА"], ["trials", "ИСПЫТАНИЯ"], ["scenes", "КАРТЫ"]].map(([id, label]) => tabBtn(id, label, "svc")));
     const rr = () => this.render(), T = this.tab;
-    const body = h("div.nk-body", {}, T === "heroes" ? this.heroes(st) : T === "scenes" ? directorTab(rr) : T === "guide" ? guideTab(rr)
-      : T === "drama" ? dramaTab(rr) : T === "dialogues" ? dialoguesTab(rr) : this.trials(st));
+    const body = h("div.nk-body", {}, T === "heroes" ? this.heroes(st) : T === "scenes" ? directorTab(rr) : T === "trials" ? this.trials(st)
+      : pageTab(T, rr, t => { this.tab = t; this.render(); }));
+    const skey = isPage(T) ? scrollKey(T) : T;
     this.scrolls ??= {};                                          // у каждой вкладки своя прокрутка
     const prev = this.el.querySelector(".nk-body");
     if (prev && this.shown) this.scrolls[this.shown] = prev.scrollTop;
     this.el.replaceChildren(h("div.nk-screen", {}, top, tabs, body, h("div.nk-scan")));
-    this.el.querySelector(".nk-body").scrollTop = this.scrolls[T] || 0;
-    this.shown = T;
+    this.el.querySelector(".nk-body").scrollTop = this.scrolls[skey] || 0;
+    this.shown = skey;
     draggable(this.el, top);
   }
 

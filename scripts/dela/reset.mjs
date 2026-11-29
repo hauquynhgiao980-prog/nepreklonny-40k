@@ -1,6 +1,7 @@
 // Сброс игры к началу акта I: «Дело», сцены, двери, враги и NPC, шаблоны, бой, герои, чат.
-// Кнопка «СБРОС ИГРЫ» на вкладке «Сцены»; api.dela.reset({ keepRoster, chat }).
+// Кнопка «СБРОС ИГРЫ» на вкладке «Карты»; api.dela.reset({ keepRoster, chat }).
 import * as S from "./state.mjs";
+import * as Impact from "./impact.mjs";
 
 const MOD = S.MOD, M = `modules/${MOD}/maps/`;
 const lite = s => /1152x1536|1536x1152|1152x1664/.test(String(s ?? ""));
@@ -35,6 +36,7 @@ async function resetScene(scene, log) {
   const lights = (roles, hidden) => scene.lights.filter(l => roles.includes(l.flags?.[MOD]?.role) && l.hidden !== hidden).map(l => ({ _id: l.id, hidden }));
   const sounds = (roles, hidden) => scene.sounds.filter(l => roles.includes(l.flags?.[MOD]?.role) && l.hidden !== hidden).map(l => ({ _id: l.id, hidden }));
   const apply = async (type, upd, opt = {}) => { if (upd.length) await scene.updateEmbeddedDocuments(type, upd, { diff: false, ...opt }); };
+  if (key === "cells" && await Impact.resetScene(scene)) log.push(`${scene.name}: до удара — камера 4 открыта, дыма нет, Осий за дверью`);
   if (key === "hall") {
     if (String(scene.background.src).includes("hall_dark")) {
       const dir = `${M}03_transit_hall/`;

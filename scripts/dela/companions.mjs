@@ -35,7 +35,7 @@ const tokensOf = id => (canvas?.scene?.tokens ?? []).filter(t => t.flags?.[MOD]?
 
 async function apply(id, how) {
   const toks = tokensOf(id);
-  if (!toks.length) return ui.notifications.warn(`${COMPANIONS[id].name}: на открытой сцене токена нет. Покажите его во вкладке «Сцены» → «Персонажи».`);
+  if (!toks.length) return ui.notifications.warn(`${COMPANIONS[id].name}: на открытой сцене токена нет. Покажите его во вкладке «Карты» → «Персонажи».`);
   const D = CONST.TOKEN_DISPOSITIONS;
   const upd = toks.map(t => how === "gone" ? { _id: t.id, hidden: true } : { _id: t.id, hidden: false, disposition: how === "foe" ? D.HOSTILE : D.FRIENDLY });
   await canvas.scene.updateEmbeddedDocuments("Token", upd);

@@ -4,6 +4,7 @@ import * as S from "./state.mjs";
 import { resetDialog } from "./reset.mjs";
 import * as HF from "./hallfight.mjs";
 import * as AG from "./agent.mjs";
+import * as Impact from "./impact.mjs";
 
 const MOD = "nepreklonny-40k";
 const M = `modules/${MOD}/maps/`;
@@ -21,6 +22,7 @@ const groupOf = role => SOUND_GROUPS.find(([p]) => role === p || role.startsWith
 
 // события сцены: макросы акта I и свои переключатели
 const EVENTS = {
+  get cells() { return Impact.EVENTS; },     // лениво: модули грузятся по кругу
   bridge: [{ id: "bridge", label: "МОСТИК РАЗБИТ", hint: "Фон мостика: целый ↔ разбитый",
              on: s => String(s.background.src).includes("bridge_broken"),
              run: async s => {
@@ -55,6 +57,7 @@ const EVENTS = {
   ],
 };
 const STATE = {
+  cells: s => Impact.label(s),
   hall: s => String(s.background.src).includes("hall_dark") ? "тёмный зал, декомпрессия"
     : s.tiles.some(t => t.flags?.[MOD]?.role === "zone" && !t.hidden) ? "торпеда в борту" : "целый зал",
   gallery: s => String(s.background.src).includes("desecrated") ? "осквернена" : "чистая",
@@ -332,7 +335,7 @@ export async function placeHeroes(scene) {
 }
 
 /** Начало акта: герои просыпаются в стазис-нишах блока камер, все игроки переходят на эту сцену. */
-async function startAct() {
+export async function startAct() {
   const scene = game.scenes.find(s => s.flags?.[MOD]?.scene === "cells");
   if (!scene) return ui.notifications.warn("В мире нет сцены «0. Тюремный блок».");
   const names = rosterActors().map(x => `${x.actor.name} — ${x.user.name}`);
