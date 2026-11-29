@@ -17,7 +17,11 @@ const REGION = "smoke-clear";
 
 export const stateOf = scene => ({ step: 0, osiy: "", ...(scene?.flags?.[MOD]?.[KEY] || {}) });
 const cellsScene = () => game.scenes.find(s => s.flags?.[MOD]?.scene === "cells");
-const wallOf = (scene, role) => (scene.walls?.contents ?? [...(scene.walls ?? [])]).find(w => w.flags?.[MOD]?.role === role);
+// двери блока: по роли из разметки, а если стены ставили руками — по месту на карте
+const DOORS = { cell4: [3854, 1184, 4218, 1184], cell8: [3844, 1900, 4222, 1900] };
+const nearSeg = (a, b) => { const d = (p, q) => Math.max(...p.map((v, i) => Math.abs(v - q[i]))); return d(a, b) <= 40 || d(a, [b[2], b[3], b[0], b[1]]) <= 40; };
+const isDoor = (w, role) => !!w?.door && (w.flags?.[MOD]?.role ? w.flags[MOD].role === role : nearSeg(w.c ?? [], DOORS[role]));
+const wallOf = (scene, role) => (scene.walls?.contents ?? [...(scene.walls ?? [])]).find(w => isDoor(w, role));
 const hasFog = () => !!globalThis.CONFIG?.weatherEffects?.fog;
 const canSuppress = () => !!globalThis.CONFIG?.RegionBehavior?.dataModels?.suppressWeather;
 const gmIds = () => game.users.filter(u => u.isGM).map(u => u.id);
@@ -185,7 +189,7 @@ export async function rescue(scene, how) {
 
 /** Камеру 8 вскрыли на карте: по сценарию удар приходит в эту секунду. Спрашиваем мастера. */
 export async function onWall(w, change) {
-  if (!game.user.isGM || change?.ds !== DOOR.OPEN || w.flags?.[MOD]?.role !== "cell8") return;
+  if (!game.user.isGM || change?.ds !== DOOR.OPEN || !isDoor(w, "cell8")) return;
   const scene = w.parent;
   if (scene?.flags?.[MOD]?.scene !== "cells" || stateOf(scene).step >= 1) return;
   const lead = game.users.activeGM; if (lead && lead.id !== game.user.id) return;
