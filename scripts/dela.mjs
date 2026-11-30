@@ -9,6 +9,7 @@ import * as Servitor from "./dela/servitor.mjs";
 import * as Hack from "./dela/hack.mjs";
 import * as Nudge from "./dela/nudge.mjs";
 import * as Impact from "./dela/impact.mjs";
+import * as Patrol from "./dela/patrol.mjs";
 import { isPage } from "./dela/guide.mjs";
 
 const anketa = new Anketa();
@@ -78,6 +79,9 @@ Hooks.once("ready", () => {
   const knock = () => { try { Impact.syncKnock(); } catch (e) { console.error(`${S.MOD} | стук`, e); } };
   Hooks.on("canvasReady", knock); Hooks.on("updateScene", knock); knock();
   Hooks.on("updateWall", (w, ch) => { Impact.onWall(w, ch).catch(e => console.error(`${S.MOD} | удар`, e)); });
+  // сервиторы блока: обход ведёт один мастер; пересобрать, когда сменилась сцена, флаг или состав мастеров
+  const patrol = () => { try { Patrol.sync(); } catch (e) { console.error(`${S.MOD} | сервиторы`, e); } };
+  Hooks.on("canvasReady", patrol); Hooks.on("updateScene", patrol); Hooks.on("userConnected", patrol); patrol();
   Hooks.on("canvasReady", () => { try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); } });
   try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); }
   Hooks.on("dnd5e.postUseActivity", activity => { try { HF.onUseActivity(activity); } catch (e) { console.error(`${S.MOD} | граната`, e); } });
@@ -99,5 +103,6 @@ Hooks.once("ready", () => {
     servitor: { look: Servitor.look, calm: Servitor.calm, scare: Servitor.scare },
     hack: { open: Hack.openGame, start: () => Hack.forceStart(), abort: () => Hack.abortGame(), roll: Hack.rollHacker, show: () => Hack.hackUI.showGM(), trial: n => Hack.openTrial(n) },
     impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play },
+    patrol: { toggle: Patrol.toggle, on: Patrol.isOn, ensure: Patrol.ensure, reset: Patrol.resetScene, routes: Patrol.ROUTES },
     nudge: { notes: Nudge.sendNotes, rumors: Nudge.sendRumors, whisper: Nudge.whisper, voice: Nudge.voice } } });
 });

@@ -5,6 +5,7 @@ import * as S from "./state.mjs";
 import { h } from "./ui.mjs";
 import { g, points } from "./texts.mjs";
 import { saveMod } from "./trial.mjs";
+import { patrolRow } from "./patrol.mjs";
 
 export const SAVE_DC = 12;
 const IMG = `modules/${S.MOD}/icons/gen/act1/servitor.webp`;
@@ -265,6 +266,7 @@ export function servitorTools(rerender) {
   };
   return h("div.nk-g-tools", {},
     h("div.nk-g-th", {}, "СЕРВИТОРЫ · МАКРОСЫ"),
+    patrolRow(rerender),
     h("div.nk-g-row", {},
       h("div.nk-g-lab", {}, "СЕРВИТОР СМОТРИТ НА"),
       heroes.length ? heroes.map(chip) : h("span.nk-g-hint", {}, "Сначала назначьте героев во вкладке «Герои и вера».")),

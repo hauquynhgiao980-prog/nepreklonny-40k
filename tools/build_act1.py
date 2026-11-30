@@ -56,15 +56,15 @@ def sound(sid, name, path, x, y, radius_ft, volume, walls=False):
             "_key": f"!scenes.sounds!{sid}.{snd_id}"}
 
 
-def scene(key, name, nav, w, h, bg, tiles=(), sounds=()):
+def scene(key, name, nav, w, h, bg, tiles=(), sounds=(), grid=128):
     sid = fid('scene', key)
     return sid, {
         "_id": sid, "name": name, "active": False, "navigation": True, "navOrder": nav, "navName": "",
         "background": {"src": bg, "anchorX": 0, "anchorY": 0, "offsetX": 0, "offsetY": 0, "fit": "fill",
                        "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#ffffff", "alphaThreshold": 0},
         "foreground": None, "thumb": None, "width": w, "height": h, "padding": 0,
-        "initial": {"x": w // 2, "y": h // 2, "scale": 0.5}, "backgroundColor": "#000000",
-        "grid": {"type": 1, "size": 128, "style": "solidLines", "thickness": 1, "color": "#000000", "alpha": 0.15,
+        "initial": {"x": w // 2, "y": h // 2, "scale": 0.5 if w < 6000 else 0.24}, "backgroundColor": "#000000",
+        "grid": {"type": 1, "size": grid, "style": "solidLines", "thickness": 1, "color": "#000000", "alpha": 0.15,
                  "distance": 5, "units": "ft"},
         "tokenVision": True, "environment": {"darknessLevel": 0, "globalLight": {"enabled": True}},
         "drawings": [], "tokens": [], "lights": [], "notes": [], "sounds": list(sounds), "regions": [],
@@ -91,6 +91,7 @@ def apply_markup(s):
     m = json.load(open(path, encoding='utf-8'))
     sid = s["_id"]
     s["environment"] = copy.deepcopy(ENV)
+    s["environment"].update(m.get("environment") or {})      # сцена может задать свою тьму (тюремный блок темнее сам по себе)
     walls = []
     for i, w in enumerate(m["walls"]):
         wid = fid('wall', key, str(i), *map(str, w["c"]))
@@ -134,7 +135,15 @@ def build_scenes():
     out = []
     # пролог: видео мостика не входит в репозиторий — положите файл в maps/00_bridge/
     sid, s = scene('bridge', 'Пролог. Мостик', 0, 2176, 3840, M + '00_bridge/bridge_intact_2176x3840.mp4'); out.append(s)
-    sid, s = scene('cells', '0. Тюремный блок', 1, 4608, 3072, M + '01_prison_block/cells8_anim_4608x3072.webm'); out.append(s)
+    # тюремный блок: статичная карта фоном, поверх — тайл живой карты (петля; «Удар» кладёт ролик и аварийную петлю)
+    # и скрытый тайл Осия у гермодвери (показывает «Удар», прячут «Тишина» и спасение)
+    sid = fid('scene', 'cells'); C = M + '01_prison_block/'
+    tl = [tile(sid, fid('tile', 'cells-stage'), 'stage', C + 'prison_ambient_3764x2024.mp4', 0, 0, 7530, 4048, False, 1,
+               {"loop": True, "autoplay": True, "volume": 0}),
+          tile(sid, fid('tile', 'cells-osiy'), 'osiy', C + 'osiy_hang_loop_864x1152.webm', 6990, 1680, 540, 720, True, 50,
+               {"loop": True, "autoplay": False, "volume": 0})]
+    tl[0]["flags"][MOD]["stage"] = "calm"
+    _, s = scene('cells', '0. Тюремный блок', 1, 7530, 4048, C + 'prison_block_7530x4048.webp', tiles=tl, grid=200); out.append(s)
     sid = fid('scene', 'post')
     snd = [sound(sid, 'vox', M + '02_guard_post/vox_imperator_zashishaet.ogg', 1750, 520, 40, 0.6)]
     # череп-протоколист парит в допросной между когитатором и койкой

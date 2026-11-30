@@ -8,19 +8,26 @@ const MOD = S.MOD, KEY = "impact";
 const T1 = `modules/${MOD}/icons/gen/act1/`;
 export const OSIY = "Осий Градд";
 const DOOR = { OPEN: 1, LOCKED: 2 };
-// геометрия блока: сцена 4608×3072, клетка 128
-const D4 = [4036, 1184], D8 = [4033, 1900];       // середины дверей камер 4 и 8, они напротив друг друга
-const NEAR = 2.5 * 128;                           // «стоял у двери»: две с половиной клетки
-const CLEAR = { 1: 3400, 2: 2304 };               // западнее этой линии дыма пока нет; с третьего шага он везде
-const OSIY_AT = [4290, 1600];                     // где встаёт спасённый: коридор у восточной гермодвери
+// геометрия блока. Новая карта — 7530×4048, клетка 200; прежняя — 4608×3072, клетка 128 (если в мире осталась старая сцена).
+//  d4, d8 — середины дверей камер 4 и 8, они напротив друг друга; clear — западнее этой линии дыма пока нет (с третьего шага он везде);
+//  osiy — где встаёт спасённый; in4 — кто «внутри камеры 4»; out4 — куда выводить из неё; doors — отрезки дверей, если стены ставили руками
+const GEO_NEW = { d4: [6395, 1699], d8: [6395, 2349], clear: { 1: 5600, 2: 4000 }, osiy: [6700, 2100], in4: x => x.cy < 1699 && x.cx > 5654, out4: [6200, 1800],
+  doors: { cell4: [6184, 1699, 6606, 1699], cell8: [6184, 2349, 6606, 2349], exitR: [6923, 1889, 6923, 2166] } };
+const GEO_OLD = { d4: [4036, 1184], d8: [4033, 1900], clear: { 1: 3400, 2: 2304 }, osiy: [4290, 1600], in4: x => x.cy < 1184 && x.cx > 3480, out4: [3968, 1280],
+  doors: { cell4: [3854, 1184, 4218, 1184], cell8: [3844, 1900, 4222, 1900], exitR: [4513, 1370, 4513, 1833] } };
+const isNew = scene => (scene?.width || 0) > 6000;
+const geo = scene => isNew(scene) ? GEO_NEW : GEO_OLD;
 const REGION = "smoke-clear";
+// живая карта: спокойная петля, ролик удара, аварийная петля — тайл во всю сцену поверх статичного фона
+const MAPS = `modules/${MOD}/maps/01_prison_block/`;
+const STAGE = { calm: "prison_ambient_3764x2024.mp4", hit: "prison_hit_3764x2024.mp4", alarm: "prison_hit_loop_3764x2024.mp4" };
+const HIT_MS = 9700;                              // ролик удара — 10 с; аварийная петля ложится поверх чуть раньше конца
 
 export const stateOf = scene => ({ step: 0, osiy: "", ...(scene?.flags?.[MOD]?.[KEY] || {}) });
 const cellsScene = () => game.scenes.find(s => s.flags?.[MOD]?.scene === "cells");
 // двери блока: по роли из разметки, а если стены ставили руками — по месту на карте
-const DOORS = { cell4: [3854, 1184, 4218, 1184], cell8: [3844, 1900, 4222, 1900] };
 const nearSeg = (a, b) => { const d = (p, q) => Math.max(...p.map((v, i) => Math.abs(v - q[i]))); return d(a, b) <= 40 || d(a, [b[2], b[3], b[0], b[1]]) <= 40; };
-const isDoor = (w, role) => !!w?.door && (w.flags?.[MOD]?.role ? w.flags[MOD].role === role : nearSeg(w.c ?? [], DOORS[role]));
+const isDoor = (w, role) => !!w?.door && (w.flags?.[MOD]?.role ? w.flags[MOD].role === role : nearSeg(w.c ?? [], geo(w.parent).doors[role]));
 const wallOf = (scene, role) => (scene.walls?.contents ?? [...(scene.walls ?? [])]).find(w => isDoor(w, role));
 const hasFog = () => !!globalThis.CONFIG?.weatherEffects?.fog;
 const canSuppress = () => !!globalThis.CONFIG?.RegionBehavior?.dataModels?.suppressWeather;
@@ -45,13 +52,14 @@ function heroTokens(scene) {
 
 /** Кто остался в камере 4, выходит в коридор до того, как дверь упадёт: внутри никого не запирает. */
 async function evacuate(scene) {
-  const gs = scene.grid?.size || 128, inside = heroTokens(scene).filter(x => x.cy < D4[1] && x.cx > 3480);
+  const G = geo(scene), gs = scene.grid?.size || 128, inside = heroTokens(scene).filter(G.in4);
   if (!inside.length) return [];
-  const upd = inside.map((x, i) => ({ _id: x.t.id, x: 3968 - i * gs, y: 1280 }));
+  const upd = inside.map((x, i) => ({ _id: x.t.id, x: G.out4[0] - i * gs, y: G.out4[1] }));
   await scene.updateEmbeddedDocuments("Token", upd, { animate: false, teleport: true });
   return inside.map(x => x.t.name);
 }
-const nearDoors = scene => heroTokens(scene).filter(x => [D4, D8].some(d => Math.hypot(x.cx - d[0], x.cy - d[1]) <= NEAR)).map(x => x.t.name);
+const nearDoors = scene => { const G = geo(scene), near = 2.5 * (scene.grid?.size || 128);       // «стоял у двери»: две с половиной клетки
+  return heroTokens(scene).filter(x => [G.d4, G.d8].some(d => Math.hypot(x.cx - d[0], x.cy - d[1]) <= near)).map(x => x.t.name); };
 
 async function smokeRegion(scene, line) {
   const old = (scene.regions?.contents ?? [...(scene.regions ?? [])]).filter(r => r.flags?.[MOD]?.role === REGION);
@@ -88,8 +96,8 @@ async function osiyToken(scene, show) {
   const toks = (scene.tokens?.contents ?? [...(scene.tokens ?? [])]).filter(t => t.flags?.[MOD]?.cast === "osiy");
   if (!toks.length) {
     if (!show) return;
-    const actor = await osiyActor(), gs = scene.grid?.size || 128;
-    const x = Math.round((OSIY_AT[0] - gs / 2) / gs) * gs, y = Math.round((OSIY_AT[1] - gs / 2) / gs) * gs;
+    const actor = await osiyActor(), gs = scene.grid?.size || 128, at = geo(scene).osiy;
+    const x = Math.round((at[0] - gs / 2) / gs) * gs, y = Math.round((at[1] - gs / 2) / gs) * gs;
     const td = (await actor.getTokenDocument({ x, y, hidden: false })).toObject();
     td.disposition = 0;
     td.flags = { ...(td.flags || {}), [MOD]: { ...(td.flags?.[MOD] || {}), cast: "osiy" } };
@@ -100,12 +108,61 @@ async function osiyToken(scene, show) {
   if (upd.length) await scene.updateEmbeddedDocuments("Token", upd);
 }
 
-/** Привести сцену к состоянию: дверь камеры 4, дым, фишка надзирателя, флаг. */
-async function apply(scene, st) {
+// ---------------------------------------------------------------- новая карта: живой тайл, свет, окно гермодвери
+const list = c => c?.contents ?? [...(c ?? [])];
+const stageTiles = scene => list(scene.tiles).filter(t => t.flags?.[MOD]?.role === "stage");
+let stageT = null, hitAt = 0;
+
+/** Тайл живой карты: calm — спокойная петля, hit — ролик удара (один раз), alarm — аварийная петля.
+ *  Новый тайл кладётся поверх прежнего, прежний убирается, когда новый уже играет: карта не моргает. */
+async function stage(scene, want) {
+  const all = stageTiles(scene), top = all.reduce((a, t) => (!a || t.sort > a.sort ? t : a), null);
+  if (top?.flags?.[MOD]?.stage === want && all.length === 1) return;
+  if (top?.flags?.[MOD]?.stage !== want) {
+    await scene.createEmbeddedDocuments("Tile", [{ texture: { src: MAPS + STAGE[want] }, x: 0, y: 0, width: scene.width, height: scene.height,
+      elevation: 0, sort: (top?.sort ?? 0) + 1, hidden: false, locked: true, alpha: 1,
+      video: { loop: want !== "hit", autoplay: true, volume: 0 }, flags: { [MOD]: { role: "stage", stage: want } } }]);
+  }
+  const old = stageTiles(scene).filter(t => t.flags[MOD].stage !== want).map(t => t.id);
+  if (old.length) setTimeout(() => { scene.deleteEmbeddedDocuments("Tile", old.filter(id => scene.tiles.get(id))).catch(e => console.warn(`${MOD} | тайл карты`, e)); }, 1500);
+}
+
+/** Свет, звук и окно гермодвери под шаг часов. after — удар уже был; osiyOut — Осий жив и снаружи. */
+async function dress(scene, st) {
+  const after = st.step >= 1, osiyOut = after && st.step <= 3 && !st.osiy;
+  const hide = { lamp: after, "candle-4": after, "screen-4": after, alarm: !after, breach: !after };
+  const lu = list(scene.lights).filter(l => l.flags?.[MOD]?.role in hide && l.hidden !== hide[l.flags[MOD].role]).map(l => ({ _id: l.id, hidden: hide[l.flags[MOD].role] }));
+  if (lu.length) await scene.updateEmbeddedDocuments("AmbientLight", lu);
+  const su = list(scene.sounds).filter(x => x.flags?.[MOD]?.role === "wind" && x.hidden === after).map(x => ({ _id: x.id, hidden: !after }));
+  if (su.length) await scene.updateEmbeddedDocuments("AmbientSound", su);
+  // гермодверь: пока Осий держится за люк, вблизи через окно видно отсек; до удара и после — глухая
+  const wr = wallOf(scene, "exitR"), sight = osiyOut ? 30 : 20;
+  if (wr && wr.sight !== sight) await scene.updateEmbeddedDocuments("Wall", [{ _id: wr.id, sight, threshold: { light: null, sight: osiyOut ? 15 : null, sound: null, attenuation: false } }]);
+  const ot = list(scene.tiles).filter(t => t.flags?.[MOD]?.role === "osiy" && !!t.hidden === osiyOut).map(t => ({ _id: t.id, hidden: !osiyOut, "video.autoplay": osiyOut }));
+  if (ot.length) await scene.updateEmbeddedDocuments("Tile", ot, { playVideo: osiyOut, offset: 0 });
+  const dark = after ? 0.5 : 0.25;
+  if (Math.abs((scene.environment?.darknessLevel ?? 0) - dark) > 0.01) await scene.update({ "environment.darknessLevel": dark });
+}
+
+/** Ролик удара, за ним аварийная петля. Если мастер перезагрузился посреди ролика — петлю доставит apply(). */
+async function playHit(scene) {
+  clearTimeout(stageT); hitAt = Date.now();
+  await stage(scene, "hit");
+  stageT = setTimeout(() => { if (stateOf(scene).step >= 1) stage(scene, "alarm").catch(e => console.warn(`${MOD} | аварийная петля`, e)); }, HIT_MS);
+}
+
+/** Привести сцену к состоянию: дверь камеры 4, дым, фишка надзирателя, флаг. hitNow — удар случился только что: сначала ролик. */
+async function apply(scene, st, { hitNow = false } = {}) {
+  if (isNew(scene)) {
+    if (hitNow) await playHit(scene);
+    else if (st.step >= 1 && Date.now() - hitAt < HIT_MS) { /* ролик удара ещё идёт: аварийную петлю положит таймер */ }
+    else { clearTimeout(stageT); await stage(scene, st.step >= 1 ? "alarm" : "calm"); }
+    await dress(scene, st);
+  }
   const w4 = wallOf(scene, "cell4"), ds = st.step >= 1 ? DOOR.LOCKED : DOOR.OPEN;
   if (w4 && w4.ds !== ds) await scene.updateEmbeddedDocuments("Wall", [{ _id: w4.id, ds }]);
   const smoke = st.step >= 1 && st.osiy !== "fast" && hasFog();
-  const line = smoke ? CLEAR[st.step] ?? null : null;
+  const line = smoke ? geo(scene).clear[st.step] ?? null : null;
   const weather = smoke && (canSuppress() || st.step >= 3) ? "fog" : "";       // без области «без дыма» туман покрыл бы весь блок раньше времени
   await smokeRegion(scene, weather ? line : null);
   const data = { [`flags.${MOD}.${KEY}`]: { step: st.step, osiy: st.osiy || "" } };
@@ -138,7 +195,7 @@ export async function hit(scene, { cell8 = false } = {}) {
     return;
   }
   const out = await evacuate(scene);
-  await apply(scene, { step: cell8 ? 2 : 1, osiy: "" });
+  await apply(scene, { step: cell8 ? 2 : 1, osiy: "" }, { hitNow: true });
   emit("hit");
   const near = nearDoors(scene);
   await gmNote(`<p><b>Удар.</b> Камера 4 запечатана, из вентиляции идёт дым, в окошке восточной двери стучит Осий.</p>`
@@ -170,7 +227,8 @@ export async function silence(scene) {
   if (st.step >= 4) { await apply(scene, { ...st, step: 3 }); return; }
   await apply(scene, { ...st, step: 4 });
   emit("silence");
-  await gmNote(`<p><b>Тишина.</b> Осий перестал стучать. Его лицо остаётся в окне.</p>`);
+  await gmNote(isNew(scene) ? `<p><b>Тишина.</b> Осий перестал стучать: руку сорвало со скобы, за стеклом пусто.</p>`
+    : `<p><b>Тишина.</b> Осий перестал стучать. Его лицо остаётся в окне.</p>`);
 }
 
 /** Осий внутри: how = "in" — чисто, через заслонку; "fast" — открыли сразу, воздух блока ушёл в пробоину. Повтор — отменить. */
