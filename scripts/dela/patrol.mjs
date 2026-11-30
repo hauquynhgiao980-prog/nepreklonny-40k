@@ -29,6 +29,8 @@ export const ROUTES = [
 const START = [0, 1, 3, 0, 2, 0, 3];                        // с какой точки маршрута начинает каждый: чтобы не ходили в ногу
 // жетоны: четыре разных арта, V–VII — зеркальные копии первых трёх
 const FACE = [1, 2, 3, 4, 1, 2, 3], MIRROR = [false, false, false, false, true, true, true];
+// портреты в листе: с ключом и кистью — у нечётных, с двумя клешнями — у чётных
+export const PORTRAIT = [`${T1}servitor_a.webp`, `${T1}servitor_b.webp`];
 
 const cellsScene = () => game.scenes.find(s => s.flags?.[MOD]?.scene === "cells");
 const newMap = scene => (scene?.width || 0) > 6000;
@@ -46,7 +48,7 @@ async function actor() {
   let folder = game.folders.find(f => f.type === "Actor" && f.name === "Акт I — персонажи мастера");
   folder ??= await Folder.create({ name: "Акт I — персонажи мастера", type: "Actor", color: "#3a0f3a" });
   const ab = v => ({ value: v });
-  return Actor.create({ name: ACTOR, type: "npc", img: `${T1}servitor.webp`, folder: folder.id,
+  return Actor.create({ name: ACTOR, type: "npc", img: PORTRAIT[0], folder: folder.id,
     system: {
       abilities: { str: ab(15), dex: ab(8), con: ab(15), int: ab(3), wis: ab(8), cha: ab(1) },
       attributes: { hp: { value: 22, max: 22, formula: "3d8 + 9" }, ac: { calc: "flat", flat: 13 }, movement: { walk: "20", units: "ft" } },
@@ -64,6 +66,7 @@ export function tokenData(scene, n, base = {}) {
   const gs = scene.grid?.size || 200, w = ROUTES[n][START[n]];
   return { ...base, name: `Сервитор ${ROMAN[n]}`, x: Math.round(w.p[0] - gs / 2), y: Math.round(w.p[1] - gs / 2), rotation: w.face,
     width: 1, height: 1, hidden: false, lockRotation: false, disposition: 0, displayName: 20, displayBars: 0,
+    delta: { ...(base.delta || {}), img: PORTRAIT[n % 2] },
     texture: { ...(base.texture || {}), src: `${T1}token_servitor_${FACE[n]}.webp`, scaleX: MIRROR[n] ? -SCALE : SCALE, scaleY: SCALE },
     flags: { ...(base.flags || {}), [MOD]: { ...(base.flags?.[MOD] || {}), cast: CAST, n } } };
 }
