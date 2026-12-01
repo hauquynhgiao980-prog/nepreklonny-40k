@@ -3,6 +3,7 @@
 // Состояние лежит во флагах сцены: { step: 0–4, osiy: "" | "in" | "fast" }. Меняет его только мастер; у игроков — вспышка, тряска, звук и стук.
 import * as S from "./state.mjs";
 import { h } from "./ui.mjs";
+import { sendLine } from "./nudge.mjs";
 
 const MOD = S.MOD, KEY = "impact";
 const T1 = `modules/${MOD}/icons/gen/act1/`;
@@ -60,6 +61,44 @@ async function evacuate(scene) {
 }
 const nearDoors = scene => { const G = geo(scene), near = 2.5 * (scene.grid?.size || 128);       // «стоял у двери»: две с половиной клетки
   return heroTokens(scene).filter(x => [G.d4, G.d8].some(d => Math.hypot(x.cx - d[0], x.cy - d[1]) <= near)).map(x => x.t.name); };
+
+// Окно гермодвери. Про человека за дверью мастер после удара не рассказывает: все слышат и видят только стук.
+// Кто подошёл по коридору к двери на три клетки, тому окно прозрачно (так же настроена сама стена) — и только тогда читается «Человек в окне».
+const WINDOW_CELLS = 3, WIN = "window";       // флаг сцены window: 1 — кто-то уже видел Осия в окне, 2 — Исповедник получил свою строку
+const CONF_LINE = "Это он. Старый надзиратель, который исповедовался тебе перед стазисом. Шлюпка на шесть мест — его. И он тебя узнал.";
+const hatch = scene => wallOf(scene, "exitR")?.c ?? geo(scene).doors.exitR;
+function atWindow(scene) {
+  const G = geo(scene), c = hatch(scene), lim = WINDOW_CELLS * (scene.grid?.size || 128);
+  const x0 = Math.min(c[0], c[2]), ya = Math.min(c[1], c[3]), yb = Math.max(c[1], c[3]);
+  return heroTokens(scene).filter(x => x.cx < x0 && x.cy >= G.d4[1] && x.cy <= G.d8[1]
+    && Math.hypot(x0 - x.cx, x.cy < ya ? ya - x.cy : x.cy > yb ? x.cy - yb : 0) <= lim);
+}
+let winBusy = false;
+/** Герой подошёл к окну: мастеру — подсказка читать «Человек в окне», Исповеднику — личная строка. Каждое — один раз за удар. */
+export async function watchWindow(scene) {
+  if (!game.user?.isGM || winBusy) return;
+  const lead = game.users.activeGM; if (lead && lead.id !== game.user.id) return;
+  scene ??= cellsScene(); if (scene?.flags?.[MOD]?.scene !== "cells") return;
+  const st = stateOf(scene); if (!(st.step >= 1 && st.step <= 3 && !st.osiy)) return;
+  let bits = Number(scene.flags?.[MOD]?.[WIN]) || 0; if (bits === 3) return;
+  const near = atWindow(scene); if (!near.length) return;
+  winBusy = true;
+  try {
+    const heroes = S.get().heroes || {}, conf = near.find(x => heroes[x.t.actorId]?.cls === "ispovednik"), first = !(bits & 1);
+    let told = null;
+    if (conf && !(bits & 2)) { told = (await sendLine("ispovednik", CONF_LINE)) || conf.t.name; bits |= 2; }
+    bits |= 1;
+    await scene.update({ [`flags.${MOD}.${WIN}`]: bits });
+    if (first) await gmNote(`<p><b>У окна гермодвери: ${near.map(x => x.t.name).join(", ")}.</b> Окно прозрачно с трёх клеток: они видят человека за стеклом. Читайте «Человек в окне» тем, кто подошёл.</p>`
+      + (bits & 2 ? "" : `<p>Исповедника у окна нет. Его строка уйдёт сама, когда он подойдёт. Не идёт — старик складывает ладони, как на исповеди, и ищет кого-то глазами.</p>`));
+    if (told) await gmNote(`<p><b>${told} узнаёт надзирателя.</b> Личная строка ушла. Скажите всем: старик замер и прижал ладонь к стеклу напротив Исповедника.</p>`);
+  } finally { winBusy = false; }
+}
+/** Жетон героя сдвинулся — проверить окно. */
+export function onToken(doc, change) {
+  if (!change || (!("x" in change) && !("y" in change))) return;
+  watchWindow(doc?.parent).catch(e => console.error(`${MOD} | окно гермодвери`, e));
+}
 
 async function smokeRegion(scene, line) {
   const old = (scene.regions?.contents ?? [...(scene.regions ?? [])]).filter(r => r.flags?.[MOD]?.role === REGION);
@@ -172,6 +211,7 @@ async function apply(scene, st, { hitNow = false } = {}) {
   const weather = smoke && (canSuppress() || st.step >= 3) ? "fog" : "";       // без области «без дыма» туман покрыл бы весь блок раньше времени
   await smokeRegion(scene, weather ? line : null);
   const data = { [`flags.${MOD}.${KEY}`]: { step: st.step, osiy: st.osiy || "" } };
+  if (st.step < 1 && scene.flags?.[MOD]?.[WIN]) data[`flags.${MOD}.${WIN}`] = 0;      // блок как до удара: окно снова никто не видел
   if ((scene.weather || "") !== weather) data.weather = weather;
   await scene.update(data);
   await osiyToken(scene, !!st.osiy);
@@ -204,11 +244,13 @@ export async function hit(scene, { cell8 = false } = {}) {
   await apply(scene, { step: cell8 ? 2 : 1, osiy: "" }, { hitNow: true });
   emit("hit");
   const near = nearDoors(scene);
-  await gmNote(`<p><b>Удар.</b> Камера 4 запечатана, из вентиляции идёт дым, в окошке восточной двери стучит Осий.</p>`
+  await gmNote(`<p><b>Удар.</b> Камера 4 запечатана, из вентиляции идёт дым. С востока стук: ${cell8 ? "два удара, пауза, два удара" : "три удара, пауза, три удара"}. Его слышат все, а гермодверь на карте вздрагивает кольцами.</p>`
+    + `<p>Про человека за дверью не говорите. Его увидит тот, кто подойдёт к гермодвери на три клетки: вам придёт подсказка, Исповеднику — личная строка.</p>`
     + `<p>${near.length ? `У дверей 4 и 8 стояли: <b>${near.join(", ")}</b>.` : "У дверей 4 и 8 никого не было."} Кто стоял там — Ловкость Сл 12, при провале 2к6 урона и сбит с ног.</p>`
     + (out.length ? `<p>Из камеры 4 в коридор выведены: ${out.join(", ")}.</p>` : "")
     + (cell8 ? `<p>Удар вызвала камера 8: <b>дым уже на востоке</b>. Забрать гранаты и любое долгое дело там — Телосложение Сл 12, при провале 1к6 и кашель. Запаса у Осия нет: два дела — и «Тишина». Следующее нажатие — «Дым везде».</p>`
       : `<p>Следующее нажатие, «Дым на востоке», — после первого долгого дела героев или затянувшегося спора.</p>`));
+  await watchWindow(scene);
 }
 
 /** Дым на востоке (n = 2) и дым везде (n = 3). Повтор — шаг назад. */
@@ -220,8 +262,9 @@ export async function smoke(scene, n) {
   await apply(scene, { ...st, step: n });
   emit(n === 2 ? "smoke" : "smokeall");
   await gmNote(n === 2
-    ? `<p><b>Дым на востоке.</b> Любое долгое дело у камер 3, 4, 7, 8 и у гермодвери: Телосложение Сл 12. При провале 1к6 урона и кашель — помеха на проверки, пока герой не выйдет из блока.</p>`
-    : `<p><b>Дым везде.</b> Телосложение Сл 13 за каждое дело, при провале 1к6. Сервиторы включают пожарный протокол и ведут героев в ниши: вырваться — Атлетика Сл 12, Техножрец отменяет словом.${st.osiy ? "" : " Осию осталось одно нажатие."}</p>`);
+    ? `<p><b>Дым на востоке.</b> Любое долгое дело у камер 3, 4, 7, 8 и у гермодвери: Телосложение Сл 12. При провале 1к6 урона и кашель — помеха на проверки, пока герой не выйдет из блока.${st.osiy ? "" : " Стук реже: два удара, пауза, два удара."}</p>`
+    : `<p><b>Дым везде.</b> Телосложение Сл 13 за каждое дело, при провале 1к6. Сервиторы включают пожарный протокол и ведут героев в ниши: вырваться — Атлетика Сл 12, Техножрец отменяет словом.${st.osiy ? "" : " Стук — один удар. Осию осталось одно нажатие."}</p>`);
+  await watchWindow(scene);
 }
 
 /** Тишина: Осий перестаёт стучать. Повтор — шаг назад. */
@@ -257,17 +300,17 @@ export async function onWall(w, change) {
   const scene = w.parent;
   if (scene?.flags?.[MOD]?.scene !== "cells" || stateOf(scene).step >= 1) return;
   const lead = game.users.activeGM; if (lead && lead.id !== game.user.id) return;
-  const ok = await confirm("Камера 8 вскрыта", "<p>Дверь восьмой поддалась. По сценарию в эту секунду приходит <b>удар</b>: вспышка, тряска, камера 4 запечатана, в окошке восточной двери — надзиратель.</p><p>Ударить сейчас?</p>");
+  const ok = await confirm("Камера 8 вскрыта", "<p>Дверь восьмой поддалась. По сценарию в эту секунду приходит <b>удар</b>: вспышка, тряска, камера 4 запечатана, с востока — стук в гермодверь.</p><p>Ударить сейчас?</p>");
   if (ok) await hit(scene, { cell8: true });
 }
 
 /** События блока для вкладок «Карты», «Сценарий» и «Зачитки». */
 export const EVENTS = [
-  { id: "Удар", label: "УДАР", hint: "Обломок входит в камеру 4: вспышка и тряска у всех, дверь камеры падает, идёт дым, в окошке восточной двери стучит Осий. Повтор — вернуть блок как до удара.",
+  { id: "Удар", label: "УДАР", hint: "Обломок входит в камеру 4: вспышка и тряска у всех, дверь камеры падает, идёт дым, с востока стук в три удара. Осия видит тот, кто подойдёт к гермодвери. Повтор — вернуть блок как до удара.",
     on: s => stateOf(s).step >= 1, run: s => hit(s) },
-  { id: "Дым на востоке", label: "ДЫМ НА ВОСТОКЕ", hint: "Дым занимает камеры 3, 4, 7, 8 и гермодверь: долгое дело там — Телосложение Сл 12. Повтор — шаг назад.",
+  { id: "Дым на востоке", label: "ДЫМ НА ВОСТОКЕ", hint: "Дым занимает камеры 3, 4, 7, 8 и гермодверь: долгое дело там — Телосложение Сл 12. Стук редеет до двух ударов. Повтор — шаг назад.",
     on: s => stateOf(s).step >= 2, run: s => smoke(s, 2) },
-  { id: "Дым везде", label: "ДЫМ ВЕЗДЕ", hint: "Дым во всём блоке: Телосложение Сл 13 за каждое дело, сервиторы ведут героев в ниши. Повтор — шаг назад.",
+  { id: "Дым везде", label: "ДЫМ ВЕЗДЕ", hint: "Дым во всём блоке: Телосложение Сл 13 за каждое дело, сервиторы ведут героев в ниши. Стук — один удар. Повтор — шаг назад.",
     on: s => stateOf(s).step >= 3, run: s => smoke(s, 3) },
   { id: "Тишина", label: "ТИШИНА", hint: "Осий перестаёт стучать. Повтор — шаг назад.",
     on: s => stateOf(s).step >= 4 && !stateOf(s).osiy, run: s => silence(s) },
@@ -279,9 +322,9 @@ export const EVENTS = [
 
 const NEXT = [
   "Удара ещё не было. Он приходит в ту секунду, когда поддалась дверь камеры 8. Если восьмую не тронули — нажмите сами под конец сцены.",
-  "Удар был: камера 4 запечатана, Осий стучит в окошко. Следующее нажатие — после первого долгого дела героев или затянувшегося спора.",
-  "Дым на востоке: долгое дело у камер 3, 4, 7, 8 и у гермодвери — Телосложение Сл 12, при провале 1к6 и кашель.",
-  "Дым везде: Телосложение Сл 13 за каждое дело. Сервиторы ведут героев в ниши. Осию осталось одно нажатие.",
+  "Удар был: камера 4 запечатана, с востока стук в три удара. Кто подойдёт к гермодвери, увидит Осия. Следующее нажатие — после первого долгого дела героев или затянувшегося спора.",
+  "Дым на востоке: долгое дело у камер 3, 4, 7, 8 и у гермодвери — Телосложение Сл 12, при провале 1к6 и кашель. Стук в два удара.",
+  "Дым везде: Телосложение Сл 13 за каждое дело. Сервиторы ведут героев в ниши. Стук в один удар: Осию осталось одно нажатие.",
   "Тишина. Осий перестал стучать.",
 ];
 
@@ -308,7 +351,8 @@ let AC = null, quietUntil = 0, knockT = null;
 function ctx() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch { AC = null; } return AC; }
 function vol() { let v = 0.7; try { const iv = Number(game.settings.get("core", "globalInterfaceVolume")); if (Number.isFinite(iv)) v *= iv; } catch { /* нет */ } return v; }
 
-function sound(kind) {
+const KNOCK_AT = [0, 0.34, 0.68];
+function sound(kind, n = 3) {
   const c = ctx(); if (!c) return;
   const t0 = c.currentTime + 0.03, out = c.createGain(); out.gain.value = vol(); out.connect(c.destination);
   const noise = (at, d, type, f0, f1, a, q = 0.8) => {
@@ -331,7 +375,7 @@ function sound(kind) {
     for (let i = 0; i < 9; i++) noise(0.4 + Math.random() * 3.6, 0.05, "bandpass", 3000 + Math.random() * 4000, 2000, 0.07, 6);   // сыплется мелочь
     noise(6.1, 0.35, "lowpass", 260, 70, 0.7); tone(6.1, 0.4, "sine", 70, 38, 0.6, 0.004);                    // гравитация вернулась: всё падает разом
     [6.9, 7.12, 7.34].forEach(at => tone(at, 0.09, "square", 1760, 1760, 0.07, 0.003));                      // ошейники пищат хором
-  } else if (kind === "knock") { [0, 0.34, 0.68].forEach((at, i) => knock(at, 0.3 - i * 0.03)); }
+  } else if (kind === "knock") { KNOCK_AT.slice(0, n).forEach((at, i) => knock(at, 0.3 - i * 0.03)); }
   else if (kind === "silence") { knock(0, 0.22); knock(1.1, 0.13); }
   else if (kind === "smoke") { noise(0, 3.2, "bandpass", 5200, 3800, 0.1, 0.5); noise(0.4, 2.4, "highpass", 6000, 7000, 0.04); }
   else if (kind === "smokeall") { noise(0, 4, "bandpass", 4600, 3000, 0.13, 0.5); [1.2, 1.5, 1.8].forEach(at => tone(at, 0.12, "square", 440, 430, 0.04)); }
@@ -386,13 +430,37 @@ export function play(fx) {
 }
 
 const knocking = () => { const sc = globalThis.canvas?.scene, st = stateOf(sc); return sc?.flags?.[MOD]?.scene === "cells" && st.step >= 1 && st.step <= 3 && !st.osiy; };
-/** Стук в стекло: пока Осий жив и снаружи, его слышат все, кто на сцене блока. */
+/** Сколько ударов в стуке: воздух у Осия кончается, и с каждым нажатием часов он стучит реже — три, два, один. */
+export const beats = st => (st.step <= 1 ? 3 : st.step === 2 ? 2 : 1);
+/** Стук видно: гермодверь на карте вздрагивает кольцами в такт ударам. Кольца лежат поверх тумана войны,
+ *  поэтому их видит и тот, кто у двери ещё не был: стол понимает, откуда звук, и идёт смотреть. */
+function rings(n) {
+  const P = globalThis.PIXI, cv = globalThis.canvas, layer = cv?.interface ?? cv?.controls, tk = cv?.app?.ticker;
+  if (!P?.Graphics || !layer?.addChild || !tk || !cv.scene) return;
+  const sc = cv.scene, c = hatch(sc), x = (c[0] + c[2]) / 2, y = (c[1] + c[3]) / 2, gs = sc.grid?.size || 128;
+  KNOCK_AT.slice(0, n).forEach((at, i) => setTimeout(() => {
+    if (globalThis.canvas?.scene !== sc || layer.destroyed) return;          // сцену сменили, пока ждали удара
+    const g = new P.Graphics(); g.eventMode = "none"; layer.addChild(g);
+    const T = 1100, t0 = performance.now(), a0 = 0.8 - i * 0.12;
+    const tick = () => {
+      if (g.destroyed) return tk.remove(tick);
+      const k = Math.min(1, (performance.now() - t0) / T), e = 1 - (1 - k) * (1 - k);
+      const z = Math.max(0.05, cv.stage?.scale?.x || 1);                    // толщина линии — в пикселях экрана: кольца видно и на отдалённой карте
+      g.clear();
+      g.lineStyle({ width: (6 - 3 * k) / z, color: 0xdfeaff, alpha: a0 * (1 - k) }); g.drawCircle(x, y, gs * (0.3 + 2.6 * e));
+      g.lineStyle({ width: 2.5 / z, color: 0xdfeaff, alpha: a0 * 0.5 * (1 - k) }); g.drawCircle(x, y, gs * (0.2 + 1.4 * e));
+      if (k >= 1) { tk.remove(tick); g.destroy(); }
+    };
+    tk.add(tick);
+  }, at * 1000));
+}
+/** Стук в стекло: пока Осий жив и снаружи, его слышат и видят все, кто на сцене блока. */
 export function syncKnock() {
   if (!knocking()) { clearTimeout(knockT); knockT = null; return; }
   if (knockT) return;
   const tick = () => {
     if (!knocking()) { knockT = null; return; }
-    if (Date.now() >= quietUntil) sound("knock");
+    if (Date.now() >= quietUntil) { const n = beats(stateOf(globalThis.canvas?.scene)); sound("knock", n); try { rings(n); } catch (e) { console.warn(`${MOD} | кольца стука`, e); } }
     knockT = setTimeout(tick, 5200 + Math.random() * 4200);
   };
   knockT = setTimeout(tick, 2600);

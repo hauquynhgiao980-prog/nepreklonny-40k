@@ -80,6 +80,7 @@ Hooks.once("ready", () => {
   const knock = () => { try { Impact.syncKnock(); } catch (e) { console.error(`${S.MOD} | стук`, e); } };
   Hooks.on("canvasReady", knock); Hooks.on("updateScene", knock); knock();
   Hooks.on("updateWall", (w, ch) => { Impact.onWall(w, ch).catch(e => console.error(`${S.MOD} | удар`, e)); });
+  Hooks.on("updateToken", (t, ch) => { try { Impact.onToken(t, ch); } catch (e) { console.error(`${S.MOD} | окно гермодвери`, e); } });
   // сервиторы блока: обход ведёт один мастер; пересобрать, когда сменилась сцена, флаг или состав мастеров
   const patrol = () => { try { Patrol.sync(); } catch (e) { console.error(`${S.MOD} | сервиторы`, e); } };
   Hooks.on("canvasReady", patrol); Hooks.on("updateScene", patrol); Hooks.on("userConnected", patrol); patrol();
@@ -106,7 +107,7 @@ Hooks.once("ready", () => {
   if (mod) mod.api = Object.assign(mod.api || {}, { dela: { panel, state: S.get, update: S.update, reset: resetGame, resetDialog, openAnketa: S.openAnketa, assign: S.assign, startTrial: S.startTrial, trial, togglePad,
     servitor: { look: Servitor.look, calm: Servitor.calm, scare: Servitor.scare },
     hack: { open: Hack.openGame, start: () => Hack.forceStart(), abort: () => Hack.abortGame(), roll: Hack.rollHacker, show: () => Hack.hackUI.showGM(), trial: n => Hack.openTrial(n) },
-    impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play },
+    impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play, watch: Impact.watchWindow, beats: Impact.beats },
     blockfx: { sync: BlockFx.sync, destroy: BlockFx.destroy, active: BlockFx.active },
     patrol: { toggle: Patrol.toggle, on: Patrol.isOn, ensure: Patrol.ensure, reset: Patrol.resetScene, routes: Patrol.ROUTES },
     nudge: { notes: Nudge.sendNotes, rumors: Nudge.sendRumors, whisper: Nudge.whisper, voice: Nudge.voice } } });

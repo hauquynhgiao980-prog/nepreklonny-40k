@@ -36,6 +36,16 @@ function chatCopy(uid, title, text) {
   return ChatMessage.create({ content: `<div class="nk-note-chat"><b>${title}</b><p>${text}</p></div>`, whisper: [uid, ...gmIds()], speaker: { alias: "Непреклонный" } });
 }
 
+/** Личная строка одному герою по классу: карточкой на экране и шёпотом в чат. Вернёт имя героя или null, если такого за столом нет. */
+export async function sendLine(cls, text, title = "ЛИЧНОЕ · ТОЛЬКО ТЕБЕ") {
+  if (!game.user.isGM) return null;
+  const x = cast().find(c => c.hero.cls === cls); if (!x) return null;
+  const body = g(text, x.hero.gender);
+  if (x.user?.active) game.socket.emit(S.SOCKET, { t: "nk.note", to: x.uid, kind: "note", title, text: body });
+  await chatCopy(x.uid, "Личная строка", body);
+  return x.hero.name;
+}
+
 /** Раздать личные записки: каждому — своя, втайне. */
 export async function sendNotes() {
   if (!game.user.isGM) return;
