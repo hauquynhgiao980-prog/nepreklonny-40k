@@ -113,10 +113,14 @@ const list = c => c?.contents ?? [...(c ?? [])];
 const stageTiles = scene => list(scene.tiles).filter(t => t.flags?.[MOD]?.role === "stage");
 let stageT = null, hitAt = 0;
 
-/** Тайл живой карты: calm — спокойная петля, hit — ролик удара (один раз), alarm — аварийная петля.
+/** Тайл живой карты: hit — ролик удара (один раз), alarm — аварийная петля; calm — тайла нет, карта чёткая.
  *  Новый тайл кладётся поверх прежнего, прежний убирается, когда новый уже играет: карта не моргает. */
 async function stage(scene, want) {
   const all = stageTiles(scene), top = all.reduce((a, t) => (!a || t.sort > a.sort ? t : a), null);
+  if (want === "calm") {            // до удара большого видео нет: чёткая карта фоном и живые эффекты поверх (blockfx.mjs)
+    if (all.length) await scene.deleteEmbeddedDocuments("Tile", all.map(t => t.id));
+    return;
+  }
   if (top?.flags?.[MOD]?.stage === want && all.length === 1) return;
   if (top?.flags?.[MOD]?.stage !== want) {
     await scene.createEmbeddedDocuments("Tile", [{ texture: { src: MAPS + STAGE[want] }, x: 0, y: 0, width: scene.width, height: scene.height,

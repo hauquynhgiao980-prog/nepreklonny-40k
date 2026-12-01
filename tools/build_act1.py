@@ -135,17 +135,13 @@ def build_scenes():
     out = []
     # пролог: видео мостика не входит в репозиторий — положите файл в maps/00_bridge/
     sid, s = scene('bridge', 'Пролог. Мостик', 0, 2176, 3840, M + '00_bridge/bridge_intact_2176x3840.mp4'); out.append(s)
-    # тюремный блок: статичная карта фоном, поверх — тайл живой карты (петля; «Удар» кладёт ролик и аварийную петлю)
-    # и скрытые тайлы: Осий у гермодвери (показывает «Удар», прячут «Тишина» и спасение) и потоки воздуха
+    # тюремный блок: чёткая статичная карта фоном. До удара большого видео нет: движение рисует модуль (scripts/dela/blockfx.mjs).
+    # «Удар» кладёт тайлом ролик и аварийную петлю. Скрытые тайлы: Осий у гермодвери и потоки воздуха в коридоре.
     sid = fid('scene', 'cells'); C = M + '01_prison_block/'
-    tl = [tile(sid, fid('tile', 'cells-stage'), 'stage', C + 'prison_ambient_3764x2024.mp4', 0, 0, 7530, 4048, False, 1,
-               {"loop": True, "autoplay": True, "volume": 0}),
-          tile(sid, fid('tile', 'cells-osiy'), 'osiy', C + 'osiy_hang_loop_864x1152.webm', 6990, 1680, 540, 720, True, 5000,
+    tl = [tile(sid, fid('tile', 'cells-osiy'), 'osiy', C + 'osiy_hang_loop_864x1152.webm', 6990, 1680, 540, 720, True, 5000,
                {"loop": True, "autoplay": False, "volume": 0}),
-          # потоки воздуха в коридоре после удара: к гермодвери и к двери камеры IV; показывает «Удар»
           tile(sid, fid('tile', 'cells-air'), 'air', C + 'air_flow_3256x336.webm', 424, 1690, 6512, 672, True, 4000,
                {"loop": True, "autoplay": False, "volume": 0})]
-    tl[0]["flags"][MOD]["stage"] = "calm"
     _, s = scene('cells', '0. Тюремный блок', 1, 7530, 4048, C + 'prison_block_7530x4048.webp', tiles=tl, grid=200); out.append(s)
     sid = fid('scene', 'post')
     snd = [sound(sid, 'vox', M + '02_guard_post/vox_imperator_zashishaet.ogg', 1750, 520, 40, 0.6)]

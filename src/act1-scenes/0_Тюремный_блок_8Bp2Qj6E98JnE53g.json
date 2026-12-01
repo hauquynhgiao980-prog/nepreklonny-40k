@@ -2659,52 +2659,6 @@
  "templates": [],
  "tiles": [
   {
-   "_id": "iooAKDeM4AL77obl",
-   "texture": {
-    "src": "modules/nepreklonny-40k/maps/01_prison_block/prison_ambient_3764x2024.mp4",
-    "anchorX": 0.5,
-    "anchorY": 0.5,
-    "offsetX": 0,
-    "offsetY": 0,
-    "fit": "fill",
-    "scaleX": 1,
-    "scaleY": 1,
-    "rotation": 0,
-    "tint": "#ffffff",
-    "alphaThreshold": 0.75
-   },
-   "width": 7530,
-   "height": 4048,
-   "x": 0,
-   "y": 0,
-   "elevation": 0,
-   "sort": 1,
-   "rotation": 0,
-   "alpha": 1,
-   "hidden": false,
-   "locked": true,
-   "restrictions": {
-    "light": false,
-    "weather": false
-   },
-   "occlusion": {
-    "mode": 0,
-    "alpha": 0
-   },
-   "flags": {
-    "nepreklonny-40k": {
-     "role": "stage",
-     "stage": "calm"
-    }
-   },
-   "_key": "!scenes.tiles!8Bp2Qj6E98JnE53g.iooAKDeM4AL77obl",
-   "video": {
-    "loop": true,
-    "autoplay": true,
-    "volume": 0
-   }
-  },
-  {
    "_id": "wmZwnv0GkTO93Dce",
    "texture": {
     "src": "modules/nepreklonny-40k/maps/01_prison_block/osiy_hang_loop_864x1152.webm",
