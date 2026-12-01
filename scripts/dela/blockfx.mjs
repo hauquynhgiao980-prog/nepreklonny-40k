@@ -1,6 +1,6 @@
 // Живые эффекты тюремного блока. Карта — чёткая неподвижная картинка 7530×4048; всё, что на ней движется до удара,
 // рисует видеокарта прямо на сцене: огоньки свечей, красные таблички, строка развёртки на когитаторах, пар в коридоре,
-// разряды у двери камеры VIII. Видео на всю карту нет: оно либо мутное (половинный размер), либо даёт рывки (полный).
+// барахлящие лампы, разряды у двери камеры VIII. Видео на всю карту нет: оно либо мутное (половинный размер), либо даёт рывки (полный).
 // Якоря эффектов — источники света сцены (по ролям из разметки), поэтому при правке разметки эффекты едут вместе с ней.
 // Слой живёт в canvas.primary под жетонами: его гасит туман войны и тьма, как саму карту. После удара слой убирается:
 // там поверх карты идёт ролик.
@@ -12,8 +12,17 @@ const DOORS_X = [1612, 3206, 4800, 6395], F0 = 1699, F1 = 2349;
 const STEAM = [...DOORS_X.map(x => ({ x: x - 900, y: F0 - 72, dx: 0.1, dy: 1 })), ...DOORS_X.map(x => ({ x: x - 900, y: F1 + 72, dx: -0.1, dy: -1 }))];
 const STEAM_ORDER = [0, 6, 3, 5, 1, 7, 2, 4], STEAM_EVERY = 4;      // один выброс раз в 4 с, каждый раз из другого клапана
 const ARC = { x: 6395, y: 2645, hw: 211, loop: 16, bursts: [[2.3, 0.35, 1], [7.9, 0.45, 0.9], [8.55, 0.15, 0.6], [12.6, 0.4, 1]] };
+// вспышка разряда на миг высвечивает тёмную камеру VIII: поверх кладётся её осветлённая картинка (вырез карты x 5654–7141, y 2349–3860)
+const FLASH = { src: `modules/${MOD}/maps/01_prison_block/cell8_flash.webp`, x: 5654, y: 2349, w: 1487, h: 1511 };
+// экраны когитаторов камер I–V: середина экрана в координатах камеры I; нижний ряд — зеркало
+const MAP_H = 4048, CELL_X = [870, 2465, 4059, 5654];
+const SCREENS = [1, 2, 3, 4, 5].map(n => ({ x: 1287 + CELL_X[(n - 1) % 4] - CELL_X[0], y: n >= 5 ? MAP_H - 362 : 362, dir: n >= 5 ? -1 : 1 }));
+// две лампы коридора барахлят: гаснут и вспыхивают сериями (уровни яркости по шагам в 0,09 с), раз за петлю в 16 с
+const BLINK = [{ x: 2404, y: 1488, t0: 2.9, pat: [0.1, 1, 0.15, 0.1, 1, 0.5, 0.1, 0.9, 0.2, 1] }, { x: 5593, y: 2559, t0: 11.3, pat: [0.3, 1, 0.2, 0.6, 0.1, 1] }];
+const BLINK_STEP = 0.09, LOOP = 16;
 
 let fx = null;       // { sceneId, root, tick, ... } пока слой стоит
+let fxRoom = null;   // картинка вспышки в камере VIII: её текстура общая с кешем, при разборе слоя не уничтожается
 
 const isBlock = s => s?.flags?.[MOD]?.scene === "cells" && (s.width || 0) > 6000;
 const calm = s => !((s.flags?.[MOD]?.impact?.step ?? 0) >= 1);
@@ -41,7 +50,9 @@ function textures() {
     r.addColorStop(0, "rgba(255,255,255,0)"); r.addColorStop(0.5, "rgba(255,255,255,1)"); r.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = r; g.fillRect(0, 0, w, h);
   });
-  return { glow, puff, line };
+  // полоса с мягкими краями: ею гасится лампа, и свечение по её кромке не остаётся рамкой
+  const bar = canvasTex(256, 32, (g, w, h) => { g.filter = "blur(4px)"; g.fillStyle = "#fff"; g.fillRect(10, 9, w - 20, h - 18); });
+  return { glow, puff, line, bar };
 }
 const rnd = (a, b) => a + Math.random() * (b - a);
 // плавный шум из трёх синусов со своими фазами: у каждого огонька свой ритм
@@ -70,7 +81,7 @@ function bolt(a, b, amp, depth = 5) {
 
 // ---------------------------------------------------------------- сборка слоя
 function build(scene) {
-  const T = textures(), d = canvas.dimensions ?? {}, ox = d.sceneX ?? 0, oy = d.sceneY ?? 0, H = scene.height;
+  const T = textures(), d = canvas.dimensions ?? {}, ox = d.sceneX ?? 0, oy = d.sceneY ?? 0;
   const root = new PIXI.Container();
   root.eventMode = "none"; root.interactiveChildren = false;
   // под жетонами, над тайлами: слой рисунков
@@ -87,15 +98,21 @@ function build(scene) {
   }
   // красные сигнальные таблички: волна с востока на запад, период 2 с
   for (const l of lights.filter(x => role(x) === "red")) {
-    const s = sprite(T.glow, l.x, l.y, 150, 190, 0xff2a18), ph = (l.x - ox) / (scene.width || 7530);
-    root.addChild(s);
-    anim.push(t => { const p = Math.max(0, Math.sin(TAU * (t / 2 + ph))); s.alpha = 0.05 + 0.5 * p * p; });
+    const off = sprite(PIXI.Texture.WHITE, l.x, l.y, 62, 52, 0x000000, false), s = sprite(T.glow, l.x, l.y, 150, 190, 0xff2a18), ph = (l.x - ox) / (scene.width || 7530);
+    root.addChild(off, s);
+    anim.push(t => { const p = Math.max(0, Math.sin(TAU * (t / 2 + ph))), q = p * p; s.alpha = 0.04 + 0.52 * q; off.alpha = 0.55 * (1 - q); });
+  }
+  // барахлящие лампы коридора: полоса гаснет, вокруг темнеет
+  for (const b of BLINK) {
+    const strip = sprite(T.bar, b.x + ox, b.y + oy, 790, 84, 0x000000, false), halo = sprite(T.glow, b.x + ox, b.y + oy + (b.y < MAP_H / 2 ? 150 : -150), 1500, 800, 0x000000, false);
+    strip.alpha = 0; halo.alpha = 0; root.addChild(halo, strip);
+    anim.push(t => { const k = Math.floor(((t % LOOP) - b.t0) / BLINK_STEP), lvl = k >= 0 && k < b.pat.length ? b.pat[k] : 1; strip.alpha = 0.96 * (1 - lvl); halo.alpha = 0.34 * (1 - lvl); });
   }
   // экраны когитаторов: зелёная строка развёртки, в нижнем ряду — в обратную сторону (камеры зеркальные)
-  lights.filter(x => role(x).startsWith("screen")).forEach((l, k) => {
-    const w = 88, h = 72, dir = (l.y - oy) > H / 2 ? -1 : 1, s = sprite(T.line, l.x, l.y, w, 9, 0x6dff8a), dim = sprite(T.glow, l.x, l.y, w * 1.6, h * 1.6, 0x58e0b0);
+  SCREENS.forEach((c, k) => {
+    const w = 88, h = 72, x = c.x + ox, y = c.y + oy, s = sprite(T.line, x, y, w, 9, 0x6dff8a), dim = sprite(T.glow, x, y, w * 1.6, h * 1.6, 0x58e0b0);
     root.addChild(dim, s);
-    anim.push(t => { const p = ((t + 0.3 * k) / 1.6) % 1, off = (p - 0.5) * (h + 6) * dir; s.y = l.y + off; s.alpha = 0.5; dim.alpha = 0.05 + 0.04 * Math.sin(TAU * t * 2.5 + k); });
+    anim.push(t => { const p = ((t + 0.3 * k) / 1.6) % 1, off = (p - 0.5) * (h + 6) * c.dir; s.y = y + off; s.alpha = 0.5; dim.alpha = 0.05 + 0.04 * Math.sin(TAU * t * 2.5 + k); });
   });
   // пар: выброс из клапана, клубы расползаются и тают
   const steam = new PIXI.Container(); root.addChild(steam);
@@ -121,7 +138,9 @@ function build(scene) {
   // разряды у двери VIII: вспышка голубого света и ломаные молнии между перилами лестницы
   if (lights.some(x => role(x) === "arc") || !lights.length) {
     const ax = ARC.x + ox, ay = ARC.y + oy, flash = sprite(T.glow, ax, ay, 1300, 1100, 0x6fa8ff), g = new PIXI.Graphics();
-    g.blendMode = PIXI.BLEND_MODES.ADD; flash.alpha = 0; root.addChild(flash, g);
+    const room = new PIXI.Sprite(PIXI.Texture.from(FLASH.src)); room.position.set(FLASH.x + ox, FLASH.y + oy); room.width = FLASH.w; room.height = FLASH.h;
+    room.blendMode = PIXI.BLEND_MODES.ADD; room.alpha = 0; fxRoom = room;
+    g.blendMode = PIXI.BLEND_MODES.ADD; flash.alpha = 0; root.addChild(room, flash, g);
     let redraw = 0;
     anim.push((t, dt) => {
       const tt = t % ARC.loop; let lvl = 0, act = false;
@@ -129,7 +148,7 @@ function build(scene) {
         if (tt >= t0 && tt < t0 + dur) { lvl = a; act = true; } else if (tt >= t0 + dur && tt < t0 + dur + 0.12) lvl = Math.max(lvl, a * 0.5 * (1 - (tt - t0 - dur) / 0.12));
       }
       if (act) lvl *= rnd(0.45, 1);
-      flash.alpha = 0.22 * lvl;
+      flash.alpha = 0.3 * lvl; room.alpha = 0.6 * lvl;
       redraw -= dt;
       if (!act) { if (g.geometry?.graphicsData?.length) g.clear(); return; }
       if (redraw > 0) return;
@@ -159,6 +178,7 @@ export function destroy() {
   if (!fx) return;
   try { canvas.app?.ticker?.remove(fx.tick); } catch (e) { /* холст уже разобран */ }
   try { fx.root.parent?.removeChild(fx.root); fx.root.destroy({ children: true }); } catch (e) { /* слой ушёл вместе с холстом */ }
+  fxRoom = null;
   for (const t of Object.values(fx.tex)) { try { t.destroy(true); } catch (e) { /* текстура ушла вместе с холстом */ } }
   fx = null;
 }
