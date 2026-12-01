@@ -156,7 +156,7 @@ async function playHit(scene) {
   stageT = setTimeout(() => { if (stateOf(scene).step >= 1) stage(scene, "alarm").catch(e => console.warn(`${MOD} | аварийная петля`, e)); }, HIT_MS);
 }
 
-/** Привести сцену к состоянию: дверь камеры 4, дым, фишка надзирателя, флаг. hitNow — удар случился только что: сначала ролик. */
+/** Привести сцену к состоянию: дверь камеры 4 и окно в ней, дым, фишка надзирателя, флаг. hitNow — удар случился только что: сначала ролик. */
 async function apply(scene, st, { hitNow = false } = {}) {
   if (isNew(scene)) {
     if (hitNow) await playHit(scene);
@@ -164,8 +164,9 @@ async function apply(scene, st, { hitNow = false } = {}) {
     else { clearTimeout(stageT); await stage(scene, st.step >= 1 ? "alarm" : "calm"); }
     await dress(scene, st);
   }
-  const w4 = wallOf(scene, "cell4"), ds = st.step >= 1 ? DOOR.LOCKED : DOOR.OPEN;
-  if (w4 && w4.ds !== ds) await scene.updateEmbeddedDocuments("Wall", [{ _id: w4.id, ds }]);
+  // дверь камеры IV: после удара заперта, но в ней окно — вблизи (до трёх клеток) через него видно рану в камере; до удара дверь открыта
+  const w4 = wallOf(scene, "cell4"), hit = st.step >= 1, ds = hit ? DOOR.LOCKED : DOOR.OPEN, s4 = hit ? 30 : 20;
+  if (w4 && (w4.ds !== ds || w4.sight !== s4)) await scene.updateEmbeddedDocuments("Wall", [{ _id: w4.id, ds, sight: s4, threshold: { light: null, sight: hit ? 15 : null, sound: null, attenuation: false } }]);
   const smoke = st.step >= 1 && st.osiy !== "fast" && hasFog() && !isNew(scene);      // на новой карте вместо тумана — потоки воздуха
   const line = smoke ? geo(scene).clear[st.step] ?? null : null;
   const weather = smoke && (canSuppress() || st.step >= 3) ? "fog" : "";       // без области «без дыма» туман покрыл бы весь блок раньше времени
