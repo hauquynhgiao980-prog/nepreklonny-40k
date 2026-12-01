@@ -2724,7 +2724,7 @@
    "x": 6990,
    "y": 1680,
    "elevation": 0,
-   "sort": 50,
+   "sort": 5000,
    "rotation": 0,
    "alpha": 1,
    "hidden": true,
@@ -2743,6 +2743,51 @@
     }
    },
    "_key": "!scenes.tiles!8Bp2Qj6E98JnE53g.wmZwnv0GkTO93Dce",
+   "video": {
+    "loop": true,
+    "autoplay": false,
+    "volume": 0
+   }
+  },
+  {
+   "_id": "39YMLiLCwdnFMpsB",
+   "texture": {
+    "src": "modules/nepreklonny-40k/maps/01_prison_block/air_flow_3256x336.webm",
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "fit": "fill",
+    "scaleX": 1,
+    "scaleY": 1,
+    "rotation": 0,
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 6512,
+   "height": 672,
+   "x": 424,
+   "y": 1690,
+   "elevation": 0,
+   "sort": 4000,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": true,
+   "locked": true,
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "flags": {
+    "nepreklonny-40k": {
+     "role": "air"
+    }
+   },
+   "_key": "!scenes.tiles!8Bp2Qj6E98JnE53g.39YMLiLCwdnFMpsB",
    "video": {
     "loop": true,
     "autoplay": false,

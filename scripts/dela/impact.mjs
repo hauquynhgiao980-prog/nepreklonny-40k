@@ -127,23 +127,22 @@ async function stage(scene, want) {
   if (old.length) setTimeout(() => { scene.deleteEmbeddedDocuments("Tile", old.filter(id => scene.tiles.get(id))).catch(e => console.warn(`${MOD} | тайл карты`, e)); }, 1500);
 }
 
-/** Свет, звук и окно гермодвери под шаг часов. after — удар уже был; osiyOut — Осий жив и снаружи.
- *  После удара в блоке дым, и точечный свет даёт в нём круги: все источники гаснут, остаётся ровный общий свет без анимации. */
-const NEVER = new Set(["alarm", "breach"]);       // источники первой раскладки: если остались в мире, не зажигать
+/** Обстановка под шаг часов: рёв пробоины, потоки воздуха в коридоре, окно гермодвери, тайл Осия.
+ *  after — удар уже был; osiyOut — Осий жив и снаружи.
+ *  Свет сцены удар не трогает (решено с мастером 01.12): лампы и свечи горят как до удара. Тумана на новой карте нет:
+ *  он затемнял блок; вместо него — прозрачный тайл потоков воздуха к гермодвери и к двери камеры IV. */
 async function dress(scene, st) {
   const after = st.step >= 1, osiyOut = after && st.step <= 3 && !st.osiy;
-  const off = l => after || NEVER.has(l.flags[MOD].role);
-  const lu = list(scene.lights).filter(l => l.flags?.[MOD]?.role && !!l.hidden !== off(l)).map(l => ({ _id: l.id, hidden: off(l) }));
-  if (lu.length) await scene.updateEmbeddedDocuments("AmbientLight", lu);
   const su = list(scene.sounds).filter(x => x.flags?.[MOD]?.role === "wind" && x.hidden === after).map(x => ({ _id: x.id, hidden: !after }));
   if (su.length) await scene.updateEmbeddedDocuments("AmbientSound", su);
   // гермодверь: пока Осий держится за люк, вблизи через окно видно отсек; до удара и после — глухая
   const wr = wallOf(scene, "exitR"), sight = osiyOut ? 30 : 20;
   if (wr && wr.sight !== sight) await scene.updateEmbeddedDocuments("Wall", [{ _id: wr.id, sight, threshold: { light: null, sight: osiyOut ? 15 : null, sound: null, attenuation: false } }]);
-  const ot = list(scene.tiles).filter(t => t.flags?.[MOD]?.role === "osiy" && !!t.hidden === osiyOut).map(t => ({ _id: t.id, hidden: !osiyOut, "video.autoplay": osiyOut }));
-  if (ot.length) await scene.updateEmbeddedDocuments("Tile", ot, { playVideo: osiyOut, offset: 0 });
-  const dark = after ? 0.35 : 0.25;
-  if (Math.abs((scene.environment?.darknessLevel ?? 0) - dark) > 0.01) await scene.update({ "environment.darknessLevel": dark });
+  const show = { osiy: osiyOut, air: after };
+  for (const on of [true, false]) {          // показать и спрятать — разными правками: у показа ролик стартует с начала
+    const tu = list(scene.tiles).filter(t => show[t.flags?.[MOD]?.role] === on && !!t.hidden === on).map(t => ({ _id: t.id, hidden: !on, "video.autoplay": on }));
+    if (tu.length) await scene.updateEmbeddedDocuments("Tile", tu, { playVideo: on, offset: 0 });
+  }
 }
 
 /** Ролик удара, за ним аварийная петля. Если мастер перезагрузился посреди ролика — петлю доставит apply(). */
@@ -163,7 +162,7 @@ async function apply(scene, st, { hitNow = false } = {}) {
   }
   const w4 = wallOf(scene, "cell4"), ds = st.step >= 1 ? DOOR.LOCKED : DOOR.OPEN;
   if (w4 && w4.ds !== ds) await scene.updateEmbeddedDocuments("Wall", [{ _id: w4.id, ds }]);
-  const smoke = st.step >= 1 && st.osiy !== "fast" && hasFog();
+  const smoke = st.step >= 1 && st.osiy !== "fast" && hasFog() && !isNew(scene);      // на новой карте вместо тумана — потоки воздуха
   const line = smoke ? geo(scene).clear[st.step] ?? null : null;
   const weather = smoke && (canSuppress() || st.step >= 3) ? "fog" : "";       // без области «без дыма» туман покрыл бы весь блок раньше времени
   await smokeRegion(scene, weather ? line : null);
