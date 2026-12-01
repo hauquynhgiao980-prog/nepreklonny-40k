@@ -7,22 +7,28 @@
 import * as S from "./state.mjs";
 
 const MOD = S.MOD, TAU = Math.PI * 2;
-// коридор новой карты: пар бьёт из клапанов под потолком между дверями, разряды — у порога камеры VIII
-const DOORS_X = [1612, 3206, 4800, 6395], F0 = 1699, F1 = 2349;
-const STEAM = [...DOORS_X.map(x => ({ x: x - 900, y: F0 - 72, dx: 0.1, dy: 1 })), ...DOORS_X.map(x => ({ x: x - 900, y: F1 + 72, dx: -0.1, dy: -1 }))];
-const STEAM_ORDER = [0, 6, 3, 5, 1, 7, 2, 4], STEAM_EVERY = 4;      // один выброс раз в 4 с, каждый раз из другого клапана
+// Размеры, места и время эффектов сняты с прежнего ролика блока (петля 16 с) покадровым сравнением.
+// Коридор: пар бьёт из четырёх клапанов под потолком, по очереди, раз в 4 с; облако доходит до середины коридора.
+const F0 = 1699, F1 = 2349;
+const STEAM = [{ x: 712, y: F0 - 72, dx: 0.2, dy: 1 }, { x: 3900, y: F1 + 72, dx: 0, dy: -1 }, { x: 5495, y: F0 - 72, dx: 0.1, dy: 1 }, { x: 2306, y: F1 + 72, dx: -0.08, dy: -1 }];
+const STEAM_EVERY = 4, STEAM_T0 = 1.4;
 const ARC = { x: 6395, y: 2645, hw: 211, loop: 16, bursts: [[2.3, 0.35, 1], [7.9, 0.45, 0.9], [8.55, 0.15, 0.6], [12.6, 0.4, 1]] };
-// вспышка разряда на миг высвечивает тёмную камеру VIII: поверх кладётся её осветлённая картинка (вырез карты x 5654–7141, y 2349–3860)
-const FLASH = { src: `modules/${MOD}/maps/01_prison_block/cell8_flash.webp`, x: 5654, y: 2349, w: 1487, h: 1511 };
+// вспышка разряда на миг высвечивает правую треть блока: камеру VIII, коридор перед ней и пробоину за дверью.
+// Поверх карты кладётся картинка прироста света (вырез карты x 4600–7528, y 1300–3900, вдвое меньше по размеру)
+const FLASH = { src: `modules/${MOD}/maps/01_prison_block/block_flash.webp`, x: 4600, y: 1300, w: 2928, h: 2600 };
 // экраны когитаторов камер I–V: середина экрана в координатах камеры I; нижний ряд — зеркало
 const MAP_H = 4048, CELL_X = [870, 2465, 4059, 5654];
 const SCREENS = [1, 2, 3, 4, 5].map(n => ({ x: 1287 + CELL_X[(n - 1) % 4] - CELL_X[0], y: n >= 5 ? MAP_H - 362 : 362, dir: n >= 5 ? -1 : 1 }));
-// две лампы коридора барахлят: гаснут и вспыхивают сериями (уровни яркости по шагам в 0,09 с), раз за петлю в 16 с
-const BLINK = [{ x: 2404, y: 1488, t0: 2.9, pat: [0.1, 1, 0.15, 0.1, 1, 0.5, 0.1, 0.9, 0.2, 1] }, { x: 5593, y: 2559, t0: 11.3, pat: [0.3, 1, 0.2, 0.6, 0.1, 1] }];
-const BLINK_STEP = 0.09, LOOP = 16;
+// лампы барахлят: гаснут и вспыхивают сериями (уровни яркости по шагам), раз за петлю в 16 с. Как в ролике — лампа в камере V
+// и лампа коридора над дверью II; лампа у двери VIII добавлена сверх ролика. w, h — полоса лампы; hw, hh, hy — тень вокруг неё
+const BLINK = [
+  { x: 1907, y: 3836, w: 330, h: 64, hw: 900, hh: 620, hy: -170, t0: 2.9, pat: [0.42, 1, 0.45, 0.42, 1, 0.68, 0.43, 1, 0.48] },
+  { x: 2406, y: 1491, w: 790, h: 84, hw: 1500, hh: 800, hy: 150, t0: 11.3, pat: [0.38, 1, 0.3, 0.65, 0.21, 1, 0.55] },
+  { x: 5593, y: 2559, w: 790, h: 84, hw: 1500, hh: 800, hy: -150, t0: 6.6, pat: [0.3, 1, 0.2, 0.6, 0.1, 1] }];
+const BLINK_STEP = 0.06, LOOP = 16;
 
 let fx = null;       // { sceneId, root, tick, ... } пока слой стоит
-let fxRoom = null;   // картинка вспышки в камере VIII: её текстура общая с кешем, при разборе слоя не уничтожается
+let fxRoom = null;   // картинка вспышки правой трети блока: её текстура общая с кешем, при разборе слоя не уничтожается
 
 const isBlock = s => s?.flags?.[MOD]?.scene === "cells" && (s.width || 0) > 6000;
 const calm = s => !((s.flags?.[MOD]?.impact?.step ?? 0) >= 1);
@@ -40,10 +46,13 @@ function textures() {
     r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.25, "rgba(255,255,255,.55)"); r.addColorStop(0.6, "rgba(255,255,255,.14)"); r.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = r; g.fillRect(0, 0, w, w);
   });
-  const puff = canvasTex(128, 128, (g, w) => {
-    const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
-    r.addColorStop(0, "rgba(255,255,255,.9)"); r.addColorStop(0.5, "rgba(255,255,255,.38)"); r.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = r; g.fillRect(0, 0, w, w);
+  // клуб пара: несколько мягких комков со случайным сдвигом, чтобы облако было рваным, а не ровным пятном; три разных рисунка
+  const puff = () => canvasTex(128, 128, (g, w) => {
+    for (let i = 0; i < 7; i++) {
+      const cx = w / 2 + rnd(-24, 24), cy = w / 2 + rnd(-24, 24), rr = rnd(20, 38), r = g.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      r.addColorStop(0, "rgba(255,255,255,.5)"); r.addColorStop(0.55, "rgba(255,255,255,.2)"); r.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = r; g.fillRect(0, 0, w, w);
+    }
   });
   const line = canvasTex(8, 16, (g, w, h) => {
     const r = g.createLinearGradient(0, 0, 0, h);
@@ -52,7 +61,7 @@ function textures() {
   });
   // полоса с мягкими краями: ею гасится лампа, и свечение по её кромке не остаётся рамкой
   const bar = canvasTex(256, 32, (g, w, h) => { g.filter = "blur(4px)"; g.fillStyle = "#fff"; g.fillRect(10, 9, w - 20, h - 18); });
-  return { glow, puff, line, bar };
+  return { glow, puff0: puff(), puff1: puff(), puff2: puff(), line, bar };
 }
 const rnd = (a, b) => a + Math.random() * (b - a);
 // плавный шум из трёх синусов со своими фазами: у каждого огонька свой ритм
@@ -90,52 +99,54 @@ function build(scene) {
   const lights = list(scene.lights).filter(l => !l.hidden);
   const anim = [];                                                   // функции кадра: (t, dt)
 
-  // свечи: тёплое пятно на месте огоньков дышит и вздрагивает
+  // свечи: тёплое пятно на месте огоньков дышит и вздрагивает, в середине бьётся яркая точка пламени
   for (const l of lights.filter(x => role(x).startsWith("candle"))) {
-    const big = (l.config?.dim ?? 6) >= 8, size = big ? 230 : 150, n = wob(), s = sprite(T.glow, l.x, l.y, size, size, 0xffa24a);
-    root.addChild(s);
-    anim.push(t => { const v = n(t); s.alpha = 0.07 + 0.20 * v; const k = size * (0.92 + 0.16 * v); s.width = k; s.height = k; });
+    const big = (l.config?.dim ?? 6) >= 8, size = big ? 230 : 150, n = wob(), n2 = wob(), s = sprite(T.glow, l.x, l.y, size, size, 0xffa24a);
+    const core = sprite(T.glow, l.x, l.y, size * 0.42, size * 0.42, 0xffdcae);
+    root.addChild(s, core);
+    anim.push(t => { const v = n(t), u = n2(t * 1.7); s.alpha = 0.10 + 0.34 * v; const k = size * (0.9 + 0.2 * v); s.width = k; s.height = k; core.alpha = 0.08 + 0.5 * u; });
   }
   // красные сигнальные таблички: волна с востока на запад, период 2 с
   for (const l of lights.filter(x => role(x) === "red")) {
     const off = sprite(PIXI.Texture.WHITE, l.x, l.y, 62, 52, 0x000000, false), s = sprite(T.glow, l.x, l.y, 150, 190, 0xff2a18), ph = (l.x - ox) / (scene.width || 7530);
     root.addChild(off, s);
-    anim.push(t => { const p = Math.max(0, Math.sin(TAU * (t / 2 + ph))), q = p * p; s.alpha = 0.04 + 0.52 * q; off.alpha = 0.55 * (1 - q); });
+    anim.push(t => { const p = Math.max(0, Math.sin(TAU * (t / 2 + ph))), q = p * p; s.alpha = 0.05 + 0.68 * q; off.alpha = 0.55 * (1 - q); });
   }
-  // барахлящие лампы коридора: полоса гаснет, вокруг темнеет
+  // барахлящие лампы: полоса гаснет, вокруг темнеет
   for (const b of BLINK) {
-    const strip = sprite(T.bar, b.x + ox, b.y + oy, 790, 84, 0x000000, false), halo = sprite(T.glow, b.x + ox, b.y + oy + (b.y < MAP_H / 2 ? 150 : -150), 1500, 800, 0x000000, false);
+    const strip = sprite(T.bar, b.x + ox, b.y + oy, b.w, b.h, 0x000000, false), halo = sprite(T.glow, b.x + ox, b.y + oy + b.hy, b.hw, b.hh, 0x000000, false);
     strip.alpha = 0; halo.alpha = 0; root.addChild(halo, strip);
-    anim.push(t => { const k = Math.floor(((t % LOOP) - b.t0) / BLINK_STEP), lvl = k >= 0 && k < b.pat.length ? b.pat[k] : 1; strip.alpha = 0.96 * (1 - lvl); halo.alpha = 0.34 * (1 - lvl); });
+    anim.push(t => { const k = Math.floor(((t % LOOP) - b.t0) / BLINK_STEP), lvl = k >= 0 && k < b.pat.length ? b.pat[k] : 1; strip.alpha = Math.min(0.97, 1.15 * (1 - lvl)); halo.alpha = 0.5 * (1 - lvl); });
   }
-  // экраны когитаторов: зелёная строка развёртки, в нижнем ряду — в обратную сторону (камеры зеркальные)
+  // экраны когитаторов: зелёная строка развёртки с мягкой полосой вокруг, в нижнем ряду — в обратную сторону (камеры зеркальные)
   SCREENS.forEach((c, k) => {
-    const w = 88, h = 72, x = c.x + ox, y = c.y + oy, s = sprite(T.line, x, y, w, 9, 0x6dff8a), dim = sprite(T.glow, x, y, w * 1.6, h * 1.6, 0x58e0b0);
-    root.addChild(dim, s);
-    anim.push(t => { const p = ((t + 0.3 * k) / 1.6) % 1, off = (p - 0.5) * (h + 6) * c.dir; s.y = y + off; s.alpha = 0.5; dim.alpha = 0.05 + 0.04 * Math.sin(TAU * t * 2.5 + k); });
+    const w = 88, h = 72, x = c.x + ox, y = c.y + oy, s = sprite(T.line, x, y, w, 9, 0x6dff8a), band = sprite(T.line, x, y, w, 34, 0x58e0b0), dim = sprite(T.glow, x, y, w * 1.6, h * 1.6, 0x58e0b0);
+    root.addChild(dim, band, s);
+    anim.push(t => { const p = ((t + 0.3 * k) / 1.6) % 1, off = (p - 0.5) * (h + 6) * c.dir; s.y = y + off; band.y = y + off; s.alpha = 0.62; band.alpha = 0.24; dim.alpha = 0.08 + 0.07 * Math.sin(TAU * t * 2.5 + k); });
   });
-  // пар: выброс из клапана, клубы расползаются и тают
+  // пар: выброс из клапана, облако доходит до середины коридора, расползается на две с половиной клетки и тает
   const steam = new PIXI.Container(); root.addChild(steam);
-  const puffs = []; let nextPuff = 1, puffNo = 0, emit = null;
+  const puffs = []; let lastNo = -1, emit = null;
   anim.push((t, dt) => {
-    if (t >= nextPuff) { emit = { e: STEAM[STEAM_ORDER[puffNo++ % STEAM_ORDER.length]], until: t + 1, acc: 0 }; nextPuff = t + STEAM_EVERY; }
+    const no = Math.floor((t - STEAM_T0) / STEAM_EVERY);
+    if (no >= 0 && no > lastNo) { lastNo = no; emit = { e: STEAM[no % STEAM.length], until: t + 0.95, acc: 0 }; }
     if (emit && t < emit.until) {
-      emit.acc += dt * 26;                                           // частиц в секунду
+      emit.acc += dt * 46;                                           // частиц в секунду
       while (emit.acc >= 1) {
-        emit.acc -= 1; const e = emit.e, a = Math.atan2(e.dy, e.dx) + rnd(-0.28, 0.28), sp = rnd(170, 330);
-        const s = sprite(T.puff, e.x + ox + rnd(-8, 8), e.y + oy, 24, 24, 0xc4cccc, false); s.alpha = 0; steam.addChild(s);
-        puffs.push({ s, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, age: 0, life: rnd(1.3, 1.9), r1: rnd(130, 190), a: rnd(0.14, 0.24) });
+        emit.acc -= 1; const e = emit.e, a = Math.atan2(e.dy, e.dx) + rnd(-0.44, 0.44), sp = rnd(360, 780);
+        const s = sprite(T["puff" + (puffs.length % 3)], e.x + ox + rnd(-14, 14), e.y + oy, 40, 40, 0xc9d1d1, false); s.alpha = 0; s.rotation = rnd(0, TAU); steam.addChild(s);
+        puffs.push({ s, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, age: 0, life: rnd(1.25, 1.9), r1: rnd(260, 470), a: rnd(0.13, 0.26), spin: rnd(-0.6, 0.6) });
       }
     }
     for (let i = puffs.length - 1; i >= 0; i--) {
       const p = puffs[i]; p.age += dt; const k = p.age / p.life;
       if (k >= 1) { steam.removeChild(p.s); p.s.destroy(); puffs.splice(i, 1); continue; }
-      const drag = Math.exp(-1.6 * p.age); p.s.x += p.vx * drag * dt; p.s.y += p.vy * drag * dt;
-      const r = 24 + (p.r1 - 24) * (1 - (1 - k) * (1 - k)); p.s.width = r; p.s.height = r;
+      const drag = Math.exp(-1.6 * p.age); p.s.x += p.vx * drag * dt; p.s.y += p.vy * drag * dt; p.s.rotation += p.spin * dt;
+      const r = 40 + (p.r1 - 40) * (1 - (1 - k) * (1 - k)); p.s.width = r; p.s.height = r;
       p.s.alpha = p.a * Math.min(1, k / 0.15) * (1 - k);
     }
   });
-  // разряды у двери VIII: вспышка голубого света и ломаные молнии между перилами лестницы
+  // разряды у двери VIII: вспышка высвечивает правую треть блока, между перилами лестницы бьют ломаные молнии
   if (lights.some(x => role(x) === "arc") || !lights.length) {
     const ax = ARC.x + ox, ay = ARC.y + oy, flash = sprite(T.glow, ax, ay, 1300, 1100, 0x6fa8ff), g = new PIXI.Graphics();
     const room = new PIXI.Sprite(PIXI.Texture.from(FLASH.src)); room.position.set(FLASH.x + ox, FLASH.y + oy); room.width = FLASH.w; room.height = FLASH.h;
@@ -147,8 +158,8 @@ function build(scene) {
       for (const [t0, dur, a] of ARC.bursts) {
         if (tt >= t0 && tt < t0 + dur) { lvl = a; act = true; } else if (tt >= t0 + dur && tt < t0 + dur + 0.12) lvl = Math.max(lvl, a * 0.5 * (1 - (tt - t0 - dur) / 0.12));
       }
-      if (act) lvl *= rnd(0.45, 1);
-      flash.alpha = 0.3 * lvl; room.alpha = 0.6 * lvl;
+      if (act) lvl *= rnd(0.6, 1);
+      flash.alpha = 0.2 * lvl; room.alpha = lvl;
       redraw -= dt;
       if (!act) { if (g.geometry?.graphicsData?.length) g.clear(); return; }
       if (redraw > 0) return;
