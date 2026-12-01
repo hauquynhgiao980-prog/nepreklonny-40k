@@ -127,11 +127,13 @@ async function stage(scene, want) {
   if (old.length) setTimeout(() => { scene.deleteEmbeddedDocuments("Tile", old.filter(id => scene.tiles.get(id))).catch(e => console.warn(`${MOD} | тайл карты`, e)); }, 1500);
 }
 
-/** Свет, звук и окно гермодвери под шаг часов. after — удар уже был; osiyOut — Осий жив и снаружи. */
+/** Свет, звук и окно гермодвери под шаг часов. after — удар уже был; osiyOut — Осий жив и снаружи.
+ *  После удара в блоке дым, и точечный свет даёт в нём круги: все источники гаснут, остаётся ровный общий свет без анимации. */
+const NEVER = new Set(["alarm", "breach"]);       // источники первой раскладки: если остались в мире, не зажигать
 async function dress(scene, st) {
   const after = st.step >= 1, osiyOut = after && st.step <= 3 && !st.osiy;
-  const hide = { lamp: after, "candle-4": after, "screen-4": after, alarm: !after, breach: !after };
-  const lu = list(scene.lights).filter(l => l.flags?.[MOD]?.role in hide && l.hidden !== hide[l.flags[MOD].role]).map(l => ({ _id: l.id, hidden: hide[l.flags[MOD].role] }));
+  const off = l => after || NEVER.has(l.flags[MOD].role);
+  const lu = list(scene.lights).filter(l => l.flags?.[MOD]?.role && !!l.hidden !== off(l)).map(l => ({ _id: l.id, hidden: off(l) }));
   if (lu.length) await scene.updateEmbeddedDocuments("AmbientLight", lu);
   const su = list(scene.sounds).filter(x => x.flags?.[MOD]?.role === "wind" && x.hidden === after).map(x => ({ _id: x.id, hidden: !after }));
   if (su.length) await scene.updateEmbeddedDocuments("AmbientSound", su);
@@ -140,7 +142,7 @@ async function dress(scene, st) {
   if (wr && wr.sight !== sight) await scene.updateEmbeddedDocuments("Wall", [{ _id: wr.id, sight, threshold: { light: null, sight: osiyOut ? 15 : null, sound: null, attenuation: false } }]);
   const ot = list(scene.tiles).filter(t => t.flags?.[MOD]?.role === "osiy" && !!t.hidden === osiyOut).map(t => ({ _id: t.id, hidden: !osiyOut, "video.autoplay": osiyOut }));
   if (ot.length) await scene.updateEmbeddedDocuments("Tile", ot, { playVideo: osiyOut, offset: 0 });
-  const dark = after ? 0.5 : 0.25;
+  const dark = after ? 0.35 : 0.25;
   if (Math.abs((scene.environment?.darknessLevel ?? 0) - dark) > 0.01) await scene.update({ "environment.darknessLevel": dark });
 }
 
@@ -344,6 +346,19 @@ function overlay(kind, ms) {
   document.body.append(box);
   setTimeout(() => box.remove(), ms);
 }
+/** Попадание в камеру IV крупным планом поверх экрана: герои за стенами сами бы его не увидели. */
+function clip() {
+  document.getElementById("nk-impact")?.remove();
+  const v = document.createElement("video");
+  v.src = MAPS + "cell4_hit_1536x1152.mp4"; v.muted = true; v.playsInline = true; v.autoplay = true; v.preload = "auto";
+  const box = h("div", { id: "nk-impact", class: `nk-ui k-clip${game.user?.isGM ? " gm" : ""}` });
+  box.append(v); document.body.append(box);
+  v.play?.()?.catch?.(() => {});
+  const done = () => { if (!box.isConnected || box.classList.contains("out")) return; box.classList.add("out"); setTimeout(() => box.remove(), 700); };
+  v.addEventListener("ended", () => setTimeout(done, 450), { once: true });
+  v.addEventListener("error", done, { once: true });
+  setTimeout(done, 6500);            // страховка: ролик не загрузился или встал
+}
 function boardFx(cls, ms) {
   const b = document.getElementById("board"); if (!b) return;
   b.classList.remove(cls); void b.offsetWidth; b.classList.add(cls);
@@ -354,6 +369,10 @@ function boardFx(cls, ms) {
 export function play(fx) {
   if (fx === "hit") {
     quietUntil = Date.now() + 9500;
+    if (isNew(cellsScene())) {      // новая карта: попадание в камеру IV крупным планом у всех, тряска — в момент удара в ролике
+      clip(); setTimeout(() => boardFx("nk-quake", 1500), 300); setTimeout(() => boardFx("nk-nograv", 5300), 1200);
+      setTimeout(() => sound("hit"), 280); return;
+    }
     overlay("hit", 4200); boardFx("nk-quake", 1500);
     setTimeout(() => boardFx("nk-nograv", 5300), 900);
   } else if (fx === "blow") { quietUntil = Date.now() + 6500; overlay("blow", 5600); boardFx("nk-wind", 5300); }

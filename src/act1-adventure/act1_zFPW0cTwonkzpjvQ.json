@@ -80,12 +80,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -121,12 +121,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -367,12 +367,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -408,12 +408,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -613,12 +613,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -818,12 +818,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -859,12 +859,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1064,12 +1064,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#bcd9ff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1105,12 +1105,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#bcd9ff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1351,12 +1351,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1392,12 +1392,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1474,12 +1474,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1515,12 +1515,12 @@
      "hidden": false,
      "config": {
       "dim": 14,
-      "bright": 5,
+      "bright": 2,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1556,12 +1556,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1597,12 +1597,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1638,12 +1638,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1679,12 +1679,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1720,12 +1720,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1761,12 +1761,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -1802,12 +1802,12 @@
      "hidden": false,
      "config": {
       "dim": 20,
-      "bright": 8,
+      "bright": 3,
       "color": "#d9ecff",
       "alpha": 0.18,
       "angle": 360,
       "coloration": 1,
-      "attenuation": 0.5,
+      "attenuation": 0.8,
       "luminosity": 0.5,
       "saturation": 0,
       "contrast": 0,
@@ -2361,252 +2361,6 @@
      "flags": {
       "nepreklonny-40k": {
        "role": "arc",
-       "markup": true
-      }
-     }
-    },
-    {
-     "_id": "pnQZlaRiiqiyTpP4",
-     "x": 1010,
-     "y": 2024,
-     "elevation": 0,
-     "rotation": 0,
-     "walls": true,
-     "vision": false,
-     "hidden": true,
-     "config": {
-      "dim": 30,
-      "bright": 8,
-      "color": "#ff1a0d",
-      "alpha": 0.4,
-      "angle": 360,
-      "coloration": 1,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "negative": false,
-      "priority": 0,
-      "animation": {
-       "type": "pulse",
-       "speed": 4,
-       "intensity": 6,
-       "reverse": false
-      },
-      "darkness": {
-       "min": 0,
-       "max": 1
-      }
-     },
-     "flags": {
-      "nepreklonny-40k": {
-       "role": "alarm",
-       "markup": true
-      }
-     }
-    },
-    {
-     "_id": "ecuG38pWhwjQyYY3",
-     "x": 2410,
-     "y": 2024,
-     "elevation": 0,
-     "rotation": 0,
-     "walls": true,
-     "vision": false,
-     "hidden": true,
-     "config": {
-      "dim": 30,
-      "bright": 8,
-      "color": "#ff1a0d",
-      "alpha": 0.4,
-      "angle": 360,
-      "coloration": 1,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "negative": false,
-      "priority": 0,
-      "animation": {
-       "type": "pulse",
-       "speed": 4,
-       "intensity": 6,
-       "reverse": false
-      },
-      "darkness": {
-       "min": 0,
-       "max": 1
-      }
-     },
-     "flags": {
-      "nepreklonny-40k": {
-       "role": "alarm",
-       "markup": true
-      }
-     }
-    },
-    {
-     "_id": "6L0ZjHEOZZWd3afi",
-     "x": 3800,
-     "y": 2024,
-     "elevation": 0,
-     "rotation": 0,
-     "walls": true,
-     "vision": false,
-     "hidden": true,
-     "config": {
-      "dim": 30,
-      "bright": 8,
-      "color": "#ff1a0d",
-      "alpha": 0.4,
-      "angle": 360,
-      "coloration": 1,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "negative": false,
-      "priority": 0,
-      "animation": {
-       "type": "pulse",
-       "speed": 4,
-       "intensity": 6,
-       "reverse": false
-      },
-      "darkness": {
-       "min": 0,
-       "max": 1
-      }
-     },
-     "flags": {
-      "nepreklonny-40k": {
-       "role": "alarm",
-       "markup": true
-      }
-     }
-    },
-    {
-     "_id": "J5iiCHswqbC1ZP0v",
-     "x": 5200,
-     "y": 2024,
-     "elevation": 0,
-     "rotation": 0,
-     "walls": true,
-     "vision": false,
-     "hidden": true,
-     "config": {
-      "dim": 30,
-      "bright": 8,
-      "color": "#ff1a0d",
-      "alpha": 0.4,
-      "angle": 360,
-      "coloration": 1,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "negative": false,
-      "priority": 0,
-      "animation": {
-       "type": "pulse",
-       "speed": 4,
-       "intensity": 6,
-       "reverse": false
-      },
-      "darkness": {
-       "min": 0,
-       "max": 1
-      }
-     },
-     "flags": {
-      "nepreklonny-40k": {
-       "role": "alarm",
-       "markup": true
-      }
-     }
-    },
-    {
-     "_id": "gqCxt3YXQojyJolK",
-     "x": 6500,
-     "y": 2024,
-     "elevation": 0,
-     "rotation": 0,
-     "walls": true,
-     "vision": false,
-     "hidden": true,
-     "config": {
-      "dim": 30,
-      "bright": 8,
-      "color": "#ff1a0d",
-      "alpha": 0.4,
-      "angle": 360,
-      "coloration": 1,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "negative": false,
-      "priority": 0,
-      "animation": {
-       "type": "pulse",
-       "speed": 4,
-       "intensity": 6,
-       "reverse": false
-      },
-      "darkness": {
-       "min": 0,
-       "max": 1
-      }
-     },
-     "flags": {
-      "nepreklonny-40k": {
-       "role": "alarm",
-       "markup": true
-      }
-     }
-    },
-    {
-     "_id": "chhj8WMngwowvWjL",
-     "x": 6950,
-     "y": 560,
-     "elevation": 0,
-     "rotation": 0,
-     "walls": true,
-     "vision": false,
-     "hidden": true,
-     "config": {
-      "dim": 14,
-      "bright": 5,
-      "color": "#a8c8ff",
-      "alpha": 0.3,
-      "angle": 360,
-      "coloration": 1,
-      "attenuation": 0.5,
-      "luminosity": 0.5,
-      "saturation": 0,
-      "contrast": 0,
-      "shadows": 0,
-      "negative": false,
-      "priority": 0,
-      "animation": {
-       "type": "torch",
-       "speed": 3,
-       "intensity": 2,
-       "reverse": false
-      },
-      "darkness": {
-       "min": 0,
-       "max": 1
-      }
-     },
-     "flags": {
-      "nepreklonny-40k": {
-       "role": "breach",
        "markup": true
       }
      }

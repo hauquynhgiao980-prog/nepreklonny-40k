@@ -575,6 +575,9 @@
 #nk-impact { position: fixed; inset: 0; z-index: 99915; pointer-events: none; }
 #nk-impact.gm { z-index: 100; }      /* у мастера — под пультом: текст зачитки остаётся читаемым */
 #nk-impact.k-hit { animation: nk-im-hit 4.2s ease-out forwards; }
+#nk-impact.k-clip { display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .86); transition: opacity .6s ease; }
+#nk-impact.k-clip.out { opacity: 0; }
+#nk-impact.k-clip video { max-width: 88vw; max-height: 88vh; border: 1px solid rgba(255, 96, 60, .4); border-radius: 4px; box-shadow: 0 0 90px #000; }
 #nk-impact.k-blow { background: radial-gradient(ellipse at 100% 50%, rgba(190, 215, 255, .5), rgba(10, 16, 30, .0) 62%); animation: nk-im-blow 5.6s ease-in-out forwards; }
 #nk-impact.k-smoke { background: radial-gradient(ellipse at 100% 45%, rgba(70, 64, 58, .6), rgba(30, 28, 26, 0) 70%); animation: nk-im-smoke 3.6s ease-in-out forwards; }
 @keyframes nk-im-hit { 0% { background: #fff; opacity: 1; } 4% { background: #fff; opacity: 1; } 12% { background: #ffd9b0; opacity: .85; } 30% { background: #5a0a04; opacity: .55; } 100% { background: #1a0200; opacity: 0; } }

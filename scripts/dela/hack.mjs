@@ -1,4 +1,4 @@
-// Мини-игра «Терминал замка» у восьмой камеры. Поле 9×9, ядро замка в центре.
+// Мини-игра «Терминал замка» у восьмой камеры. Поле — лабиринт 13×13 (scripts/dela/hackfield.mjs), ядро замка в центре.
 // Каждый игрок ведёт свой зонд к ядру; мусорный код ползёт туда же, не всегда по лучшему пути.
 // На ход 5 секунд. Цифра на узле — сколько заражённых узлов рядом. Заражённый узел и встреча с кодом
 // отбрасывают зонд, и он пропускает ход. Печать чистоты на пути — код замирает на ход.
@@ -9,66 +9,15 @@ import * as S from "./state.mjs";
 import { h } from "./ui.mjs";
 import { g } from "./texts.mjs";
 
+import { N, CORE, K, eq, inside, nbrs, bfs, generate } from "./hackfield.mjs";
+export { generate };
+
 export const TURN_MS = 5000;
 export const CHECK_DC = 13;                 // «больше 12»
-const WORM_ERR = 0.2, MINES = 12, SEALS = 2, MAX_TURNS = 40, COUNT_MS = 3200;
-const N = 9, CORE = [4, 4];
-const STARTS = [[2, 0], [6, 0], [0, 2], [8, 2], [0, 6], [8, 6], [2, 8], [6, 8]];
+// Код ошибается реже, чем на прежнем поле 9×9 (было 0,2): путь стал вдвое длиннее, и ошибок на нём набегало слишком много.
+// Прогон ботами (tools/hack_balance.mjs): побед 54 / 77 / 86 / 90 / 93 % при 1–5 зондах; на прежнем поле было 58 / 79 / 90 / 94 / 95 %.
+const WORM_ERR = 0.1, MAX_TURNS = 60, COUNT_MS = 3200;
 const COLORS = ["#4fd1ff", "#ffd36b", "#c59bff", "#7dff8a", "#ff9e5a"];
-const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const K = (x, y) => `${x},${y}`;
-const eq = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
-
-// ---------------------------------------------------------------- поле
-function rng(seed) {
-  let a = seed >>> 0;
-  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-function sample(r, arr, n) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a.slice(0, n);
-}
-const inside = ([x, y]) => x >= 0 && y >= 0 && x < N && y < N;
-function nbrs(walls, p) { return D4.map(([dx, dy]) => [p[0] + dx, p[1] + dy]).filter(q => inside(q) && !walls.has(K(...q))); }
-function bfs(walls, src, block = null) {
-  const d = new Map([[K(...src), 0]]), q = [src];
-  while (q.length) {
-    const p = q.shift();
-    for (const n of nbrs(walls, p)) { const k = K(...n); if (!d.has(k) && !(block && block.has(k))) { d.set(k, d.get(K(...p)) + 1); q.push(n); } }
-  }
-  return d;
-}
-const rot = ([x, y]) => [N - 1 - y, x];
-
-/** Поле на nPlayers зондов: стены с поворотной симметрией, заражённые узлы, печати, старты. */
-export function generate(nPlayers, seed = Date.now()) {
-  const r = rng(seed);
-  for (let t = 0; t < 2000; t++) {
-    const walls = new Set();
-    const cand = [];
-    for (let x = 1; x <= 3; x++) for (let y = 0; y <= 3; y++)
-      if (!STARTS.some(s => s[0] === x && s[1] === y) && Math.abs(x - 4) + Math.abs(y - 4) > 1) cand.push([x, y]);
-    for (let p of sample(r, cand, 4)) for (let i = 0; i < 4; i++) { walls.add(K(...p)); p = rot(p); }
-    const dc = bfs(walls, CORE);
-    if (dc.size !== N * N - walls.size) continue;
-    if (STARTS.some(s => !dc.has(K(...s)) || dc.get(K(...s)) > 8)) continue;
-    const wi = Math.floor(r() * STARTS.length), worm = STARTS[wi];
-    const starts = sample(r, STARTS.filter((_, i) => i !== wi), nPlayers);
-    const forbid = new Set([K(...CORE), K(...worm), ...starts.map(s => K(...s)), ...starts.flatMap(s => nbrs(walls, s).map(q => K(...q)))]);
-    const free = [...dc.keys()].filter(k => !forbid.has(k));
-    let mines = null;
-    for (let m = 0; m < 300 && !mines; m++) {
-      const ms = new Set(sample(r, free, MINES));
-      if (starts.every(s => (bfs(walls, s, ms).get(K(...CORE)) ?? 99) <= dc.get(K(...s)) + 2)) mines = ms;
-    }
-    if (!mines) continue;
-    const sc = free.filter(k => !mines.has(k) && dc.get(k) >= 2 && dc.get(k) <= 3);
-    if (sc.length < SEALS) continue;
-    return { walls: [...walls], mines: [...mines], seals: sample(r, sc, SEALS), starts, worm };
-  }
-  throw new Error("поле не собралось");
-}
 
 // ---------------------------------------------------------------- где живёт партия
 const isActiveGM = () => game.user.isGM && (!game.users.activeGM || game.users.activeGM.id === game.user.id);

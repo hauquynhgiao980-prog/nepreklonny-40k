@@ -77,8 +77,9 @@ chain([(BX, ey0), (BX, 1700), (7290, 1700), (7290, 2240), (BX, 2240), (BX, ey1)]
 
 # ---------------------------------------------------------------- свет
 KIND = {
- 'lamp':    dict(color='#d9ecff', dim=14, bright=5, alpha=0.18, anim=('torch', 1, 1)),
- 'strip':   dict(color='#d9ecff', dim=20, bright=8, alpha=0.18, anim=('torch', 1, 1)),
+ # у ламп яркого ядра почти нет и спад мягкий: иначе свет ложится на пол кругами
+ 'lamp':    dict(color='#d9ecff', dim=14, bright=2, alpha=0.18, att=0.8, anim=('torch', 1, 1)),
+ 'strip':   dict(color='#d9ecff', dim=20, bright=3, alpha=0.18, att=0.8, anim=('torch', 1, 1)),
  'niche':   dict(color='#ff9438', dim=9, bright=3, alpha=0.32, anim=('flame', 4, 3)),
  'shelf':   dict(color='#ff9438', dim=8, bright=3, alpha=0.30, anim=('flame', 4, 3)),
  'candles': dict(color='#ffa550', dim=6, bright=2, alpha=0.28, anim=('flame', 4, 3)),
@@ -86,9 +87,9 @@ KIND = {
  'red':     dict(color='#ff2b1c', dim=9, bright=2.5, alpha=0.34, anim=('pulse', 2, 3)),
  'console': dict(color='#ffb35a', dim=6, bright=2, alpha=0.25, anim=None),            # черепа пультов не мигают
  'arc':     dict(color='#9cc2ff', dim=7, bright=2, alpha=0.25, anim=('torch', 9, 7)),
- 'alarm':   dict(color='#ff1a0d', dim=30, bright=8, alpha=0.40, anim=('pulse', 4, 6)),
- 'breach':  dict(color='#a8c8ff', dim=14, bright=5, alpha=0.30, anim=('torch', 3, 2)),
 }
+# После удара в блоке дым, и точечный свет даёт в нём круги: «Удар» гасит все источники, остаётся ровный общий свет.
+# Аварийных источников нет: красный свет уже есть в самой петле карты.
 ROLE = {'lamp': 'lamp', 'strip': 'lamp', 'niche': 'candle', 'shelf': 'candle', 'candles': 'candle'}
 def light(kind, x, y, role=None, hidden=False, **kw):
     k = {**KIND[kind], **kw}
@@ -111,8 +112,6 @@ for x in (811, 2404, 3999, 5593): light('strip', x, 2490)
 for x, y in ((1163, 1597), (4353, 1597), (5948, 1597), (1162, 2450), (2758, 2451), (5945, 2449)): light('red', x, y)
 for x, y in ((1269, 1588), (4456, 1586), (6051, 1599), (1268, 2470), (2864, 2470), (6049, 2462)): light('console', x, y)
 light('arc', doors_x[3], F1 + 40)                                              # разряды у двери VIII
-for x in (1010, 2410, 3800, 5200, 6500): light('alarm', x, (F0 + F1) // 2, hidden=True)   # аварийный свет после удара
-light('breach', 6950, 560, hidden=True)                                        # рана в борту камеры IV
 
 # ---------------------------------------------------------------- звуки и зоны
 def snd(name, file, x, y, r, vol, walls=False, hidden=False):
@@ -147,7 +146,7 @@ def light_doc(l):
     a = l['anim']
     return {'x': l['x'], 'y': l['y'], 'hidden': l['hidden'], 'role': l['role'],
             'config': {'dim': l['dim'], 'bright': l['bright'], 'color': l['color'], 'alpha': l['alpha'], 'angle': 360, 'coloration': 1,
-                       'attenuation': 0.5, 'luminosity': 0.5, 'saturation': 0, 'contrast': 0, 'shadows': 0, 'negative': False, 'priority': 0,
+                       'attenuation': l.get('att', 0.5), 'luminosity': 0.5, 'saturation': 0, 'contrast': 0, 'shadows': 0, 'negative': False, 'priority': 0,
                        'animation': {'type': a[0] if a else None, 'speed': a[1] if a else 5, 'intensity': a[2] if a else 5, 'reverse': False},
                        'darkness': {'min': 0, 'max': 1}}}
 doc = {'walls': [wall_doc(w) for w in walls], 'lights': [light_doc(l) for l in lights], 'sounds': sounds, 'regions': regions,
@@ -165,7 +164,7 @@ if len(sys.argv) > 1:
     for w in walls:
         c = [int(v * s) for v in w['c']]; cv2.line(m, (c[0], c[1]), (c[2], c[3]), COL[w['kind']], 3 if w['kind'] == 'door' else 2)
     LC = {'lamp': (255, 255, 255), 'candle': (0, 160, 255), 'candle-4': (0, 160, 255), 'screen': (200, 255, 0), 'screen-4': (200, 255, 0),
-          'red': (0, 0, 255), 'console': (0, 220, 255), 'arc': (255, 150, 80), 'alarm': (0, 0, 160), 'breach': (255, 200, 150)}
+          'red': (0, 0, 255), 'console': (0, 220, 255), 'arc': (255, 150, 80)}
     for l in lights:
         p = (int(l['x'] * s), int(l['y'] * s)); cv2.circle(m, p, 9, LC[l['role']], -1); cv2.circle(m, p, 9, (0, 0, 0), 1)
         cv2.circle(m, p, int(l['dim'] / 5 * 200 * s), LC[l['role']], 1)
