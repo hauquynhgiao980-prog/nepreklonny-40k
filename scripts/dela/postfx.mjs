@@ -127,8 +127,9 @@ function build(scene) {
     root.addChild(s, core);
     anim.push(t => { const v = n(t * 0.35); s.alpha = 0.10 + 0.14 * v; core.alpha = 0.18 + 0.22 * v; });
   }
-  // лампа над креслом: белое пятно подрагивает, изредка даёт вспышку
-  for (const l of lights.filter(x => role(x) === "surg")) {
+  // лампа над креслом: белое пятно подрагивает, изредка даёт вспышку. Если на сцене лежит ролик манипулятора, лампу двигает он
+  const hasArm = list(scene.tiles).some(x => role(x) === "manipulator" && !x.hidden);
+  for (const l of hasArm ? [] : lights.filter(x => role(x) === "surg")) {
     const n = wob(), s = sprite(T.glow, l.x, l.y, 420, 420, 0xeaf4ff), seed = rnd(0, 9);
     root.addChild(s);
     anim.push(t => { const tt = (t + seed) % 9, flash = tt < 0.09 || (tt > 0.2 && tt < 0.26) ? 0.5 : 0; s.alpha = 0.08 + 0.1 * n(t * 0.8) + flash; });
@@ -246,7 +247,7 @@ function build(scene) {
   fx = { sceneId: scene.id, root, tick, tex: T, key: keyOf(scene) };
 }
 
-const keyOf = scene => { const st = Post.stateOf(scene); return [list(scene.lights).map(l => `${l.id}:${l.hidden ? 0 : 1}`).join(","), st.jet ? 1 : 0, st.field ? 1 : 0, list(scene.tiles).length].join("|"); };
+const keyOf = scene => { const st = Post.stateOf(scene); return [list(scene.lights).map(l => `${l.id}:${l.hidden ? 0 : 1}`).join(","), st.jet ? 1 : 0, st.field ? 1 : 0, list(scene.tiles).map(x => `${role(x)}:${x.hidden ? 0 : 1}`).join(",")].join("|"); };
 
 export function destroy() {
   if (!fx) return;

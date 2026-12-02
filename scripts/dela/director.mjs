@@ -13,7 +13,7 @@ const M = `modules/${MOD}/maps/`;
 const TILE_LABEL = {
   zone: "Торпеда в борту — петля", breach: "Видео: торпеда влетает", rip: "Видео: торпеду вырывает",
   "turret-fire": "Турель стреляет", capsule7: "Капсула 7 в отсеке", valve: "Вентиль замер", "servo-skull": "Череп-протоколист", "lintel-office": "Перемычка: кабинет", "lintel-interrogation": "Перемычка: допросная",
-  "lintel-storage": "Перемычка: хранилище", "lintel-inner": "Стена: предбанник — хранилище", "bolt-pistol": "Болт-пистолет на шкафу", chainsword: "Цепной меч на шкафу",
+  "lintel-storage": "Перемычка: хранилище", "lintel-inner": "Стена: предбанник — хранилище", "bolt-pistol": "Болт-пистолет на шкафу", chainsword: "Цепной меч на шкафу", manipulator: "Лампа на манипуляторе",
   stage: "Живая карта блока", osiy: "Осий держится за люк", air: "Воздух тянет к пробоинам",
 };
 const SOUND_GROUPS = [

@@ -2093,6 +2093,51 @@
    "_key": "!scenes.tiles!xP1RUeliXrkzOMEE.ttuhFr34GvZc5X02"
   },
   {
+   "_id": "NEppdQeE0ckRjbyJ",
+   "texture": {
+    "src": "modules/nepreklonny-40k/maps/02_guard_post/manipulator_loop_800x600.webm",
+    "anchorX": 0.5,
+    "anchorY": 0.5,
+    "offsetX": 0,
+    "offsetY": 0,
+    "fit": "fill",
+    "scaleX": 1,
+    "scaleY": 1,
+    "rotation": 0,
+    "tint": "#ffffff",
+    "alphaThreshold": 0.75
+   },
+   "width": 680,
+   "height": 510,
+   "x": 2805,
+   "y": 154,
+   "elevation": 0,
+   "sort": 2,
+   "rotation": 0,
+   "alpha": 1,
+   "hidden": false,
+   "locked": true,
+   "restrictions": {
+    "light": false,
+    "weather": false
+   },
+   "occlusion": {
+    "mode": 0,
+    "alpha": 0
+   },
+   "flags": {
+    "nepreklonny-40k": {
+     "role": "manipulator"
+    }
+   },
+   "_key": "!scenes.tiles!xP1RUeliXrkzOMEE.NEppdQeE0ckRjbyJ",
+   "video": {
+    "loop": true,
+    "autoplay": true,
+    "volume": 0
+   }
+  },
+  {
    "_id": "myRwTCVGey0kxEEn",
    "texture": {
     "src": "modules/nepreklonny-40k/maps/02_guard_post/servo_skull.webm",

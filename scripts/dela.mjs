@@ -90,7 +90,7 @@ Hooks.once("ready", () => {
   for (const hk of ["canvasReady", "updateScene", "createAmbientLight", "updateAmbientLight", "deleteAmbientLight"]) Hooks.on(hk, () => BlockFx.sync());
   Hooks.on("canvasTearDown", () => BlockFx.destroy()); BlockFx.sync();
   // живые эффекты поста: свечи, экраны, поле над шкафом, пламя агрегата, перемычки дверей
-  for (const hk of ["canvasReady", "updateScene", "createAmbientLight", "updateAmbientLight", "deleteAmbientLight", "createTile", "deleteTile"]) Hooks.on(hk, () => PostFx.sync());
+  for (const hk of ["canvasReady", "updateScene", "createAmbientLight", "updateAmbientLight", "deleteAmbientLight", "createTile", "updateTile", "deleteTile"]) Hooks.on(hk, () => PostFx.sync());
   Hooks.on("canvasTearDown", () => PostFx.destroy()); PostFx.sync();
   Hooks.on("canvasReady", () => { try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); } });
   try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); }

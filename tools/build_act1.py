@@ -156,6 +156,10 @@ def build_scenes():
         td = tile(sid, fid('tile', 'post-' + role), role, G + f"tiles/{t['name']}.webp", t['x'], t['y'], t['width'], t['height'], False, 100 + i)
         td['elevation'] = 1 if over else 0                     # перемычки выше жетонов
         tl.append(td)
+    # лампа на манипуляторе над креслом: петля 10 с с прозрачными краями, лежит поверх карты под жетонами
+    mc = lay['manipulator']
+    tl.append(tile(sid, fid('tile', 'post-manipulator'), 'manipulator', G + 'manipulator_loop_800x600.webm', round(mc['map_x']), round(mc['map_y']),
+                   round(mc['map_w']), round(mc['map_h']), False, 2, {"loop": True, "autoplay": True, "volume": 0}))
     # череп-протоколист парит в допросной у пульта протокола
     tl.append(tile(sid, fid('tile', 'servo-skull'), 'servo-skull', G + 'servo_skull.webm', 3060, 860, 300, 300, False, 1,
                    {"loop": True, "autoplay": True, "volume": 0}))
