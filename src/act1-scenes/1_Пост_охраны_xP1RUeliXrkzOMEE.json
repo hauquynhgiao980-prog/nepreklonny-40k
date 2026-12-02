@@ -6,7 +6,7 @@
  "navOrder": 2,
  "navName": "",
  "background": {
-  "src": "modules/nepreklonny-40k/maps/02_guard_post/post_v2_5155x4314.webp",
+  "src": "modules/nepreklonny-40k/maps/02_guard_post/post_v3_5155x4314.webp",
   "anchorX": 0,
   "anchorY": 0,
   "offsetX": 0,
@@ -1575,9 +1575,9 @@
    "_key": "!scenes.lights!xP1RUeliXrkzOMEE.D4pmpFWlvzMcpRPf"
   },
   {
-   "_id": "Rm81hMjyY33cugAC",
+   "_id": "M2jwfVgup5q2YUUZ",
    "x": 1300,
-   "y": 3835,
+   "y": 3804,
    "elevation": 0,
    "rotation": 0,
    "walls": true,
@@ -1614,7 +1614,7 @@
      "markup": true
     }
    },
-   "_key": "!scenes.lights!xP1RUeliXrkzOMEE.Rm81hMjyY33cugAC"
+   "_key": "!scenes.lights!xP1RUeliXrkzOMEE.M2jwfVgup5q2YUUZ"
   }
  ],
  "notes": [],
@@ -2202,7 +2202,7 @@
   {
    "_id": "5NHY7EUhLsGzk1A6",
    "texture": {
-    "src": "modules/nepreklonny-40k/maps/02_guard_post/jet_burst_1920x1080.webm",
+    "src": "modules/nepreklonny-40k/maps/02_guard_post/jet_burst_1920x1088.webm",
     "anchorX": 0.5,
     "anchorY": 0.5,
     "offsetX": 0,
@@ -2214,10 +2214,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 2240,
-   "height": 1260,
-   "x": 960,
-   "y": 3100,
+   "width": 2250,
+   "height": 1275,
+   "x": 955,
+   "y": 3095,
    "elevation": 0,
    "sort": 4,
    "rotation": 0,

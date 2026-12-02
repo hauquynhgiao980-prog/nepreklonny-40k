@@ -121,7 +121,7 @@ light('cage', 4207, 1925); light('cage', 4207, 2750)                            
 for x in (900, 2200, 3300): light('side', x, 2337, color='#bcd6e6', dim=13, alpha=0.10)   # коридор: ровный слабый свет
 light('lamp', 1564, 3300); light('lamp', 2279, 3320); light('side', 3400, 3330)     # хранилище и предбанник
 light('cage', 1970, 4110); light('screen', 1555, 3500)
-light('pilot', 1300, 3835)
+light('pilot', 1300, 3804)
 
 # ---------------------------------------------------------------- звуки и зоны
 def snd(name, file, x, y, r, vol, walls=False, hidden=False):
@@ -165,7 +165,7 @@ print('стен', len(walls), dict(Counter(w['kind'] for w in walls)), '· св�
 
 if len(sys.argv) > 1:
     import cv2, numpy as np
-    m = cv2.imread(os.path.join(MAPS, f'post_v2_{W}x{H}.webp')); s = 0.42
+    m = cv2.imread(os.path.join(MAPS, LAY.get('map', f'post_v3_{W}x{H}.webp'))); s = 0.42
     m = np.clip(m.astype(np.float32) * 1.7 + 8, 0, 255).astype(np.uint8); m = cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     COL = {'wall': (60, 60, 255), 'invisible': (255, 200, 0), 'door': (0, 255, 0)}
     for w in walls:
