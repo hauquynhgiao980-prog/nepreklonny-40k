@@ -1718,26 +1718,6 @@
     }
    },
    "_key": "!scenes.sounds!xP1RUeliXrkzOMEE.NTrgMfWKaSMxEpBN"
-  },
-  {
-   "_id": "zRrLeVXgYGmlcKX7",
-   "x": 1246,
-   "y": 3835,
-   "elevation": 0,
-   "radius": 38,
-   "path": "modules/nepreklonny-40k/sounds/ambient/steam_vents.ogg",
-   "repeat": true,
-   "volume": 0.4,
-   "walls": false,
-   "easing": true,
-   "hidden": false,
-   "flags": {
-    "nepreklonny-40k": {
-     "role": "jet",
-     "markup": true
-    }
-   },
-   "_key": "!scenes.sounds!xP1RUeliXrkzOMEE.zRrLeVXgYGmlcKX7"
   }
  ],
  "regions": [

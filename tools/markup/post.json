@@ -3764,16 +3764,6 @@
    "volume": 0.6,
    "walls": false,
    "hidden": false
-  },
-  {
-   "role": "jet",
-   "path": "modules/nepreklonny-40k/sounds/ambient/steam_vents.ogg",
-   "x": 1246,
-   "y": 3835,
-   "radius": 38,
-   "volume": 0.4,
-   "walls": false,
-   "hidden": false
   }
  ],
  "regions": [

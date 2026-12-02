@@ -135,15 +135,17 @@ function build(scene) {
     const dome = sprite(T.dome, cx, cy, F.w, F.h, 0x4aa8ff), halo = sprite(T.glow, cx, cy, F.w * 1.9, F.h * 1.7, 0x3d8dff);
     const hex = new PIXI.TilingSprite(T.hex, F.w, F.h); hex.position.set(F.x + ox, F.y + oy); hex.tileScale.set(0.5); hex.tint = 0x9fd6ff; hex.blendMode = PIXI.BLEND_MODES.ADD;
     const wave = sprite(T.line, cx, cy, F.w * 1.6, 70, 0xbfe6ff); wave.rotation = -0.5;
-    const edge = new PIXI.Graphics(); edge.blendMode = PIXI.BLEND_MODES.ADD;
-    box.addChild(dome, hex, wave); box.mask = mask; root.addChild(halo, mask, box, edge);
+    // кромка рисуется один раз: широкое свечение и тонкая яркая линия; дальше меняется только прозрачность
+    const edge = new PIXI.Graphics(), rim = new PIXI.Graphics(); edge.blendMode = rim.blendMode = PIXI.BLEND_MODES.ADD;
+    edge.lineStyle({ width: 7, color: 0x3d8dff, alpha: 1 }); edge.drawRoundedRect(F.x + ox, F.y + oy, F.w, F.h, 10);
+    rim.lineStyle({ width: 2, color: 0xcfeaff, alpha: 1 }); rim.drawRoundedRect(F.x + ox, F.y + oy, F.w, F.h, 10);
+    box.addChild(dome, hex, wave); box.mask = mask; root.addChild(halo, mask, box, edge, rim);
     const sparks = []; let acc = 0;
     anim.push((t, dt) => {
       const breath = 0.5 + 0.5 * Math.sin(TAU * t / 3.4);
       dome.alpha = 0.16 + 0.07 * breath; halo.alpha = 0.10 + 0.06 * breath; hex.alpha = 0.16 + 0.08 * breath; hex.tilePosition.y = (t * 9) % 166; hex.tilePosition.x = (t * 4) % 96;
       const p = (t / 4.2) % 1; wave.y = F.y + oy - 60 + (F.h + 120) * p; wave.x = cx; wave.alpha = 0.34 * Math.sin(Math.PI * p);
-      edge.clear(); edge.lineStyle({ width: 7, color: 0x3d8dff, alpha: 0.16 + 0.1 * breath }); edge.drawRoundedRect(F.x + ox, F.y + oy, F.w, F.h, 10);
-      edge.lineStyle({ width: 2, color: 0xcfeaff, alpha: 0.5 + 0.3 * breath }); edge.drawRoundedRect(F.x + ox, F.y + oy, F.w, F.h, 10);
+      edge.alpha = 0.16 + 0.1 * breath; rim.alpha = 0.5 + 0.3 * breath;
       acc += dt * 5;                                                 // искры на кромке
       while (acc >= 1) {
         acc -= 1; const side = Math.floor(rnd(0, 4)), u = Math.random();
@@ -187,7 +189,7 @@ function build(scene) {
     let stamp = Post.stateOf(scene).fire || 0, t0 = -1;
     anim.push(() => {
       const obj = burst.object ?? canvas.tiles?.get?.(burst.id), mesh = obj?.mesh, v = obj?.sourceElement; if (!mesh) return;
-      const at = Post.stateOf(scene).fire || 0;
+      const at = scene.flags?.[MOD]?.post?.fire || 0;
       if (at !== stamp) {
         stamp = at; t0 = performance.now();
         if (v?.play) { try { let vol = 0.9 * hearing(jx, jy); try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) vol *= iv; } catch { /* настройки нет */ }
@@ -202,9 +204,13 @@ function build(scene) {
   // перемычки дверей: тайлы над жетонами тают, когда рядом герой
   const lintels = list(scene.tiles).filter(x => role(x).startsWith("lintel")).map(doc => ({ doc, a: 1 }));
   if (lintels.length) anim.push((t, dt) => {
-    const heroes = (canvas.tokens?.placeables ?? []).filter(k => !k.document.hidden && (k.actor?.hasPlayerOwner || k.actor?.type === "character")).map(k => k.center);
+    const toks = canvas.tokens?.placeables ?? [];
     for (const L of lintels) {
-      const { x, y, width: w, height: h } = L.doc, near = heroes.some(c => Math.hypot(Math.max(x - c.x, 0, c.x - x - w), Math.max(y - c.y, 0, c.y - y - h)) < NEAR);
+      const d = L.doc, x = d.x, y = d.y, w = d.width, h = d.height; let near = false;
+      for (const k of toks) {
+        if (k.document.hidden || !(k.actor?.hasPlayerOwner || k.actor?.type === "character")) continue;
+        const c = k.center; if (Math.hypot(Math.max(x - c.x, 0, c.x - x - w), Math.max(y - c.y, 0, c.y - y - h)) < NEAR) { near = true; break; }
+      }
       L.a += ((near ? 0 : 1) - L.a) * Math.min(1, dt * 6);
       const mesh = L.doc.object?.mesh ?? canvas.tiles?.get?.(L.doc.id)?.mesh; if (mesh) mesh.alpha = L.a * (L.doc.alpha ?? 1);
     }

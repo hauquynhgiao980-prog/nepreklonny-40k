@@ -128,8 +128,8 @@ def snd(name, file, x, y, r, vol, walls=False, hidden=False):
     return {'role': name, 'path': (file if '/' in file else SND + file), 'x': x, 'y': y, 'radius': r, 'volume': vol, 'walls': walls, 'hidden': hidden}
 sounds = [snd('hum', 'ship_hum.ogg', W // 2, H // 2, 160, .28), snd('siren', 'siren_distant.ogg', W // 2, H // 2, 150, .25),
           snd('cogitator', 'cogitator.ogg', 540, 900, 22, .5, True), snd('candles', 'candles.ogg', 3790, 345, 14, .5, True),
-          snd('vox', 'modules/nepreklonny-40k/maps/02_guard_post/vox_imperator_zashishaet.ogg', 2820, 1060, 34, .6),
-          snd('jet', 'steam_vents.ogg', 1246, 3835, 38, .4)]                         # шипение пожара в трубах слышно из коридора
+          snd('vox', 'modules/nepreklonny-40k/maps/02_guard_post/vox_imperator_zashishaet.ogg', 2820, 1060, 34, .6)]
+# у агрегата постоянного звука нет: огонь слышно, только когда он вырывается (звук идёт из ролика залпа)
 NOTE = 'const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\n' \
        'const gm = ChatMessage.getWhisperRecipients("GM").map(u => u.id);\n'
 def notify(text): return NOTE + f'ChatMessage.create({{ content: `<b>${{tok.name}}</b> {text}`, whisper: gm, speaker: {{ alias: "Непреклонный" }} }});'
