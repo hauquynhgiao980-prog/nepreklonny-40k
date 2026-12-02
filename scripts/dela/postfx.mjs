@@ -68,14 +68,25 @@ function sprite(tex, x, y, w, h, tint, add = true) {
   if (add) s.blendMode = PIXI.BLEND_MODES.ADD;
   return s;
 }
-/** Насколько залп слышен: по расстоянию от выбранных жетонов, а без них — от середины экрана. В хранилище в полную силу,
-    у его двери в коридоре вчетверть, в кабинете и допросной тишина. */
-function hearing(jx, jy) {
+/** Насколько залп слышен. В хранилище и предбаннике в полную силу, дальше тише, но на всей карте не ниже 0.4: мастер слышит,
+    что кнопка сработала, а герои в кабинете — что внизу рвануло. Считается от выбранных жетонов, без них — от середины экрана. */
+function hearing(ox, oy) {
   const pts = (canvas.tokens?.controlled ?? []).map(k => k.center).filter(Boolean);
   if (!pts.length && canvas.stage?.pivot) pts.push({ x: canvas.stage.pivot.x, y: canvas.stage.pivot.y });
   if (!pts.length) return 1;
-  const d = Math.min(...pts.map(p => Math.hypot(p.x - (jx + 500), p.y - jy)));
-  return Math.max(0, 1 - d / 3000) ** 1.5;
+  const R = Post.ROOM, d = Math.min(...pts.map(p => Math.hypot(Math.max(R.x0 + ox - p.x, 0, p.x - R.x1 - ox), Math.max(R.y0 + oy - p.y, 0, p.y - R.y1 - oy))));
+  return Math.max(0.4, 1 - d / 2500);
+}
+// Звук залпа — отдельный файл. Дорожка самого ролика почти вся ниже 500 Гц: на обычных колонках её не слышно, поэтому ролик играет молча.
+const BOOM_SRC = `modules/${MOD}/maps/02_guard_post/jet_burst.ogg`;
+let boom = null;
+function boomEl() {
+  try { if (!boom) { boom = new Audio(globalThis.foundry?.utils?.getRoute?.(BOOM_SRC) ?? BOOM_SRC); boom.preload = "auto"; } } catch (e) { boom = null; }
+  return boom;
+}
+function boomPlay(vol) {
+  const a = boomEl(); if (!a) return;
+  try { a.pause(); a.currentTime = 0; a.volume = Math.max(0, Math.min(1, vol)); a.play()?.catch?.(() => {}); } catch (e) { /* звук не обязателен */ }
 }
 
 // ---------------------------------------------------------------- сборка слоя
@@ -182,18 +193,21 @@ function build(scene) {
       }
     });
   }
-  // залп по команде мастера («Огонь»): ролик-тайл на всё хранилище играет один раз у всех, кто смотрит сцену, со своим звуком.
-  // Между залпами тайл прозрачен и видна чёткая карта. Новая метка залпа приходит во флаге сцены; старая, с которой сцену открыли, не играет.
+  // залп по команде мастера («Огонь»): ролик-тайл на всё хранилище играет один раз у всех, кто смотрит сцену.
+  // Между залпами тайл прозрачен и видна чёткая карта. Звук — отдельный файл, ролик играет молча. Новая метка залпа приходит во флаге сцены; старая, с которой сцену открыли, не играет.
   const burst = list(scene.tiles).find(x => role(x) === "jet-video");
   if (burst) {
     let stamp = Post.stateOf(scene).fire || 0, t0 = -1;
+    boomEl();                                                          // звук подгружается заранее, чтобы первый залп не опоздал
     anim.push(() => {
       const obj = burst.object ?? canvas.tiles?.get?.(burst.id), mesh = obj?.mesh, v = obj?.sourceElement; if (!mesh) return;
+      if (v && !v.muted) v.muted = true;
       const at = scene.flags?.[MOD]?.post?.fire || 0;
       if (at !== stamp) {
         stamp = at; t0 = performance.now();
-        if (v?.play) { try { let vol = 0.9 * hearing(jx, jy); try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) vol *= iv; } catch { /* настройки нет */ }
-          v.loop = false; v.currentTime = 0; v.volume = Math.max(0, Math.min(1, vol)); v.muted = vol < 0.01; const pr = v.play(); pr?.catch?.(() => { v.muted = true; v.play().catch(() => {}); }); } catch (e) { /* ролик не готов */ } }
+        let vol = hearing(ox, oy); try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) vol *= iv; } catch (e) { /* настройки нет */ }
+        boomPlay(vol);
+        if (v?.play) { try { v.muted = true; v.loop = false; v.currentTime = 0; v.play()?.catch?.(() => {}); } catch (e) { /* ролик не готов */ } }
       }
       const el = t0 < 0 ? 99 : (performance.now() - t0) / 1000;
       if (el < JET.dur) mesh.alpha = Math.min(1, el / 0.1) * Math.min(1, (JET.dur - el) / 0.3);
@@ -226,6 +240,7 @@ function build(scene) {
 const keyOf = scene => { const st = Post.stateOf(scene); return [list(scene.lights).map(l => `${l.id}:${l.hidden ? 0 : 1}`).join(","), st.jet ? 1 : 0, st.field ? 1 : 0, list(scene.tiles).map(x => `${role(x)}:${x.hidden ? 0 : 1}`).join(",")].join("|"); };
 
 export function destroy() {
+  try { boom?.pause(); } catch (e) { /* звука нет */ }
   if (!fx) return;
   try { canvas.app?.ticker?.remove(fx.tick); } catch (e) { /* холст уже разобран */ }
   try { fx.root.parent?.removeChild(fx.root); fx.root.destroy({ children: true }); } catch (e) { /* слой ушёл вместе с холстом */ }

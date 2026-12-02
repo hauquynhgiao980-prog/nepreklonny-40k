@@ -13,7 +13,7 @@ const MOD = S.MOD;
 export const JET = { x: 1250, y: 3804, len: 1930, w0: 100, w1: 190, dur: 3.5 };
 export const BURST = { x: 955, y: 3095, w: 2250, h: 1275 };          // место ролика залпа на карте
 export const FIELD = { x: 2128, y: 455, w: 281, h: 349 };            // крышка оружейного шкафа в кабинете
-const ROOM = { x0: 985, y0: 3229, x1: 3590, y1: 4245 };               // хранилище вместе с предбанником
+export const ROOM = { x0: 985, y0: 3229, x1: 3590, y1: 4245 };               // хранилище вместе с предбанником
 const SAVE = "Спасбросок Ловкости Сл 13: 2к6 огнём, при успехе половина.";
 
 export const isPost = s => s?.flags?.[MOD]?.scene === "post" && (s.width || 0) > 5000;
@@ -43,6 +43,9 @@ function whisper(html) {
 export async function fire(scene) {
   const st = stateOf(scene);
   if (!st.jet) return ui.notifications.warn("Клапан перекрыт: огню неоткуда взяться. Нажмите «Клапан перекрыт» ещё раз, чтобы пожар вернулся.");
+  // ролик залпа должен быть виден игрокам: если тайл спрятали кружком в строке «Тайлы», открыть его перед залпом
+  const tile = list(scene.tiles).find(t => roleOf(t) === "jet-video");
+  if (tile?.hidden && typeof tile.update === "function") await tile.update({ hidden: false });
   await scene.setFlag(MOD, "post", { ...st, fire: Date.now() });
 }
 export const firing = scene => Date.now() - (stateOf(scene).fire || 0) < JET.dur * 1000;
