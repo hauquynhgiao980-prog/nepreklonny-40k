@@ -466,7 +466,7 @@ export function directorTab(rerender) {
     for (const snd of s.sounds) { const role = snd.flags?.[MOD]?.role; if (!role) continue; const g = groupOf(role); (groups.get(g) || groups.set(g, []).get(g)).push(snd); }
     const muted = Array.isArray(s.flags?.[MOD]?.muted);
     const allBtn = s.sounds.size ? h("button", { class: `nk-ev ${muted ? "on" : ""}`, "data-sound-all": key,
-      title: muted ? "Включить обратно те звуки карты, что выключила эта кнопка" : "Выключить все звуки этой карты разом. Повтор вернёт ровно те, что играли. Звук залпа агрегата идёт из ролика и остаётся.",
+      title: muted ? "Включить обратно те звуки карты, что выключила эта кнопка" : "Выключить все звуки этой карты разом. Повтор вернёт ровно те, что играли. Звук залпа агрегата эта кнопка не трогает.",
       onclick: busy(() => muteAll(s)) }, muted ? "ВЕРНУТЬ ЗВУКИ" : "ВЫКЛЮЧИТЬ ВСЕ") : null;
     if (groups.size || allBtn) rows.push(h("div.nk-drow", {}, h("b", {}, "ЗВУКИ"), h("div.nk-chips", {}, allBtn, [...groups].map(([g, list]) => {
       const on = list.some(x => !x.hidden);
