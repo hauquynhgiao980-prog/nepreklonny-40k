@@ -87,7 +87,15 @@
   "map_x": 2804.8,
   "map_y": 153.75,
   "map_w": 680.0,
-  "map_h": 510.0
+  "map_h": 510.0,
+  "tile": {
+   "x": 2645,
+   "y": 4,
+   "w": 1000,
+   "h": 830,
+   "file": "manipulator_loop_1000x830.webm",
+   "frame": "tiles/manipulator_frame_1000x830.webp"
+  }
  },
  "gate_crop": {
   "x": 3651,

@@ -157,10 +157,11 @@ def build_scenes():
         td['elevation'] = 1 if over else 0                     # перемычки выше жетонов
         tl.append(td)
     # лампа на манипуляторе над креслом: ролик без прозрачности (его декодирует видеокарта), шесть петель подряд в одном файле,
-    # чтобы перезапуск петли, а с ним рывок, случался раз в минуту. Края ролика прячет неподвижная рамка из куска карты поверх него
-    mc = lay['manipulator']; mbox = (round(mc['map_x']), round(mc['map_y']), round(mc['map_w']), round(mc['map_h']))
-    tl.append(tile(sid, fid('tile', 'post-manipulator'), 'manipulator', G + 'manipulator_loop_680x510.webm', *mbox, False, 2, {"loop": True, "autoplay": True, "volume": 0}))
-    tl.append(tile(sid, fid('tile', 'post-manipulator-frame'), 'manipulator-frame', G + 'tiles/manipulator_frame.webp', *mbox, False, 3))
+    # чтобы перезапуск петли, а с ним рывок, случался раз в минуту. Полотно ролика шире кропа MiniMax: за краем кропа лежит карта,
+    # подсвеченная светом лампы, и свет гаснет плавно (tools/video/manip_extend.py). Внешний край прячет рамка из куска карты
+    mt = lay['manipulator']['tile']; mbox = (mt['x'], mt['y'], mt['w'], mt['h'])
+    tl.append(tile(sid, fid('tile', 'post-manipulator'), 'manipulator', G + mt['file'], *mbox, False, 2, {"loop": True, "autoplay": True, "volume": 0}))
+    tl.append(tile(sid, fid('tile', 'post-manipulator-frame'), 'manipulator-frame', G + mt['frame'], *mbox, False, 3))
     # залп агрегата: ролик на всё хранилище, играет один раз по кнопке «Огонь»; между залпами модуль держит тайл прозрачным
     jc = lay['jet']['crop']
     tl.append(tile(sid, fid('tile', 'post-jet-video'), 'jet-video', G + lay['jet']['file'], jc[0], jc[1], jc[2], jc[3], False, 4,
