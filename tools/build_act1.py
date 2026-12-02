@@ -156,12 +156,13 @@ def build_scenes():
         td = tile(sid, fid('tile', 'post-' + role), role, G + f"tiles/{t['name']}.webp", t['x'], t['y'], t['width'], t['height'], False, 100 + i)
         td['elevation'] = 1 if over else 0                     # перемычки выше жетонов
         tl.append(td)
-    # лампа на манипуляторе над креслом: петля 10 с с прозрачными краями, лежит поверх карты под жетонами
-    mc = lay['manipulator']
-    tl.append(tile(sid, fid('tile', 'post-manipulator'), 'manipulator', G + 'manipulator_loop_800x600.webm', round(mc['map_x']), round(mc['map_y']),
-                   round(mc['map_w']), round(mc['map_h']), False, 2, {"loop": True, "autoplay": True, "volume": 0}))
+    # лампа на манипуляторе над креслом: ролик без прозрачности (его декодирует видеокарта), шесть петель подряд в одном файле,
+    # чтобы перезапуск петли, а с ним рывок, случался раз в минуту. Края ролика прячет неподвижная рамка из куска карты поверх него
+    mc = lay['manipulator']; mbox = (round(mc['map_x']), round(mc['map_y']), round(mc['map_w']), round(mc['map_h']))
+    tl.append(tile(sid, fid('tile', 'post-manipulator'), 'manipulator', G + 'manipulator_loop_680x510.webm', *mbox, False, 2, {"loop": True, "autoplay": True, "volume": 0}))
+    tl.append(tile(sid, fid('tile', 'post-manipulator-frame'), 'manipulator-frame', G + 'tiles/manipulator_frame.webp', *mbox, False, 3))
     # череп-протоколист парит в допросной у пульта протокола
-    tl.append(tile(sid, fid('tile', 'servo-skull'), 'servo-skull', G + 'servo_skull.webm', 3060, 860, 300, 300, False, 1,
+    tl.append(tile(sid, fid('tile', 'servo-skull'), 'servo-skull', G + 'servo_skull_loop60.webm', 3060, 860, 300, 300, False, 5,
                    {"loop": True, "autoplay": True, "volume": 0}))
     _, s = scene('post', '1. Пост охраны', 2, lay['size'][0], lay['size'][1], G + f"post_v2_{lay['size'][0]}x{lay['size'][1]}.webp", tiles=tl, grid=200); out.append(s)
     sid = fid('scene', 'hall'); P = M + '03_transit_hall/'
