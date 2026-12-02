@@ -101,6 +101,7 @@ KIND = {
  'cage':    dict(color='#ffab4a', dim=11, bright=3.5, alpha=0.30, anim=('torch', 2, 2)),
  'screen':  dict(color='#62f0c8', dim=5, bright=1.5, alpha=0.22, anim=('pulse', 1, 1)),
  'stasis':  dict(color='#6fb7ff', dim=4.5, bright=1.5, alpha=0.24, anim=('pulse', 2, 2)),            # поле над оружейным шкафом
+ 'pilot':   dict(color='#5fb4ff', dim=4, bright=1.2, alpha=0.34, anim=('flame', 5, 4)),              # голубой огонёк у порта агрегата: пожар в трубопроводах
 }
 ROLE = {'side': 'lamp', 'shrine': 'candle'}
 def light(kind, x, y, role=None, **kw):
@@ -120,6 +121,7 @@ light('cage', 4207, 1925); light('cage', 4207, 2750)                            
 for x in (900, 2200, 3300): light('side', x, 2337, color='#bcd6e6', dim=13, alpha=0.10)   # коридор: ровный слабый свет
 light('lamp', 1564, 3300); light('lamp', 2279, 3320); light('side', 3400, 3330)     # хранилище и предбанник
 light('cage', 1970, 4110); light('screen', 1555, 3500)
+light('pilot', 1300, 3835)
 
 # ---------------------------------------------------------------- звуки и зоны
 def snd(name, file, x, y, r, vol, walls=False, hidden=False):
@@ -127,7 +129,7 @@ def snd(name, file, x, y, r, vol, walls=False, hidden=False):
 sounds = [snd('hum', 'ship_hum.ogg', W // 2, H // 2, 160, .28), snd('siren', 'siren_distant.ogg', W // 2, H // 2, 150, .25),
           snd('cogitator', 'cogitator.ogg', 540, 900, 22, .5, True), snd('candles', 'candles.ogg', 3790, 345, 14, .5, True),
           snd('vox', 'modules/nepreklonny-40k/maps/02_guard_post/vox_imperator_zashishaet.ogg', 2820, 1060, 34, .6),
-          snd('jet', 'steam_vents.ogg', 1262, 3890, 38, .55)]                        # шипение агрегата слышно из коридора
+          snd('jet', 'steam_vents.ogg', 1246, 3835, 38, .4)]                         # шипение пожара в трубах слышно из коридора
 NOTE = 'const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\n' \
        'const gm = ChatMessage.getWhisperRecipients("GM").map(u => u.id);\n'
 def notify(text): return NOTE + f'ChatMessage.create({{ content: `<b>${{tok.name}}</b> {text}`, whisper: gm, speaker: {{ alias: "Непреклонный" }} }});'
@@ -168,7 +170,7 @@ if len(sys.argv) > 1:
     COL = {'wall': (60, 60, 255), 'invisible': (255, 200, 0), 'door': (0, 255, 0)}
     for w in walls:
         c = [int(v * s) for v in w['c']]; cv2.line(m, (c[0], c[1]), (c[2], c[3]), COL[w['kind']], 4 if w['kind'] == 'door' else 2)
-    LC = {'lamp': (255, 255, 255), 'candle': (0, 160, 255), 'screen': (200, 255, 0), 'cage': (0, 200, 255), 'surg': (255, 255, 255), 'stasis': (255, 160, 60)}
+    LC = {'lamp': (255, 255, 255), 'candle': (0, 160, 255), 'screen': (200, 255, 0), 'cage': (0, 200, 255), 'surg': (255, 255, 255), 'stasis': (255, 160, 60), 'pilot': (255, 120, 0)}
     for l in lights:
         p = (int(l['x'] * s), int(l['y'] * s)); cv2.circle(m, p, 7, LC[l['role']], -1); cv2.circle(m, p, 7, (0, 0, 0), 1)
     for r in regions:

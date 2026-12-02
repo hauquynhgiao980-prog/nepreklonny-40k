@@ -161,6 +161,9 @@ def build_scenes():
     mc = lay['manipulator']; mbox = (round(mc['map_x']), round(mc['map_y']), round(mc['map_w']), round(mc['map_h']))
     tl.append(tile(sid, fid('tile', 'post-manipulator'), 'manipulator', G + 'manipulator_loop_680x510.webm', *mbox, False, 2, {"loop": True, "autoplay": True, "volume": 0}))
     tl.append(tile(sid, fid('tile', 'post-manipulator-frame'), 'manipulator-frame', G + 'tiles/manipulator_frame.webp', *mbox, False, 3))
+    # залп агрегата: ролик на всё хранилище, играет один раз по кнопке «Огонь»; между залпами модуль держит тайл прозрачным
+    tl.append(tile(sid, fid('tile', 'post-jet-video'), 'jet-video', G + 'jet_burst_1920x1080.webm', 960, 3100, 2240, 1260, False, 4,
+                   {"loop": False, "autoplay": False, "volume": 0.9}))
     # череп-протоколист парит в допросной у пульта протокола
     tl.append(tile(sid, fid('tile', 'servo-skull'), 'servo-skull', G + 'servo_skull_loop60.webm', 3060, 860, 300, 300, False, 5,
                    {"loop": True, "autoplay": True, "volume": 0}))

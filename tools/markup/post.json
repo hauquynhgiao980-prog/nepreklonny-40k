@@ -3681,6 +3681,37 @@
      "max": 1
     }
    }
+  },
+  {
+   "x": 1300,
+   "y": 3835,
+   "hidden": false,
+   "role": "pilot",
+   "config": {
+    "dim": 4,
+    "bright": 1.2,
+    "color": "#5fb4ff",
+    "alpha": 0.34,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 5,
+     "intensity": 4,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
   }
  ],
  "sounds": [
@@ -3737,10 +3768,10 @@
   {
    "role": "jet",
    "path": "modules/nepreklonny-40k/sounds/ambient/steam_vents.ogg",
-   "x": 1262,
-   "y": 3890,
+   "x": 1246,
+   "y": 3835,
    "radius": 38,
-   "volume": 0.55,
+   "volume": 0.4,
    "walls": false,
    "hidden": false
   }

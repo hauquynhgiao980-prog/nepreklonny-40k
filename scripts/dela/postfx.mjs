@@ -1,6 +1,6 @@
 // Живые эффекты поста охраны. Карта — неподвижная картинка 5155×4314; всё, что на ней движется, рисует видеокарта прямо на сцене:
 // огоньки свечей, лампы в решётках, барахлящая лампа над агрегатом, строка развёртки на когитаторах, стазис-поле над оружейным
-// шкафом и струя пламени из неисправного агрегата в хранилище. Якоря света — источники сцены по ролям из разметки.
+// шкафом и голубой огонёк у порта агрегата в хранилище. Залп агрегата — ролик-тайл, его запускает кнопка мастера «Огонь». Якоря света — источники сцены по ролям из разметки.
 // Слой живёт в canvas.primary под жетонами. Перемычки дверей — тайлы над жетонами: рядом с героем они тают.
 import * as S from "./state.mjs";
 import * as Post from "./post.mjs";
@@ -68,15 +68,6 @@ function sprite(tex, x, y, w, h, tint, add = true) {
   if (add) s.blendMode = PIXI.BLEND_MODES.ADD;
   return s;
 }
-const lerpC = (a, b, k) => { const ar = a >> 16, ag = (a >> 8) & 255, ab = a & 255, br = b >> 16, bg = (b >> 8) & 255, bb = b & 255;
-  return (Math.round(ar + (br - ar) * k) << 16) | (Math.round(ag + (bg - ag) * k) << 8) | Math.round(ab + (bb - ab) * k); };
-// цвет языка пламени по возрасту: белое ядро → жёлтое → рыжее → тёмно-красное
-const FIRE = [[0, 0xfff3c4], [0.22, 0xffc04a], [0.55, 0xff6a1a], [1, 0x7a1608]];
-function fireColor(k) { for (let i = 1; i < FIRE.length; i++) if (k <= FIRE[i][0]) { const [k0, c0] = FIRE[i - 1], [k1, c1] = FIRE[i]; return lerpC(c0, c1, (k - k0) / (k1 - k0)); } return FIRE[FIRE.length - 1][1]; }
-
-// ---------------------------------------------------------------- звук залпа (синтез, файлов нет)
-let AC = null;
-function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch { AC = null; } return AC; }
 /** Насколько залп слышен: по расстоянию от выбранных жетонов, а без них — от середины экрана. В хранилище в полную силу,
     у его двери в коридоре вчетверть, в кабинете и допросной тишина. */
 function hearing(jx, jy) {
@@ -85,23 +76,6 @@ function hearing(jx, jy) {
   if (!pts.length) return 1;
   const d = Math.min(...pts.map(p => Math.hypot(p.x - (jx + 500), p.y - jy)));
   return Math.max(0, 1 - d / 3000) ** 1.5;
-}
-/** Залп: глухой хлопок воспламенения и низкий гул струи. Не шипение: резкого шума в нём нет. */
-function roar(k = 1) {
-  const c = audio(); if (!c || k < 0.03) return;
-  let v = 0.5 * k; try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) v *= iv; } catch { /* настройки нет */ }
-  if (v <= 0.001) return;
-  const d = JET.end - JET.blast + 0.5, t0 = c.currentTime + 0.02, out = c.createGain(); out.gain.value = v; out.connect(c.destination);
-  const o = c.createOscillator(), og = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(85, t0); o.frequency.exponentialRampToValueAtTime(38, t0 + 0.35);
-  og.gain.setValueAtTime(0.0001, t0); og.gain.exponentialRampToValueAtTime(0.9, t0 + 0.03); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
-  o.connect(og); og.connect(out); o.start(t0); o.stop(t0 + 0.5);
-  const b = c.createBuffer(1, Math.floor(c.sampleRate * d), c.sampleRate), x = b.getChannelData(0);
-  for (let i = 0, last = 0; i < x.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.5; }      // бурый шум: гул без свиста
-  const s = c.createBufferSource(); s.buffer = b;
-  const fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.Q.value = 0.7; fl.frequency.setValueAtTime(180, t0); fl.frequency.exponentialRampToValueAtTime(520, t0 + 0.25); fl.frequency.exponentialRampToValueAtTime(260, t0 + d);
-  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.85, t0 + 0.1); g.gain.setValueAtTime(0.85, t0 + d - 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-  const lfo = c.createOscillator(), lg = c.createGain(), trem = c.createGain(); lfo.frequency.value = 13; lg.gain.value = 0.16; trem.gain.value = 0.84; lfo.connect(lg); lg.connect(trem.gain);
-  s.connect(fl); fl.connect(g); g.connect(trem); trem.connect(out); s.start(t0); s.stop(t0 + d + 0.05); lfo.start(t0); lfo.stop(t0 + d + 0.05);
 }
 
 // ---------------------------------------------------------------- сборка слоя
@@ -184,48 +158,44 @@ function build(scene) {
     });
   }
 
-  // агрегат в хранилище: шипит, разгорается запальник, залп через всю комнату, дым
+  // агрегат в хранилище: в трубопроводах за ним пожар. У порта дрожит голубой огонёк, на блоке мигает красная лампа, тянет дымком
+  const jx = JET.x + ox, jy = JET.y + oy;
   if (st.jet) {
-    const jx = JET.x + ox, jy = JET.y + oy, flame = new PIXI.Container(), smoke = new PIXI.Container();
-    const pilot = sprite(T.glow, jx + 14, jy, 60, 60, 0x66b8ff), warm = sprite(T.glow, jx + JET.len * 0.5, jy, JET.len * 1.5, 1300, 0xff7a22);
-    const lamp = sprite(T.glow, jx - 60, jy - 130, 60, 60, 0xff2a18);       // красный огонёк на блоке: неисправность
-    pilot.alpha = 0; warm.alpha = 0; root.addChild(smoke, warm, flame, pilot, lamp);
-    const parts = [], puffs = []; let acc = 0, sacc = 0, lastN = null;
+    const smoke = new PIXI.Container(), pilot = sprite(T.glow, jx + 10, jy, 70, 54, 0x66b8ff), core = sprite(T.glow, jx + 4, jy, 30, 24, 0xe8f6ff);
+    const lamp = sprite(T.glow, jx - 60, jy - 130, 60, 60, 0xff2a18), n = wob();
+    root.addChild(smoke, pilot, core, lamp);
+    const puffs = []; let sacc = 0;
     anim.push((t, dt) => {
-      const { n, t: ph } = Post.clock(scene);
+      const v = n(t * 1.6); pilot.width = 62 + 26 * v; pilot.height = 46 + 14 * v; pilot.alpha = 0.5 + 0.35 * v; core.alpha = 0.5 + 0.4 * n(t * 2.3);
       lamp.alpha = 0.25 + 0.6 * Math.max(0, Math.sin(TAU * t * 1.5)) ** 2;
-      const firing = ph >= JET.blast && ph < JET.end, wind = ph >= JET.pilot && ph < JET.blast ? (ph - JET.pilot) / (JET.blast - JET.pilot) : 0;
-      if (firing && lastN !== n) { lastN = n; roar(hearing(jx, jy)); Post.onBlast(scene, n).catch(e => console.error(`${MOD} | залп агрегата`, e)); }
-      // запальник: синий огонёк дрожит, перед залпом растёт и рыжеет
-      const fl = 0.6 + 0.4 * Math.sin(t * 31) * Math.sin(t * 17.3), ps = firing ? 190 : 46 + 110 * wind;
-      pilot.width = ps * (0.9 + 0.2 * fl); pilot.height = ps * 0.8; pilot.tint = lerpC(0x66b8ff, 0xffb347, firing ? 1 : wind); pilot.alpha = firing ? 0.95 : 0.45 + 0.4 * wind;
-      const k = firing ? Math.min(1, (ph - JET.blast) / 0.18) * Math.min(1, (JET.end - ph) / 0.3) : 0;
-      warm.alpha = 0.3 * k * rnd(0.82, 1);
-      if (firing) {
-        acc += dt * 150 * k;
-        while (acc >= 1) {
-          acc -= 1; const a = rnd(-0.09, 0.09), sp = rnd(2300, 3200);
-          const s = sprite(T["puff" + (parts.length % 3)], jx + rnd(0, 30), jy + rnd(-16, 16), 50, 50, 0xfff3c4); s.rotation = rnd(0, TAU); s.alpha = 0; flame.addChild(s);
-          parts.push({ s, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, age: 0, life: rnd(0.65, 0.95), r1: rnd(320, 520), spin: rnd(-2, 2) });
-        }
-        sacc += dt * 9;
-      } else if (ph < JET.pilot) sacc += dt * 0.9;                   // до залпа из блока тянет дымком
+      sacc += dt * 0.8;
       while (sacc >= 1) {
-        sacc -= 1; const far = firing ? rnd(0.25, 1) * JET.len : rnd(0, 40);
-        const s = sprite(T["puff" + (puffs.length % 3)], jx + far, jy + rnd(-60, 60) * (firing ? 1 + far / JET.len : 0.3), 80, 80, 0x1b1a18, false); s.alpha = 0; s.rotation = rnd(0, TAU); smoke.addChild(s);
-        puffs.push({ s, vx: rnd(30, 120), vy: rnd(-90, -30), age: 0, life: rnd(1.8, 3.2), r1: rnd(260, 520), a: firing ? rnd(0.18, 0.32) : rnd(0.08, 0.14) });
-      }
-      for (let i = parts.length - 1; i >= 0; i--) {
-        const p = parts[i]; p.age += dt; const q = p.age / p.life;
-        if (q >= 1 || p.s.x - jx > JET.len + 60) { flame.removeChild(p.s); p.s.destroy(); parts.splice(i, 1); continue; }
-        const drag = Math.exp(-0.55 * p.age); p.s.x += p.vx * drag * dt; p.s.y += p.vy * drag * dt; p.s.rotation += p.spin * dt;
-        const r = 50 + (p.r1 - 50) * Math.sqrt(q); p.s.width = r; p.s.height = r; p.s.tint = fireColor(q); p.s.alpha = 0.85 * Math.min(1, q / 0.06) * (1 - q * q);
+        sacc -= 1; const s = sprite(T["puff" + (puffs.length % 3)], jx + rnd(0, 30), jy + rnd(-14, 14), 60, 60, 0x1b1a18, false); s.alpha = 0; s.rotation = rnd(0, TAU); smoke.addChild(s);
+        puffs.push({ s, vx: rnd(20, 70), vy: rnd(-70, -25), age: 0, life: rnd(1.8, 3), r1: rnd(160, 280), a: rnd(0.07, 0.13) });
       }
       for (let i = puffs.length - 1; i >= 0; i--) {
         const p = puffs[i]; p.age += dt; const q = p.age / p.life;
         if (q >= 1) { smoke.removeChild(p.s); p.s.destroy(); puffs.splice(i, 1); continue; }
-        p.s.x += p.vx * dt; p.s.y += p.vy * dt; const r = 80 + (p.r1 - 80) * (1 - (1 - q) * (1 - q)); p.s.width = r; p.s.height = r; p.s.alpha = p.a * Math.min(1, q / 0.2) * (1 - q);
+        p.s.x += p.vx * dt; p.s.y += p.vy * dt; const r = 60 + (p.r1 - 60) * (1 - (1 - q) * (1 - q)); p.s.width = r; p.s.height = r; p.s.alpha = p.a * Math.min(1, q / 0.2) * (1 - q);
       }
+    });
+  }
+  // залп по команде мастера («Огонь»): ролик-тайл на всё хранилище играет один раз у всех, кто смотрит сцену, со своим звуком.
+  // Между залпами тайл прозрачен и видна чёткая карта. Новая метка залпа приходит во флаге сцены; старая, с которой сцену открыли, не играет.
+  const burst = list(scene.tiles).find(x => role(x) === "jet-video");
+  if (burst) {
+    let stamp = Post.stateOf(scene).fire || 0, t0 = -1;
+    anim.push(() => {
+      const obj = burst.object ?? canvas.tiles?.get?.(burst.id), mesh = obj?.mesh, v = obj?.sourceElement; if (!mesh) return;
+      const at = Post.stateOf(scene).fire || 0;
+      if (at !== stamp) {
+        stamp = at; t0 = performance.now();
+        if (v?.play) { try { let vol = 0.9 * hearing(jx, jy); try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) vol *= iv; } catch { /* настройки нет */ }
+          v.loop = false; v.currentTime = 0; v.volume = Math.max(0, Math.min(1, vol)); v.muted = vol < 0.01; const pr = v.play(); pr?.catch?.(() => { v.muted = true; v.play().catch(() => {}); }); } catch (e) { /* ролик не готов */ } }
+      }
+      const el = t0 < 0 ? 99 : (performance.now() - t0) / 1000;
+      if (el < JET.dur) mesh.alpha = Math.min(1, el / 0.1) * Math.min(1, (JET.dur - el) / 0.3);
+      else { mesh.alpha = 0; if (t0 >= 0) { t0 = -1; try { v?.pause?.(); } catch (e) { /* ролика нет */ } } }
     });
   }
 

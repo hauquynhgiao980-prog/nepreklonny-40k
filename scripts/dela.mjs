@@ -115,7 +115,7 @@ Hooks.once("ready", () => {
     impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play, watch: Impact.watchWindow, beats: Impact.beats },
     blockfx: { sync: BlockFx.sync, destroy: BlockFx.destroy, active: BlockFx.active },
     postfx: { sync: PostFx.sync, destroy: PostFx.destroy, active: PostFx.active },
-    post: { state: Post.stateOf, events: Post.EVENTS, clock: Post.clock, inFlame: Post.inFlame, onBlast: Post.onBlast, reset: Post.resetScene },
+    post: { state: Post.stateOf, events: Post.EVENTS, inFlame: Post.inFlame, fire: Post.fire, check: Post.check, reset: Post.resetScene },
     patrol: { toggle: Patrol.toggle, on: Patrol.isOn, ensure: Patrol.ensure, reset: Patrol.resetScene, routes: Patrol.ROUTES },
     nudge: { notes: Nudge.sendNotes, rumors: Nudge.sendRumors, whisper: Nudge.whisper, voice: Nudge.voice } } });
 });
