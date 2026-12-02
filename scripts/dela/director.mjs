@@ -5,13 +5,15 @@ import { resetDialog } from "./reset.mjs";
 import * as HF from "./hallfight.mjs";
 import * as AG from "./agent.mjs";
 import * as Impact from "./impact.mjs";
+import * as Post from "./post.mjs";
 
 const MOD = "nepreklonny-40k";
 const M = `modules/${MOD}/maps/`;
 
 const TILE_LABEL = {
   zone: "Торпеда в борту — петля", breach: "Видео: торпеда влетает", rip: "Видео: торпеду вырывает",
-  "turret-fire": "Турель стреляет", capsule7: "Капсула 7 в отсеке", valve: "Вентиль замер", "servo-skull": "Череп-протоколист",
+  "turret-fire": "Турель стреляет", capsule7: "Капсула 7 в отсеке", valve: "Вентиль замер", "servo-skull": "Череп-протоколист", "lintel-office": "Перемычка: кабинет", "lintel-interrogation": "Перемычка: допросная",
+  "lintel-storage": "Перемычка: хранилище", "lintel-inner": "Стена: предбанник — хранилище", "bolt-pistol": "Болт-пистолет на шкафу", chainsword: "Цепной меч на шкафу",
   stage: "Живая карта блока", osiy: "Осий держится за люк", air: "Воздух тянет к пробоинам",
 };
 const SOUND_GROUPS = [
@@ -24,6 +26,7 @@ const groupOf = role => SOUND_GROUPS.find(([p]) => role === p || role.startsWith
 // события сцены: макросы акта I и свои переключатели
 const EVENTS = {
   get cells() { return Impact.EVENTS; },     // лениво: модули грузятся по кругу
+  get post() { return Post.EVENTS; },
   bridge: [{ id: "bridge", label: "МОСТИК РАЗБИТ", hint: "Фон мостика: целый ↔ разбитый",
              on: s => String(s.background.src).includes("bridge_broken"),
              run: async s => {
@@ -59,6 +62,7 @@ const EVENTS = {
 };
 const STATE = {
   cells: s => Impact.label(s),
+  post: s => Post.label(s),
   hall: s => String(s.background.src).includes("hall_dark") ? "тёмный зал, декомпрессия"
     : s.tiles.some(t => t.flags?.[MOD]?.role === "zone" && !t.hidden) ? "торпеда в борту" : "целый зал",
   gallery: s => String(s.background.src).includes("desecrated") ? "осквернена" : "чистая",
@@ -70,12 +74,13 @@ const STATE = {
 // Блок камер — стазис-ниши камер 1–5 (по тексту модуля), дальше — коридор; остальные — у входа, откуда приходят.
 const SPAWN = {
   cells: [[1700, 700], [3295, 700], [4889, 700], [6484, 700], [1700, 3348], [1000, 2024], [1200, 2024]],   // у саркофагов камер I–V, дальше коридор
-  post: [[300, 1460], [300, 1590], [430, 1460], [430, 1590], [560, 1525], [560, 1400], [560, 1650]],
+  post: [[500, 2300], [700, 2300], [500, 2500], [700, 2500], [900, 2300], [900, 2500], [1100, 2300]],   // у западного входа, со стороны блока камер
   hall: [[1000, 2780], [1130, 2780], [1260, 2780], [1065, 2660], [1195, 2660], [1130, 2540], [1000, 2540]],
   lifeboats: [[1210, 420], [1340, 420], [1210, 550], [1340, 550], [1080, 480], [1470, 480], [1275, 680]],
   gallery: [[2080, 1900], [2210, 1900], [2340, 1900], [2145, 1770], [2275, 1770], [2210, 1640], [2080, 1640]],
 };
 
+const SPAWN_POST_OLD = [[300, 1460], [300, 1590], [430, 1460], [430, 1590], [560, 1525], [560, 1400], [560, 1650]];   // прежняя карта поста 2304×3072
 const SPAWN_CELLS_OLD = [[570, 300], [1691, 300], [2915, 300], [4028, 300], [598, 2740], [1100, 1550], [1300, 1550]];   // прежняя карта блока 4608×3072
 
 // Персонажи мастера и враги по сценам. Токены создаются скрытыми при первом показе, дальше — показать/спрятать.
@@ -89,8 +94,8 @@ const FIT = { kryuk: 0.96, sol: 0.96, varro: 0.96, turret: 0.96, strelok: 0.9, o
 const fitOf = src => { const m = String(src ?? "").match(/icons\/gen\/act1\/token_([a-z_]+)\.webp$/); return m ? (m[1].startsWith("kultist") ? 0.9 : FIT[m[1]]) : null; };
 const CAST = {
   post: [
-    { id: "kryuk", label: "Крюк", actor: "Крюк", from: "act1-actors", faces: [`${T1}token_kryuk.webp`], at: [[560, 430]], neutral: true },
-    { id: "sol", label: "Тихий Сол", actor: "Тихий Сол", from: "act1-actors", faces: [`${T1}token_sol.webp`], at: [[430, 880]], neutral: true },
+    { id: "kryuk", label: "Крюк", actor: "Крюк", from: "act1-actors", faces: [`${T1}token_kryuk.webp`], at: [[1900, 700]], neutral: true },     // у оружейного шкафа в кабинете
+    { id: "sol", label: "Тихий Сол", actor: "Тихий Сол", from: "act1-actors", faces: [`${T1}token_sol.webp`], at: [[2100, 1100]], neutral: true },
   ],
   hall: [
     // попутчики, если идут с героями: показать во «Персонажах», когда герои входят в зал
@@ -305,7 +310,7 @@ function rosterActors() {
 
 /** Поставить героев игроков на сцену у входа: свои токены передвинуть, недостающие создать. Чужих прегенов — спрятать. */
 export async function placeHeroes(scene) {
-  const key = scene.flags?.[MOD]?.scene, pts = key === "cells" && (scene.width || 0) <= 6000 ? SPAWN_CELLS_OLD : SPAWN[key];
+  const key = scene.flags?.[MOD]?.scene, pts = key === "cells" && (scene.width || 0) <= 6000 ? SPAWN_CELLS_OLD : key === "post" && (scene.width || 0) < 5000 ? SPAWN_POST_OLD : SPAWN[key];
   if (!pts) return ui.notifications.warn(`Для сцены «${scene.name}» точки появления не заданы.`);
   const list = rosterActors();
   if (!list.length) return ui.notifications.warn("Никому из игроков не выдан герой: раздайте героев во вкладке «Герои и вера».");

@@ -11,6 +11,8 @@ import * as Nudge from "./dela/nudge.mjs";
 import * as Impact from "./dela/impact.mjs";
 import * as Patrol from "./dela/patrol.mjs";
 import * as BlockFx from "./dela/blockfx.mjs";
+import * as PostFx from "./dela/postfx.mjs";
+import * as Post from "./dela/post.mjs";
 import { isPage } from "./dela/guide.mjs";
 
 const anketa = new Anketa();
@@ -87,6 +89,9 @@ Hooks.once("ready", () => {
   // живые эффекты блока: слой на холсте у каждого, кто смотрит сцену до удара
   for (const hk of ["canvasReady", "updateScene", "createAmbientLight", "updateAmbientLight", "deleteAmbientLight"]) Hooks.on(hk, () => BlockFx.sync());
   Hooks.on("canvasTearDown", () => BlockFx.destroy()); BlockFx.sync();
+  // живые эффекты поста: свечи, экраны, поле над шкафом, пламя агрегата, перемычки дверей
+  for (const hk of ["canvasReady", "updateScene", "createAmbientLight", "updateAmbientLight", "deleteAmbientLight", "createTile", "deleteTile"]) Hooks.on(hk, () => PostFx.sync());
+  Hooks.on("canvasTearDown", () => PostFx.destroy()); PostFx.sync();
   Hooks.on("canvasReady", () => { try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); } });
   try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); }
   Hooks.on("dnd5e.postUseActivity", activity => { try { HF.onUseActivity(activity); } catch (e) { console.error(`${S.MOD} | граната`, e); } });
@@ -109,6 +114,8 @@ Hooks.once("ready", () => {
     hack: { open: Hack.openGame, start: () => Hack.forceStart(), abort: () => Hack.abortGame(), roll: Hack.rollHacker, show: () => Hack.hackUI.showGM(), trial: n => Hack.openTrial(n) },
     impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play, watch: Impact.watchWindow, beats: Impact.beats },
     blockfx: { sync: BlockFx.sync, destroy: BlockFx.destroy, active: BlockFx.active },
+    postfx: { sync: PostFx.sync, destroy: PostFx.destroy, active: PostFx.active },
+    post: { state: Post.stateOf, events: Post.EVENTS, clock: Post.clock, inFlame: Post.inFlame, onBlast: Post.onBlast, reset: Post.resetScene },
     patrol: { toggle: Patrol.toggle, on: Patrol.isOn, ensure: Patrol.ensure, reset: Patrol.resetScene, routes: Patrol.ROUTES },
     nudge: { notes: Nudge.sendNotes, rumors: Nudge.sendRumors, whisper: Nudge.whisper, voice: Nudge.voice } } });
 });

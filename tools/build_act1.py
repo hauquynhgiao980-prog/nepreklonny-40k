@@ -63,7 +63,7 @@ def scene(key, name, nav, w, h, bg, tiles=(), sounds=(), grid=128):
         "background": {"src": bg, "anchorX": 0, "anchorY": 0, "offsetX": 0, "offsetY": 0, "fit": "fill",
                        "scaleX": 1, "scaleY": 1, "rotation": 0, "tint": "#ffffff", "alphaThreshold": 0},
         "foreground": None, "thumb": None, "width": w, "height": h, "padding": 0,
-        "initial": {"x": w // 2, "y": h // 2, "scale": 0.5 if w < 6000 else 0.24}, "backgroundColor": "#000000",
+        "initial": {"x": w // 2, "y": h // 2, "scale": 0.5 if w < 5000 else (0.33 if w < 6000 else 0.24)}, "backgroundColor": "#000000",
         "grid": {"type": 1, "size": grid, "style": "solidLines", "thickness": 1, "color": "#000000", "alpha": 0.15,
                  "distance": 5, "units": "ft"},
         "tokenVision": True, "environment": {"darknessLevel": 0, "globalLight": {"enabled": True}},
@@ -80,6 +80,7 @@ ENV = {"darknessLevel": 0.35, "darknessLock": False,
 
 THUMBS = {k: M + d + '/thumb.webp' for k, d in (('cells', '01_prison_block'), ('post', '02_guard_post'), ('hall', '03_transit_hall'),
                                                  ('lifeboats', '04_lifeboat_deck'), ('gallery', '05_gallery'))}
+THUMBS['post'] = M + '02_guard_post/thumb_v2.webp'      # пост на новой карте
 
 
 def apply_markup(s):
@@ -143,12 +144,22 @@ def build_scenes():
           tile(sid, fid('tile', 'cells-air'), 'air', C + 'air_flow_3256x336.webm', 424, 1690, 6512, 672, True, 4000,
                {"loop": True, "autoplay": False, "volume": 0})]
     _, s = scene('cells', '0. Тюремный блок', 1, 7530, 4048, C + 'prison_block_7530x4048.webp', tiles=tl, grid=200); out.append(s)
-    sid = fid('scene', 'post')
-    snd = [sound(sid, 'vox', M + '02_guard_post/vox_imperator_zashishaet.ogg', 1750, 520, 40, 0.6)]
-    # череп-протоколист парит в допросной между когитатором и койкой
-    tl = [tile(sid, fid('tile', 'servo-skull'), 'servo-skull', M + '02_guard_post/servo_skull.webm', 1572, 322, 256, 256, False, 1,
-               {"loop": True, "autoplay": True, "volume": 0})]
-    _, s = scene('post', '1. Пост охраны', 2, 2304, 3072, M + '02_guard_post/post_guard_anim_2304x3072.webm', tiles=tl, sounds=snd); out.append(s)
+    # пост охраны: чёткая статичная карта 5155×4314 фоном, движение рисует модуль (scripts/dela/postfx.mjs).
+    # Перемычки дверей — тайлы над жетонами: рядом с героем они тают. Оружие на крышке шкафа — два тайла, их убирает кнопка «Оружие забрали».
+    sid = fid('scene', 'post'); G = M + '02_guard_post/'
+    lay = json.load(open(os.path.join(ROOT, 'maps', '02_guard_post', 'layout_v2.json'), encoding='utf-8'))
+    ROLE = {'door_office': 'lintel-office', 'door_torture': 'lintel-interrogation', 'door_storage': 'lintel-storage', 'wall_storage_inner': 'lintel-inner',
+            'bolt_pistol': 'bolt-pistol', 'chainsword': 'chainsword'}
+    tl = []
+    for i, t in enumerate(lay['tiles']):
+        role = ROLE[t['name']]; over = role.startswith('lintel')
+        td = tile(sid, fid('tile', 'post-' + role), role, G + f"tiles/{t['name']}.webp", t['x'], t['y'], t['width'], t['height'], False, 100 + i)
+        td['elevation'] = 1 if over else 0                     # перемычки выше жетонов
+        tl.append(td)
+    # череп-протоколист парит в допросной у пульта протокола
+    tl.append(tile(sid, fid('tile', 'servo-skull'), 'servo-skull', G + 'servo_skull.webm', 3060, 860, 300, 300, False, 1,
+                   {"loop": True, "autoplay": True, "volume": 0}))
+    _, s = scene('post', '1. Пост охраны', 2, lay['size'][0], lay['size'][1], G + f"post_v2_{lay['size'][0]}x{lay['size'][1]}.webp", tiles=tl, grid=200); out.append(s)
     sid = fid('scene', 'hall'); P = M + '03_transit_hall/'
     tl = [tile(sid, fid('tile', 'zone'), 'zone', P + 'hall_breach_zone_anim_1248x2104.webm', 1056, 756, 1248, 2104, True, 1,
                {"loop": True, "autoplay": False, "volume": 0}),

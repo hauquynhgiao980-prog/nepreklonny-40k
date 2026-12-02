@@ -2,10 +2,120 @@
  "walls": [
   {
    "c": [
-    136,
-    318,
-    1090,
-    318
+    359,
+    1581,
+    1326,
+    1581
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    1554,
+    1581,
+    3228,
+    1581
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3456,
+    1581,
+    4690,
+    1581
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    359,
+    3167,
+    3261,
+    3167
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3423,
+    3167,
+    4690,
+    3167
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    359,
+    1890,
+    1326,
+    1890
    ],
    "light": 0,
    "move": 20,
@@ -24,10 +134,10 @@
   },
   {
    "c": [
-    1090,
-    318,
-    1090,
-    985
+    1554,
+    1890,
+    3228,
+    1890
    ],
    "light": 0,
    "move": 20,
@@ -46,10 +156,10 @@
   },
   {
    "c": [
-    1090,
-    985,
-    727,
-    985
+    3456,
+    1890,
+    4690,
+    1890
    ],
    "light": 0,
    "move": 20,
@@ -68,10 +178,10 @@
   },
   {
    "c": [
-    727,
-    985,
-    727,
-    1140
+    359,
+    2785,
+    3261,
+    2785
    ],
    "light": 0,
    "move": 20,
@@ -90,10 +200,10 @@
   },
   {
    "c": [
-    500,
-    1140,
-    500,
-    985
+    3423,
+    2785,
+    4690,
+    2785
    ],
    "light": 0,
    "move": 20,
@@ -112,802 +222,10 @@
   },
   {
    "c": [
-    500,
-    985,
-    136,
-    985
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    136,
-    318,
-    136,
-    985
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1197,
-    318,
-    2166,
-    318
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2166,
-    318,
-    2166,
-    985
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2166,
-    985,
-    1787,
-    985
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    985,
-    1787,
-    1140
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1560,
-    1140,
-    1560,
-    985
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1560,
-    985,
-    1197,
-    985
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1197,
-    985,
-    1197,
-    318
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    303,
-    1290,
-    500,
-    1290
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    500,
-    1290,
-    500,
-    1140
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    727,
-    1140,
-    727,
-    1290
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    727,
-    1290,
-    1560,
-    1290
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1560,
-    1290,
-    1560,
-    1140
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1140,
-    1787,
-    1290
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1290,
-    2000,
-    1290
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2000,
-    1290,
-    2150,
-    1390
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2150,
-    1670,
-    2000,
-    1880
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2000,
-    1880,
-    1787,
-    1880
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1880,
-    1787,
-    2000
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1565,
-    2000,
-    1565,
-    1880
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1565,
-    1880,
-    736,
-    1880
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    736,
-    1880,
-    736,
-    2000
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    480,
-    2000,
-    480,
-    1880
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    480,
-    1880,
-    303,
-    1880
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    303,
-    1880,
-    112,
-    1670
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    112,
-    1390,
-    303,
-    1290
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    120,
-    2000,
-    480,
-    2000
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    736,
-    2000,
-    736,
-    2200
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    736,
-    2200,
-    1565,
-    2200
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1565,
-    2200,
-    1565,
-    2000
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    2000,
-    2150,
-    2000
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2150,
-    2000,
-    2150,
-    2330
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2150,
-    2590,
-    2150,
-    2930
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2150,
-    2930,
-    120,
-    2930
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    120,
-    2000,
-    120,
-    2930
-   ],
-   "light": 0,
-   "move": 20,
-   "sight": 0,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    66,
-    40,
-    1116,
-    40
+    1326,
+    1581,
+    1326,
+    1890
    ],
    "light": 20,
    "move": 20,
@@ -926,10 +244,10 @@
   },
   {
    "c": [
-    1116,
-    40,
-    1116,
-    1011
+    1554,
+    1581,
+    1554,
+    1890
    ],
    "light": 20,
    "move": 20,
@@ -948,10 +266,10 @@
   },
   {
    "c": [
-    1116,
-    1011,
-    727,
-    1011
+    3228,
+    1581,
+    3228,
+    1890
    ],
    "light": 20,
    "move": 20,
@@ -970,10 +288,10 @@
   },
   {
    "c": [
-    727,
-    1011,
-    727,
-    1142
+    3456,
+    1581,
+    3456,
+    1890
    ],
    "light": 20,
    "move": 20,
@@ -992,10 +310,10 @@
   },
   {
    "c": [
-    500,
-    1142,
-    500,
-    1009
+    3261,
+    2785,
+    3261,
+    3167
    ],
    "light": 20,
    "move": 20,
@@ -1014,10 +332,10 @@
   },
   {
    "c": [
-    500,
-    1009,
-    66,
-    1009
+    3423,
+    2785,
+    3423,
+    3167
    ],
    "light": 20,
    "move": 20,
@@ -1036,868 +354,10 @@
   },
   {
    "c": [
-    66,
-    1009,
-    66,
-    40
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1187,
-    40,
-    2232,
-    40
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2232,
-    40,
-    2232,
-    1011
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2232,
-    1011,
-    1787,
-    1011
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1011,
-    1787,
-    1142
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1560,
-    1142,
-    1560,
-    1011
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1560,
-    1011,
-    1187,
-    1011
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1187,
-    1011,
-    1187,
-    40
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    231,
-    1032,
-    500,
-    1032
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    727,
-    1032,
-    1560,
-    1032
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1036,
-    2109,
-    1036
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2109,
-    1036,
-    2152,
-    1064
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2152,
-    1064,
-    2152,
-    1390
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2152,
-    1670,
-    2152,
-    1929
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2154,
-    1926,
-    1857,
-    1926
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1857,
-    1926,
-    1857,
-    2002
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1551,
-    2002,
-    1565,
-    2002
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    2002,
-    1857,
-    2002
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1551,
-    2002,
-    1551,
-    1926
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1551,
-    1926,
-    746,
-    1926
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    746,
-    1926,
-    746,
-    2002
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    440,
-    2002,
-    480,
-    2002
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    440,
-    2002,
-    440,
-    1926
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    440,
-    1926,
-    153,
-    1926
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    153,
-    1926,
-    110,
-    1879
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    110,
-    1095,
-    110,
-    1390
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    110,
-    1670,
-    110,
-    1879
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    110,
-    1095,
-    231,
-    1032
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    66,
-    1950,
-    480,
-    1950
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    480,
-    1950,
-    480,
-    1998
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    736,
-    1950,
-    1565,
-    1950
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1565,
-    1998,
-    1565,
-    1950
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1950,
-    1787,
-    1998
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1787,
-    1950,
-    2232,
-    1950
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2232,
-    1950,
-    2232,
-    2330
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2236,
-    2330,
-    2236,
-    2590
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2232,
-    2590,
-    2232,
-    3064
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2232,
-    3064,
-    66,
-    3064
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    66,
-    3064,
-    66,
-    1950
-   ],
-   "light": 20,
-   "move": 20,
-   "sight": 20,
-   "sound": 20,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    500,
-    1140,
-    727,
-    1140
+    1326,
+    1581,
+    1554,
+    1581
    ],
    "light": 20,
    "move": 20,
@@ -1905,7 +365,7 @@
    "sound": 20,
    "dir": 0,
    "door": 1,
-   "ds": 0,
+   "ds": 1,
    "threshold": {
     "light": null,
     "sight": null,
@@ -1918,10 +378,10 @@
   },
   {
    "c": [
-    1560,
-    1140,
-    1787,
-    1140
+    3228,
+    1581,
+    3456,
+    1581
    ],
    "light": 20,
    "move": 20,
@@ -1942,10 +402,10 @@
   },
   {
    "c": [
-    440,
-    2000,
-    746,
-    2000
+    3261,
+    3167,
+    3423,
+    3167
    ],
    "light": 20,
    "move": 20,
@@ -1962,21 +422,21 @@
    },
    "animation": null,
    "doorSound": "futuristicHydraulic",
-   "role": "storageL"
+   "role": "storage"
   },
   {
    "c": [
-    1551,
-    2000,
-    1857,
-    2000
+    359,
+    1581,
+    359,
+    2208
    ],
    "light": 20,
    "move": 20,
    "sight": 20,
    "sound": 20,
    "dir": 0,
-   "door": 1,
+   "door": 0,
    "ds": 0,
    "threshold": {
     "light": null,
@@ -1984,23 +444,21 @@
     "sound": null,
     "attenuation": false
    },
-   "animation": null,
-   "doorSound": "futuristicHydraulic",
-   "role": "storageR"
+   "animation": null
   },
   {
    "c": [
-    112,
-    1390,
-    112,
-    1670
+    359,
+    2208,
+    0,
+    2208
    ],
    "light": 20,
    "move": 20,
    "sight": 20,
    "sound": 20,
    "dir": 0,
-   "door": 1,
+   "door": 0,
    "ds": 0,
    "threshold": {
     "light": null,
@@ -2008,16 +466,80 @@
     "sound": null,
     "attenuation": false
    },
-   "animation": null,
-   "doorSound": "futuristicHydraulic",
-   "role": "exitL"
+   "animation": null
   },
   {
    "c": [
-    2150,
-    1390,
-    2150,
-    1670
+    0,
+    2464,
+    359,
+    2464
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    359,
+    2464,
+    359,
+    3167
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    4690,
+    1581,
+    4690,
+    2050
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    4690,
+    2050,
+    4690,
+    2640
    ],
    "light": 20,
    "move": 20,
@@ -2038,10 +560,1220 @@
   },
   {
    "c": [
-    2150,
-    2330,
-    2150,
-    2590
+    4690,
+    2640,
+    4690,
+    3167
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    270,
+    1581,
+    270,
+    130
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    270,
+    130,
+    2548,
+    130
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2548,
+    130,
+    2548,
+    1581
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    270,
+    430,
+    2548,
+    430
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    365,
+    430,
+    705,
+    430
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    705,
+    430,
+    705,
+    1405
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    705,
+    1405,
+    365,
+    1405
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    365,
+    1405,
+    365,
+    430
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    835,
+    490,
+    1552,
+    490
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    1552,
+    490,
+    1552,
+    742
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    1552,
+    742,
+    835,
+    742
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    835,
+    742,
+    835,
+    490
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    1985,
+    410,
+    2428,
+    410
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2428,
+    410,
+    2428,
+    858
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2428,
+    858,
+    1985,
+    858
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    1985,
+    858,
+    1985,
+    410
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2288,
+    858,
+    2412,
+    858
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2412,
+    858,
+    2412,
+    1058
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2412,
+    1058,
+    2288,
+    1058
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2288,
+    1058,
+    2288,
+    858
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2600,
+    1581,
+    2600,
+    110
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2600,
+    110,
+    4110,
+    110
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    4110,
+    110,
+    4110,
+    1581
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2640,
+    180,
+    2995,
+    180
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2995,
+    180,
+    2995,
+    640
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2995,
+    640,
+    2640,
+    640
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2640,
+    640,
+    2640,
+    180
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2640,
+    790,
+    3012,
+    790
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3012,
+    790,
+    3012,
+    1332
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3012,
+    1332,
+    2640,
+    1332
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    2640,
+    1332,
+    2640,
+    790
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3212,
+    250,
+    3452,
+    250
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3452,
+    250,
+    3452,
+    642
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3452,
+    642,
+    3212,
+    642
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3212,
+    642,
+    3212,
+    250
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3650,
+    290,
+    3962,
+    290
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3962,
+    290,
+    3962,
+    402
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3962,
+    402,
+    3650,
+    402
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3650,
+    402,
+    3650,
+    290
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3800,
+    490,
+    3982,
+    490
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3982,
+    490,
+    3982,
+    1016
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3982,
+    1016,
+    3800,
+    1016
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3800,
+    1016,
+    3800,
+    490
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3865,
+    1040,
+    3992,
+    1040
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3992,
+    1040,
+    3992,
+    1302
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3992,
+    1302,
+    3865,
+    1302
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3865,
+    1302,
+    3865,
+    1040
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3775,
+    1310,
+    3996,
+    1310
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3996,
+    1310,
+    3996,
+    1519
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3996,
+    1519,
+    3775,
+    1519
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3775,
+    1519,
+    3775,
+    1310
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
+   "sound": 0,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    985,
+    3167,
+    985,
+    4245
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    985,
+    4245,
+    3590,
+    4245
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3590,
+    3167,
+    3590,
+    3350
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3590,
+    3350,
+    3590,
+    3790
    ],
    "light": 20,
    "move": 20,
@@ -2062,14 +1794,104 @@
   },
   {
    "c": [
-    124,
-    537,
-    357,
-    351
+    3590,
+    3790,
+    3590,
+    4245
    ],
-   "light": 10,
+   "light": 20,
    "move": 20,
-   "sight": 10,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3167,
+    3167,
+    3167,
+    3592
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3167,
+    3592,
+    3167,
+    3849
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 1,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null,
+   "doorSound": "futuristicHydraulic",
+   "role": "storageInner"
+  },
+  {
+   "c": [
+    3167,
+    3849,
+    3167,
+    4245
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3073,
+    3229,
+    3073,
+    3592
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2084,14 +1906,14 @@
   },
   {
    "c": [
-    357,
-    351,
-    536,
-    475
+    3073,
+    3849,
+    3073,
+    4245
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2106,14 +1928,14 @@
   },
   {
    "c": [
-    536,
-    475,
-    298,
-    744
+    3262,
+    3229,
+    3262,
+    3592
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2128,14 +1950,14 @@
   },
   {
    "c": [
-    298,
-    744,
-    124,
-    537
+    3262,
+    3849,
+    3262,
+    4245
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2150,14 +1972,58 @@
   },
   {
    "c": [
-    714,
-    482,
-    833,
-    363
+    3073,
+    3592,
+    3262,
+    3592
    ],
-   "light": 10,
+   "light": 20,
    "move": 20,
-   "sight": 10,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    3073,
+    3849,
+    3262,
+    3849
+   ],
+   "light": 20,
+   "move": 20,
+   "sight": 20,
+   "sound": 20,
+   "dir": 0,
+   "door": 0,
+   "ds": 0,
+   "threshold": {
+    "light": null,
+    "sight": null,
+    "sound": null,
+    "attenuation": false
+   },
+   "animation": null
+  },
+  {
+   "c": [
+    985,
+    3400,
+    1930,
+    3400
+   ],
+   "light": 0,
+   "move": 20,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2172,14 +2038,14 @@
   },
   {
    "c": [
-    833,
-    363,
-    1071,
-    577
+    1000,
+    3240,
+    1262,
+    3240
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2194,14 +2060,14 @@
   },
   {
    "c": [
-    1071,
-    577,
-    940,
-    708
+    1262,
+    3240,
+    1262,
+    4236
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2216,14 +2082,14 @@
   },
   {
    "c": [
-    940,
-    708,
-    714,
-    482
+    1262,
+    4236,
+    1000,
+    4236
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2238,14 +2104,14 @@
   },
   {
    "c": [
-    155,
-    768,
-    298,
-    768
+    1000,
+    4236,
+    1000,
+    3240
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2260,14 +2126,14 @@
   },
   {
    "c": [
-    298,
-    768,
-    298,
-    982
+    1440,
+    3260,
+    1832,
+    3260
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2282,14 +2148,14 @@
   },
   {
    "c": [
-    298,
-    982,
-    155,
-    982
+    1832,
+    3260,
+    1832,
+    3622
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2304,14 +2170,14 @@
   },
   {
    "c": [
-    155,
-    982,
-    155,
-    768
+    1832,
+    3622,
+    1440,
+    3622
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2326,14 +2192,14 @@
   },
   {
    "c": [
-    1226,
-    613,
-    1429,
-    423
+    1440,
+    3622,
+    1440,
+    3260
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2348,14 +2214,14 @@
   },
   {
    "c": [
-    1429,
-    423,
-    1595,
-    530
+    1930,
+    3410,
+    2546,
+    3410
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2370,14 +2236,14 @@
   },
   {
    "c": [
-    1595,
-    530,
-    1393,
-    756
+    2546,
+    3410,
+    2546,
+    3482
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2392,14 +2258,14 @@
   },
   {
    "c": [
-    1393,
-    756,
-    1226,
-    613
+    2546,
+    3482,
+    1930,
+    3482
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2414,14 +2280,14 @@
   },
   {
    "c": [
-    1833,
-    399,
-    2048,
-    399
+    1930,
+    3482,
+    1930,
+    3410
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2436,14 +2302,14 @@
   },
   {
    "c": [
-    2048,
-    399,
-    2048,
-    863
+    2680,
+    3380,
+    3056,
+    3380
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2458,14 +2324,14 @@
   },
   {
    "c": [
-    2048,
-    863,
-    1833,
-    863
+    3056,
+    3380,
+    3056,
+    3606
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2480,14 +2346,14 @@
   },
   {
    "c": [
-    1833,
-    863,
-    1833,
-    399
+    3056,
+    3606,
+    2680,
+    3606
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2502,14 +2368,14 @@
   },
   {
    "c": [
-    214,
-    2027,
-    381,
-    2027
+    2680,
+    3606,
+    2680,
+    3380
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2524,14 +2390,14 @@
   },
   {
    "c": [
-    381,
-    2027,
-    381,
-    2170
+    1180,
+    4020,
+    2692,
+    4020
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2546,14 +2412,14 @@
   },
   {
    "c": [
-    381,
-    2170,
-    214,
-    2170
+    2692,
+    4020,
+    2692,
+    4236
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2568,14 +2434,14 @@
   },
   {
    "c": [
-    214,
-    2170,
-    214,
-    2027
+    2692,
+    4236,
+    1180,
+    4236
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2590,14 +2456,14 @@
   },
   {
    "c": [
-    83,
-    2337,
-    310,
-    2337
+    1180,
+    4236,
+    1180,
+    4020
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2612,14 +2478,14 @@
   },
   {
    "c": [
-    310,
-    2337,
-    310,
-    2575
+    2840,
+    3850,
+    3072,
+    3850
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2634,14 +2500,14 @@
   },
   {
    "c": [
-    310,
-    2575,
-    83,
-    2575
+    3072,
+    3850,
+    3072,
+    4192
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2656,14 +2522,14 @@
   },
   {
    "c": [
-    83,
-    2575,
-    83,
-    2337
+    3072,
+    4192,
+    2840,
+    4192
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -2678,608 +2544,14 @@
   },
   {
    "c": [
-    1929,
-    2015,
-    2119,
-    2015
+    2840,
+    4192,
+    2840,
+    3850
    ],
-   "light": 10,
+   "light": 0,
    "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2119,
-    2015,
-    2119,
-    2277
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2119,
-    2277,
-    1929,
-    2277
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1929,
-    2277,
-    1929,
-    2015
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    869,
-    2408,
-    1429,
-    2408
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1429,
-    2408,
-    1429,
-    2539
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1429,
-    2539,
-    869,
-    2539
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    869,
-    2539,
-    869,
-    2408
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    464,
-    2765,
-    786,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    786,
-    2765,
-    786,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    786,
-    2872,
-    464,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    464,
-    2872,
-    464,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    833,
-    2765,
-    1107,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1107,
-    2765,
-    1107,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1107,
-    2872,
-    833,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    833,
-    2872,
-    833,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1190,
-    2765,
-    1464,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1464,
-    2765,
-    1464,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1464,
-    2872,
-    1190,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1190,
-    2872,
-    1190,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1524,
-    2765,
-    1833,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1833,
-    2765,
-    1833,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1833,
-    2872,
-    1524,
-    2872
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1524,
-    2872,
-    1524,
-    2765
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1881,
-    2694,
-    2136,
-    2694
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2136,
-    2694,
-    2136,
-    2930
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    2136,
-    2930,
-    1881,
-    2930
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
-   "sound": 0,
-   "dir": 0,
-   "door": 0,
-   "ds": 0,
-   "threshold": {
-    "light": null,
-    "sight": null,
-    "sound": null,
-    "attenuation": false
-   },
-   "animation": null
-  },
-  {
-   "c": [
-    1881,
-    2930,
-    1881,
-    2694
-   ],
-   "light": 10,
-   "move": 20,
-   "sight": 10,
+   "sight": 0,
    "sound": 0,
    "dir": 0,
    "door": 0,
@@ -3295,1041 +2567,18 @@
  ],
  "lights": [
   {
-   "x": 1984,
-   "y": 1802,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 322,
-   "y": 1809,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1336,
-   "y": 1824,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 631,
-   "y": 482,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 28,
-    "bright": 9,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 967,
-   "y": 1787,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1681,
-   "y": 452,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 28,
-    "bright": 9,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1335,
-   "y": 1315,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 318,
-   "y": 1327,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 965,
-   "y": 1315,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1972,
-   "y": 1345,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1342,
-   "y": 1314,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 641,
-   "y": 1288,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 28,
-    "bright": 9,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1997,
-   "y": 1314,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 306,
-   "y": 1314,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 15,
-    "bright": 4,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1690,
-   "y": 211,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 965,
-   "y": 1314,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 21,
-    "bright": 5,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 606,
+   "x": 658,
    "y": 215,
    "hidden": false,
-   "role": "warm",
+   "role": "lamp",
    "config": {
-    "dim": 28,
-    "bright": 9,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1038,
-   "y": 373,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1683,
-   "y": 1368,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 633,
-   "y": 1747,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1680,
-   "y": 2217,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 647,
-   "y": 2219,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1677,
-   "y": 1747,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 220,
-   "y": 304,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 28,
-    "bright": 9,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1298,
-   "y": 351,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 178,
-   "y": 648,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 853,
-   "y": 207,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 376,
-   "y": 212,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 422,
-   "y": 950,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 1682,
-   "y": 952,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "torch",
-     "speed": 2,
-     "intensity": 2,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 852,
-   "y": 342,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 15,
-    "bright": 4,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 2064,
-   "y": 562,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 15,
-    "bright": 4,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 2106,
-   "y": 384,
-   "hidden": false,
-   "role": "candle",
-   "config": {
-    "dim": 10,
+    "dim": 16,
     "bright": 3,
-    "color": "#ff9f40",
-    "alpha": 0.22,
+    "color": "#d9ecff",
+    "alpha": 0.18,
     "angle": 360,
     "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "flame",
-     "speed": 4,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 734,
-   "y": 960,
-   "hidden": false,
-   "role": "warm",
-   "config": {
-    "dim": 20,
-    "bright": 7,
-    "color": "#ffc46b",
-    "alpha": 0.25,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
+    "attenuation": 0.8,
     "luminosity": 0.5,
     "saturation": 0,
     "contrast": 0,
@@ -4338,8 +2587,8 @@
     "priority": 0,
     "animation": {
      "type": "torch",
-     "speed": 2,
-     "intensity": 2,
+     "speed": 1,
+     "intensity": 1,
      "reverse": false
     },
     "darkness": {
@@ -4349,80 +2598,18 @@
    }
   },
   {
-   "x": 218,
-   "y": 274,
+   "x": 1439,
+   "y": 215,
    "hidden": false,
-   "role": "red",
+   "role": "lamp",
    "config": {
-    "dim": 15,
-    "bright": 4,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 286,
-   "y": 658,
-   "hidden": false,
-   "role": "red",
-   "config": {
-    "dim": 15,
-    "bright": 4,
-    "color": "#ff2b1c",
-    "alpha": 0.32,
-    "angle": 360,
-    "coloration": 1,
-    "attenuation": 0.5,
-    "luminosity": 0.5,
-    "saturation": 0,
-    "contrast": 0,
-    "shadows": 0,
-    "negative": false,
-    "priority": 0,
-    "animation": {
-     "type": "pulse",
-     "speed": 2,
-     "intensity": 3,
-     "reverse": false
-    },
-    "darkness": {
-     "min": 0,
-     "max": 1
-    }
-   }
-  },
-  {
-   "x": 2118,
-   "y": 898,
-   "hidden": false,
-   "role": "candle",
-   "config": {
-    "dim": 10,
+    "dim": 16,
     "bright": 3,
-    "color": "#ff9f40",
-    "alpha": 0.22,
+    "color": "#d9ecff",
+    "alpha": 0.18,
     "angle": 360,
     "coloration": 1,
-    "attenuation": 0.5,
+    "attenuation": 0.8,
     "luminosity": 0.5,
     "saturation": 0,
     "contrast": 0,
@@ -4430,9 +2617,9 @@
     "negative": false,
     "priority": 0,
     "animation": {
-     "type": "flame",
-     "speed": 4,
-     "intensity": 3,
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
      "reverse": false
     },
     "darkness": {
@@ -4442,18 +2629,18 @@
    }
   },
   {
-   "x": 1334,
-   "y": 1278,
+   "x": 2203,
+   "y": 215,
    "hidden": false,
-   "role": "candle",
+   "role": "lamp",
    "config": {
-    "dim": 10,
+    "dim": 16,
     "bright": 3,
-    "color": "#ff9f40",
-    "alpha": 0.22,
+    "color": "#d9ecff",
+    "alpha": 0.18,
     "angle": 360,
     "coloration": 1,
-    "attenuation": 0.5,
+    "attenuation": 0.8,
     "luminosity": 0.5,
     "saturation": 0,
     "contrast": 0,
@@ -4461,9 +2648,9 @@
     "negative": false,
     "priority": 0,
     "animation": {
-     "type": "flame",
-     "speed": 4,
-     "intensity": 3,
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
      "reverse": false
     },
     "darkness": {
@@ -4473,15 +2660,356 @@
    }
   },
   {
-   "x": 342,
-   "y": 542,
+   "x": 2455,
+   "y": 611,
    "hidden": false,
-   "role": "green",
+   "role": "lamp",
    "config": {
-    "dim": 8,
+    "dim": 11,
     "bright": 2,
-    "color": "#3cff86",
-    "alpha": 0.25,
+    "color": "#d9ecff",
+    "alpha": 0.16,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2455,
+   "y": 1342,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 11,
+    "bright": 2,
+    "color": "#d9ecff",
+    "alpha": 0.16,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 445,
+   "y": 469,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 642,
+   "y": 488,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 433,
+   "y": 811,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 656,
+   "y": 866,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 446,
+   "y": 1065,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 443,
+   "y": 1353,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 649,
+   "y": 1339,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#ffa550",
+    "alpha": 0.26,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 1658,
+   "y": 340,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 9,
+    "bright": 3,
+    "color": "#ff9438",
+    "alpha": 0.32,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2310,
+   "y": 965,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 9,
+    "bright": 3,
+    "color": "#ff9438",
+    "alpha": 0.32,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 632,
+   "y": 738,
+   "hidden": false,
+   "role": "screen",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
     "angle": 360,
     "coloration": 1,
     "attenuation": 0.5,
@@ -4504,15 +3032,635 @@
    }
   },
   {
-   "x": 210,
-   "y": 618,
+   "x": 543,
+   "y": 971,
    "hidden": false,
-   "role": "green",
+   "role": "screen",
    "config": {
-    "dim": 8,
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "pulse",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 531,
+   "y": 1199,
+   "hidden": false,
+   "role": "screen",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "pulse",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2269,
+   "y": 630,
+   "hidden": false,
+   "role": "stasis",
+   "config": {
+    "dim": 4.5,
+    "bright": 1.5,
+    "color": "#6fb7ff",
+    "alpha": 0.24,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "pulse",
+     "speed": 2,
+     "intensity": 2,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 3328,
+   "y": 190,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 16,
+    "bright": 3,
+    "color": "#d9ecff",
+    "alpha": 0.18,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 4040,
+   "y": 832,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 11,
     "bright": 2,
-    "color": "#3cff86",
-    "alpha": 0.25,
+    "color": "#d9ecff",
+    "alpha": 0.16,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2650,
+   "y": 808,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 11,
+    "bright": 2,
+    "color": "#d9ecff",
+    "alpha": 0.16,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 3173,
+   "y": 420,
+   "hidden": false,
+   "role": "surg",
+   "config": {
+    "dim": 9,
+    "bright": 4,
+    "color": "#f4f8ff",
+    "alpha": 0.3,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.6,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 3,
+     "intensity": 4,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 3790,
+   "y": 345,
+   "hidden": false,
+   "role": "candle",
+   "config": {
+    "dim": 9,
+    "bright": 3,
+    "color": "#ff9438",
+    "alpha": 0.32,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "flame",
+     "speed": 4,
+     "intensity": 3,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2840,
+   "y": 888,
+   "hidden": false,
+   "role": "screen",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "pulse",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2836,
+   "y": 1061,
+   "hidden": false,
+   "role": "screen",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "pulse",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2841,
+   "y": 1232,
+   "hidden": false,
+   "role": "screen",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "pulse",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 4207,
+   "y": 1925,
+   "hidden": false,
+   "role": "cage",
+   "config": {
+    "dim": 11,
+    "bright": 3.5,
+    "color": "#ffab4a",
+    "alpha": 0.3,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 2,
+     "intensity": 2,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 4207,
+   "y": 2750,
+   "hidden": false,
+   "role": "cage",
+   "config": {
+    "dim": 11,
+    "bright": 3.5,
+    "color": "#ffab4a",
+    "alpha": 0.3,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 2,
+     "intensity": 2,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 900,
+   "y": 2337,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 13,
+    "bright": 2,
+    "color": "#bcd6e6",
+    "alpha": 0.1,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2200,
+   "y": 2337,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 13,
+    "bright": 2,
+    "color": "#bcd6e6",
+    "alpha": 0.1,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 3300,
+   "y": 2337,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 13,
+    "bright": 2,
+    "color": "#bcd6e6",
+    "alpha": 0.1,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 1564,
+   "y": 3300,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 16,
+    "bright": 3,
+    "color": "#d9ecff",
+    "alpha": 0.18,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 2279,
+   "y": 3320,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 16,
+    "bright": 3,
+    "color": "#d9ecff",
+    "alpha": 0.18,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 3400,
+   "y": 3330,
+   "hidden": false,
+   "role": "lamp",
+   "config": {
+    "dim": 11,
+    "bright": 2,
+    "color": "#d9ecff",
+    "alpha": 0.16,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.8,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 1,
+     "intensity": 1,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 1970,
+   "y": 4110,
+   "hidden": false,
+   "role": "cage",
+   "config": {
+    "dim": 11,
+    "bright": 3.5,
+    "color": "#ffab4a",
+    "alpha": 0.3,
+    "angle": 360,
+    "coloration": 1,
+    "attenuation": 0.5,
+    "luminosity": 0.5,
+    "saturation": 0,
+    "contrast": 0,
+    "shadows": 0,
+    "negative": false,
+    "priority": 0,
+    "animation": {
+     "type": "torch",
+     "speed": 2,
+     "intensity": 2,
+     "reverse": false
+    },
+    "darkness": {
+     "min": 0,
+     "max": 1
+    }
+   }
+  },
+  {
+   "x": 1555,
+   "y": 3500,
+   "hidden": false,
+   "role": "screen",
+   "config": {
+    "dim": 5,
+    "bright": 1.5,
+    "color": "#62f0c8",
+    "alpha": 0.22,
     "angle": 360,
     "coloration": 1,
     "attenuation": 0.5,
@@ -4539,57 +3687,77 @@
   {
    "role": "hum",
    "path": "modules/nepreklonny-40k/sounds/ambient/ship_hum.ogg",
-   "x": 1152,
-   "y": 1536,
+   "x": 2577,
+   "y": 2157,
+   "radius": 160,
+   "volume": 0.28,
+   "walls": false,
+   "hidden": false
+  },
+  {
+   "role": "siren",
+   "path": "modules/nepreklonny-40k/sounds/ambient/siren_distant.ogg",
+   "x": 2577,
+   "y": 2157,
    "radius": 150,
-   "volume": 0.3,
+   "volume": 0.25,
    "walls": false,
    "hidden": false
   },
   {
    "role": "cogitator",
    "path": "modules/nepreklonny-40k/sounds/ambient/cogitator.ogg",
-   "x": 380,
-   "y": 560,
-   "radius": 20,
+   "x": 540,
+   "y": 900,
+   "radius": 22,
    "volume": 0.5,
    "walls": true,
    "hidden": false
   },
   {
-   "role": "candles-office",
+   "role": "candles",
    "path": "modules/nepreklonny-40k/sounds/ambient/candles.ogg",
-   "x": 330,
-   "y": 480,
-   "radius": 15,
-   "volume": 0.7,
+   "x": 3790,
+   "y": 345,
+   "radius": 14,
+   "volume": 0.5,
    "walls": true,
    "hidden": false
   },
   {
-   "role": "candles-interrogation",
-   "path": "modules/nepreklonny-40k/sounds/ambient/candles.ogg",
-   "x": 1950,
-   "y": 420,
-   "radius": 15,
-   "volume": 0.7,
-   "walls": true,
+   "role": "vox",
+   "path": "modules/nepreklonny-40k/maps/02_guard_post/vox_imperator_zashishaet.ogg",
+   "x": 2820,
+   "y": 1060,
+   "radius": 34,
+   "volume": 0.6,
+   "walls": false,
+   "hidden": false
+  },
+  {
+   "role": "jet",
+   "path": "modules/nepreklonny-40k/sounds/ambient/steam_vents.ogg",
+   "x": 1262,
+   "y": 3890,
+   "radius": 38,
+   "volume": 0.55,
+   "walls": false,
    "hidden": false
   }
  ],
  "regions": [
   {
-   "name": "Выход: блок камер",
+   "name": "Выход: к блоку камер (запад)",
    "color": "#d9a21b",
    "pts": [
-    112,
-    1390,
-    330,
-    1390,
-    330,
-    1670,
-    112,
-    1670
+    40,
+    2218,
+    344,
+    2218,
+    344,
+    2454,
+    40,
+    2454
    ],
    "behaviors": [
     {
@@ -4599,23 +3767,23 @@
       "events": [
        "tokenEnter"
       ],
-      "source": "const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\nconst gm = ChatMessage.getWhisperRecipients(\"GM\").map(u => u.id);\nChatMessage.create({ content: `<b>${tok.name}</b> у прохода обратно в блок камер.`, whisper: gm, speaker: { alias: \"Непреклонный\" } });"
+      "source": "const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\nconst gm = ChatMessage.getWhisperRecipients(\"GM\").map(u => u.id);\nChatMessage.create({ content: `<b>${tok.name}</b> у западного выхода с поста: там блок камер.`, whisper: gm, speaker: { alias: \"Непреклонный\" } });"
      }
     }
    ]
   },
   {
-   "name": "Выход: дальше в корабль",
+   "name": "Гермодверь: восток",
    "color": "#d9a21b",
    "pts": [
-    1930,
-    1390,
-    2150,
-    1390,
-    2150,
-    1670,
-    1930,
-    1670
+    4470,
+    2050,
+    4680,
+    2050,
+    4680,
+    2640,
+    4470,
+    2640
    ],
    "behaviors": [
     {
@@ -4625,23 +3793,23 @@
       "events": [
        "tokenEnter"
       ],
-      "source": "const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\nconst gm = ChatMessage.getWhisperRecipients(\"GM\").map(u => u.id);\nChatMessage.create({ content: `<b>${tok.name}</b> у правого прохода: дальше в корабль.`, whisper: gm, speaker: { alias: \"Непреклонный\" } });"
+      "source": "const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\nconst gm = ChatMessage.getWhisperRecipients(\"GM\").map(u => u.id);\nChatMessage.create({ content: `<b>${tok.name}</b> у восточной гермодвери: она заперта по тревоге.`, whisper: gm, speaker: { alias: \"Непреклонный\" } });"
      }
     }
    ]
   },
   {
-   "name": "Дверь с шевронами: к залу этапа",
+   "name": "Люк: к залу этапа",
    "color": "#d9a21b",
    "pts": [
-    1900,
-    2330,
-    2150,
-    2330,
-    2150,
-    2590,
-    1900,
-    2590
+    3272,
+    3350,
+    3580,
+    3350,
+    3580,
+    3790,
+    3272,
+    3790
    ],
    "behaviors": [
     {
@@ -4651,10 +3819,13 @@
       "events": [
        "tokenEnter"
       ],
-      "source": "const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\nconst gm = ChatMessage.getWhisperRecipients(\"GM\").map(u => u.id);\nChatMessage.create({ content: `<b>${tok.name}</b> у двери с шевронами: дальше «Зал этапа».`, whisper: gm, speaker: { alias: \"Непреклонный\" } });"
+      "source": "const tok = event.data.token; if (!tok || !event.user?.isSelf) return;\nconst gm = ChatMessage.getWhisperRecipients(\"GM\").map(u => u.id);\nChatMessage.create({ content: `<b>${tok.name}</b> у люка с шевронами: дальше «Зал этапа».`, whisper: gm, speaker: { alias: \"Непреклонный\" } });"
      }
     }
    ]
   }
- ]
+ ],
+ "environment": {
+  "darknessLevel": 0.25
+ }
 }
