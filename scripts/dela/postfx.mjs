@@ -77,20 +77,31 @@ function fireColor(k) { for (let i = 1; i < FIRE.length; i++) if (k <= FIRE[i][0
 // ---------------------------------------------------------------- звук залпа (синтез, файлов нет)
 let AC = null;
 function audio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch { AC = null; } return AC; }
-function roar() {
-  const c = audio(); if (!c) return;
-  let v = 0.55; try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) v *= iv; } catch { /* настройки нет */ }
+/** Насколько залп слышен: по расстоянию от выбранных жетонов, а без них — от середины экрана. В хранилище в полную силу,
+    у его двери в коридоре вчетверть, в кабинете и допросной тишина. */
+function hearing(jx, jy) {
+  const pts = (canvas.tokens?.controlled ?? []).map(k => k.center).filter(Boolean);
+  if (!pts.length && canvas.stage?.pivot) pts.push({ x: canvas.stage.pivot.x, y: canvas.stage.pivot.y });
+  if (!pts.length) return 1;
+  const d = Math.min(...pts.map(p => Math.hypot(p.x - (jx + 500), p.y - jy)));
+  return Math.max(0, 1 - d / 3000) ** 1.5;
+}
+/** Залп: глухой хлопок воспламенения и низкий гул струи. Не шипение: резкого шума в нём нет. */
+function roar(k = 1) {
+  const c = audio(); if (!c || k < 0.03) return;
+  let v = 0.5 * k; try { const iv = Number(game.settings.get("core", "globalAmbientVolume")); if (Number.isFinite(iv)) v *= iv; } catch { /* настройки нет */ }
   if (v <= 0.001) return;
-  const d = JET.end - JET.blast + 0.6, t0 = c.currentTime + 0.02, out = c.createGain(); out.gain.value = v; out.connect(c.destination);
-  const layer = (type, f0, f1, a, q) => {
-    const b = c.createBuffer(1, Math.floor(c.sampleRate * d), c.sampleRate), x = b.getChannelData(0);
-    for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
-    const s = c.createBufferSource(); s.buffer = b;
-    const fl = c.createBiquadFilter(); fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f0, t0); fl.frequency.exponentialRampToValueAtTime(f1, t0 + d);
-    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(a, t0 + 0.12); g.gain.setValueAtTime(a, t0 + d - 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-    s.connect(fl); fl.connect(g); g.connect(out); s.start(t0); s.stop(t0 + d + 0.05);
-  };
-  layer("lowpass", 520, 190, 0.9, 0.6); layer("bandpass", 2400, 900, 0.28, 0.9);
+  const d = JET.end - JET.blast + 0.5, t0 = c.currentTime + 0.02, out = c.createGain(); out.gain.value = v; out.connect(c.destination);
+  const o = c.createOscillator(), og = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(85, t0); o.frequency.exponentialRampToValueAtTime(38, t0 + 0.35);
+  og.gain.setValueAtTime(0.0001, t0); og.gain.exponentialRampToValueAtTime(0.9, t0 + 0.03); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.45);
+  o.connect(og); og.connect(out); o.start(t0); o.stop(t0 + 0.5);
+  const b = c.createBuffer(1, Math.floor(c.sampleRate * d), c.sampleRate), x = b.getChannelData(0);
+  for (let i = 0, last = 0; i < x.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; x[i] = last * 3.5; }      // бурый шум: гул без свиста
+  const s = c.createBufferSource(); s.buffer = b;
+  const fl = c.createBiquadFilter(); fl.type = "lowpass"; fl.Q.value = 0.7; fl.frequency.setValueAtTime(180, t0); fl.frequency.exponentialRampToValueAtTime(520, t0 + 0.25); fl.frequency.exponentialRampToValueAtTime(260, t0 + d);
+  const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.85, t0 + 0.1); g.gain.setValueAtTime(0.85, t0 + d - 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+  const lfo = c.createOscillator(), lg = c.createGain(), trem = c.createGain(); lfo.frequency.value = 13; lg.gain.value = 0.16; trem.gain.value = 0.84; lfo.connect(lg); lg.connect(trem.gain);
+  s.connect(fl); fl.connect(g); g.connect(trem); trem.connect(out); s.start(t0); s.stop(t0 + d + 0.05); lfo.start(t0); lfo.stop(t0 + d + 0.05);
 }
 
 // ---------------------------------------------------------------- сборка слоя
@@ -183,7 +194,7 @@ function build(scene) {
       const { n, t: ph } = Post.clock(scene);
       lamp.alpha = 0.25 + 0.6 * Math.max(0, Math.sin(TAU * t * 1.5)) ** 2;
       const firing = ph >= JET.blast && ph < JET.end, wind = ph >= JET.pilot && ph < JET.blast ? (ph - JET.pilot) / (JET.blast - JET.pilot) : 0;
-      if (firing && lastN !== n) { lastN = n; roar(); Post.onBlast(scene, n).catch(e => console.error(`${MOD} | залп агрегата`, e)); }
+      if (firing && lastN !== n) { lastN = n; roar(hearing(jx, jy)); Post.onBlast(scene, n).catch(e => console.error(`${MOD} | залп агрегата`, e)); }
       // запальник: синий огонёк дрожит, перед залпом растёт и рыжеет
       const fl = 0.6 + 0.4 * Math.sin(t * 31) * Math.sin(t * 17.3), ps = firing ? 190 : 46 + 110 * wind;
       pilot.width = ps * (0.9 + 0.2 * fl); pilot.height = ps * 0.8; pilot.tint = lerpC(0x66b8ff, 0xffb347, firing ? 1 : wind); pilot.alpha = firing ? 0.95 : 0.45 + 0.4 * wind;
