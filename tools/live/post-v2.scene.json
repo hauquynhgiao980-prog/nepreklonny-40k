@@ -2117,7 +2117,7 @@
   {
    "_id": "NEppdQeE0ckRjbyJ",
    "texture": {
-    "src": "modules/nepreklonny-40k/maps/02_guard_post/manipulator_loop_680x510.webm",
+    "src": "modules/nepreklonny-40k/maps/02_guard_post/manipulator_loop_1000x830.webm",
     "anchorX": 0.5,
     "anchorY": 0.5,
     "offsetX": 0,
@@ -2129,10 +2129,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 680,
-   "height": 510,
-   "x": 2805,
-   "y": 154,
+   "width": 1000,
+   "height": 830,
+   "x": 2645,
+   "y": 4,
    "elevation": 0,
    "sort": 2,
    "rotation": 0,
@@ -2162,7 +2162,7 @@
   {
    "_id": "O7F83JjV8x6Kdcna",
    "texture": {
-    "src": "modules/nepreklonny-40k/maps/02_guard_post/tiles/manipulator_frame.webp",
+    "src": "modules/nepreklonny-40k/maps/02_guard_post/tiles/manipulator_frame_1000x830.webp",
     "anchorX": 0.5,
     "anchorY": 0.5,
     "offsetX": 0,
@@ -2174,10 +2174,10 @@
     "tint": "#ffffff",
     "alphaThreshold": 0.75
    },
-   "width": 680,
-   "height": 510,
-   "x": 2805,
-   "y": 154,
+   "width": 1000,
+   "height": 830,
+   "x": 2645,
+   "y": 4,
    "elevation": 0,
    "sort": 3,
    "rotation": 0,
