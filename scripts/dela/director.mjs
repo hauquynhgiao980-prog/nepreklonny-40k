@@ -21,6 +21,20 @@ const SOUND_GROUPS = [
   ["cogitator", "Когитатор"], ["wind", "Рёв пробоины"], ["rift", "Разлом варпа"], ["vox", "Вокс"], ["turret", "Сервопривод турели"],
   ["torpedo", "Искры торпеды"], ["collar-slow", "Ошейники: медленный писк"], ["collar-fast", "Ошейники: быстрый писк"],
 ];
+/** «Выключить все» звуки карты: прячет всё, что сейчас играет, и запоминает что именно; повтор возвращает ровно эти звуки.
+    Звуки, которые сценарий держит выключенными до своего часа (рёв пробоины, разлом), кнопка не включает. */
+async function muteAll(scene) {
+  const was = scene.flags?.[MOD]?.muted;
+  if (Array.isArray(was)) {
+    const upd = scene.sounds.filter(x => was.includes(x.id) && x.hidden).map(x => ({ _id: x.id, hidden: false }));
+    if (upd.length) await scene.updateEmbeddedDocuments("AmbientSound", upd);
+    await scene.unsetFlag(MOD, "muted");
+  } else {
+    const on = scene.sounds.filter(x => !x.hidden);
+    if (on.length) await scene.updateEmbeddedDocuments("AmbientSound", on.map(x => ({ _id: x.id, hidden: true })));
+    await scene.setFlag(MOD, "muted", on.map(x => x.id));
+  }
+}
 const groupOf = role => SOUND_GROUPS.find(([p]) => role === p || role.startsWith(p + "-"))?.[0] ?? role;
 
 // события сцены: макросы акта I и свои переключатели
@@ -450,7 +464,11 @@ export function directorTab(rerender) {
     }))));
     const groups = new Map();
     for (const snd of s.sounds) { const role = snd.flags?.[MOD]?.role; if (!role) continue; const g = groupOf(role); (groups.get(g) || groups.set(g, []).get(g)).push(snd); }
-    if (groups.size) rows.push(h("div.nk-drow", {}, h("b", {}, "ЗВУКИ"), h("div.nk-chips", {}, [...groups].map(([g, list]) => {
+    const muted = Array.isArray(s.flags?.[MOD]?.muted);
+    const allBtn = s.sounds.size ? h("button", { class: `nk-ev ${muted ? "on" : ""}`, "data-sound-all": key,
+      title: muted ? "Включить обратно те звуки карты, что выключила эта кнопка" : "Выключить все звуки этой карты разом. Повтор вернёт ровно те, что играли. Звук залпа агрегата идёт из ролика и остаётся.",
+      onclick: busy(() => muteAll(s)) }, muted ? "ВЕРНУТЬ ЗВУКИ" : "ВЫКЛЮЧИТЬ ВСЕ") : null;
+    if (groups.size || allBtn) rows.push(h("div.nk-drow", {}, h("b", {}, "ЗВУКИ"), h("div.nk-chips", {}, allBtn, [...groups].map(([g, list]) => {
       const on = list.some(x => !x.hidden);
       const label = SOUND_GROUPS.find(([p]) => p === g)?.[1] || g;
       return h("span", { class: `nk-chip ${on ? "on" : ""}` },
