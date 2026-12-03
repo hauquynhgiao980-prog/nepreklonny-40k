@@ -12,6 +12,7 @@ import * as Impact from "./dela/impact.mjs";
 import * as Patrol from "./dela/patrol.mjs";
 import * as BlockFx from "./dela/blockfx.mjs";
 import * as PostFx from "./dela/postfx.mjs";
+import * as CryptFx from "./dela/cryptfx.mjs";
 import * as Post from "./dela/post.mjs";
 import { isPage } from "./dela/guide.mjs";
 
@@ -92,6 +93,8 @@ Hooks.once("ready", () => {
   // живые эффекты поста: свечи, экраны, поле над шкафом, пламя агрегата, перемычки дверей
   for (const hk of ["canvasReady", "updateScene", "createAmbientLight", "updateAmbientLight", "deleteAmbientLight", "createTile", "updateTile", "deleteTile"]) Hooks.on(hk, () => PostFx.sync());
   Hooks.on("canvasTearDown", () => PostFx.destroy()); PostFx.sync();
+  for (const hk of ["canvasReady", "updateScene", "createTile", "updateTile", "deleteTile"]) Hooks.on(hk, () => CryptFx.sync());
+  Hooks.on("canvasTearDown", () => CryptFx.destroy()); CryptFx.sync();
   Hooks.on("canvasReady", () => { try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); } });
   try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); }
   Hooks.on("dnd5e.postUseActivity", activity => { try { HF.onUseActivity(activity); } catch (e) { console.error(`${S.MOD} | граната`, e); } });
@@ -115,6 +118,7 @@ Hooks.once("ready", () => {
     impact: { hit: Impact.hit, smoke: Impact.smoke, silence: Impact.silence, rescue: Impact.rescue, state: Impact.stateOf, play: Impact.play, watch: Impact.watchWindow, beats: Impact.beats },
     blockfx: { sync: BlockFx.sync, destroy: BlockFx.destroy, active: BlockFx.active },
     postfx: { sync: PostFx.sync, destroy: PostFx.destroy, active: PostFx.active },
+    cryptfx: { sync: CryptFx.sync, destroy: CryptFx.destroy, active: CryptFx.active },
     post: { state: Post.stateOf, events: Post.EVENTS, inFlame: Post.inFlame, fire: Post.fire, check: Post.check, reset: Post.resetScene },
     patrol: { toggle: Patrol.toggle, on: Patrol.isOn, ensure: Patrol.ensure, reset: Patrol.resetScene, routes: Patrol.ROUTES },
     nudge: { notes: Nudge.sendNotes, rumors: Nudge.sendRumors, whisper: Nudge.whisper, voice: Nudge.voice } } });
