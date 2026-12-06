@@ -13,6 +13,7 @@ import * as Patrol from "./dela/patrol.mjs";
 import * as BlockFx from "./dela/blockfx.mjs";
 import * as PostFx from "./dela/postfx.mjs";
 import * as CryptFx from "./dela/cryptfx.mjs";
+import * as Doors3d from "./dela/doors3d.mjs";
 import * as Post from "./dela/post.mjs";
 import { isPage } from "./dela/guide.mjs";
 
@@ -95,6 +96,9 @@ Hooks.once("ready", () => {
   Hooks.on("canvasTearDown", () => PostFx.destroy()); PostFx.sync();
   for (const hk of ["canvasReady", "updateScene", "createTile", "updateTile", "deleteTile"]) Hooks.on(hk, () => CryptFx.sync());
   Hooks.on("canvasTearDown", () => CryptFx.destroy()); CryptFx.sync();
+  // створки дверей на картах из 3D: тайлы идут за дверью-стеной (уезжают вверх, люк распахивается)
+  for (const hk of ["canvasReady", "createTile", "updateTile", "deleteTile"]) Hooks.on(hk, () => Doors3d.sync());
+  Hooks.on("canvasTearDown", () => Doors3d.destroy()); Doors3d.sync();
   Hooks.on("canvasReady", () => { try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); } });
   try { Intro.syncIntro(); } catch (e) { console.error(`${S.MOD} | заставка`, e); }
   Hooks.on("dnd5e.postUseActivity", activity => { try { HF.onUseActivity(activity); } catch (e) { console.error(`${S.MOD} | граната`, e); } });
